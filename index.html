@@ -28,7 +28,7 @@ button:hover{filter:brightness(1.08)}.row{display:flex;gap:10px;flex-wrap:wrap;a
 .item .grow{flex:1;min-width:0}.item a{color:#ffd0c7;word-break:break-all}.meta{color:var(--muted);font-size:12px;margin-top:3px}
 .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#93303f;font-size:11px;margin-right:5px}.badge.nasional{background:#14532d}.badge.amatir{background:#713f12}.badge.sosial{background:#4c1d95}
 .empty{color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:12px;margin-top:8px}
-.notice{background:#172a1c;border:1px solid #27633c;color:#b9f4cd;border-radius:10px;padding:10px 12px;display:none}
+.notice{position:fixed;left:14px;right:14px;bottom:16px;z-index:999;background:#172a1c;border:1px solid #37b26d;color:#d8ffe4;border-radius:12px;padding:13px 15px;display:none;box-shadow:0 8px 28px rgba(0,0,0,.45);font-weight:700}
 
 .dbitem{display:grid;grid-template-columns:auto 1fr;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 .dbitem input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--gold)}
@@ -346,7 +346,7 @@ const KEYWORDS=["Kemhan","TNI","Menhan Sjafrie","Wamenhan","Karo Infohan","Pangl
 let state={links:[],tv:[],epaper:[],sosial:[]};
 try{const saved=JSON.parse(localStorage.getItem("piketOnline")||"null");if(saved)state=saved;}catch(e){}
 function save(){localStorage.setItem("piketOnline",JSON.stringify(state));}
-function notice(msg){const n=$("notice");n.textContent=msg;n.style.display="block";setTimeout(()=>n.style.display="none",3500);}
+function notice(msg){const n=$("notice");n.textContent=msg;n.style.display="block";clearTimeout(n._t);n._t=setTimeout(()=>n.style.display="none",6000);}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function hostOf(url){try{return new URL(url).hostname.replace(/^www\./,"").replace(/^(m|amp|wow|wartakota|video|nasional|regional|yogyakarta|jatim|matabandung|ntt|sulsel)\./,"");}catch(e){return "";}}
 function mediaName(url){const h=hostOf(url);for(const k in MEDIA_NAME){if(h===k||h.endsWith("."+k))return MEDIA_NAME[k];}
@@ -707,22 +707,31 @@ function renderDb(){
       </div>
     </div>
   </div>`).join(""):'<div class="empty">Belum ada berita database yang tampil.</div>';
-  document.querySelectorAll("[data-db-simpan]").forEach(b=>b.onclick=()=>simpanDbItem(b.dataset.dbSimpan));
-  document.querySelectorAll("[data-db-masukkan]").forEach(b=>b.onclick=()=>masukkanSatuKeJudul(b.dataset.dbMasukkan));
+  document.querySelectorAll("[data-db-simpan]").forEach(b=>b.onclick=async()=>{
+    const awal=b.textContent;b.textContent="Menyimpan…";b.disabled=true;
+    try{await simpanDbItem(b.dataset.dbSimpan);b.textContent="✓ Tersimpan";notice("Kelompok/status tersimpan ke database.");}
+    catch(e){b.textContent=awal;notice("Gagal menyimpan: "+e.message);}
+    b.disabled=false;});
+  document.querySelectorAll("[data-db-masukkan]").forEach(b=>b.onclick=()=>masukkanSatuKeJudul(b.dataset.dbMasukkan,b));
 }
-async function masukkanSatuKeJudul(id){
+async function masukkanSatuKeJudul(id,btn){
   const item=dbItems.find(x=>x.id===id);if(!item)return;
   const isu=document.querySelector(`[data-db-isu="${CSS.escape(id)}"]`);
   const judul=(isu?isu.value.trim():"")||"Berita Kemhan-TNI";
   if(isu)isu.value=judul;
   const check=document.querySelector(`[data-db-check="${CSS.escape(id)}"]`);
   if(check)check.checked=true;
+  const awal=btn?btn.textContent:"";
+  if(btn){btn.textContent="Memasukkan…";btn.disabled=true;}
   try{
     await simpanDbItem(id,"dipilih");
     masukkanDbKeLaporan();
     perbaruiDaftarJudul();
-    notice(`Berita "${item.judul||item.tautan}" dimasukkan ke Judul Berita "${judul}", ditandai dipilih, tersimpan ke database, dan masuk penyusun laporan.`);
-  }catch(e){notice("Gagal memasukkan ke Judul Berita: "+e.message);}
+    const st=document.querySelector(`[data-db-status="${CSS.escape(id)}"]`);if(st)st.value="dipilih";
+    if(btn)btn.textContent=`✓ Masuk ke "${judul}"`;
+    notice(`Berita dimasukkan ke Judul Berita "${judul}", ditandai dipilih, tersimpan ke database, dan masuk penyusun laporan (bagian 4).`);
+  }catch(e){if(btn)btn.textContent=awal;notice("Gagal memasukkan ke Judul Berita: "+e.message);}
+  if(btn)btn.disabled=false;
 }
 async function muatDb(){
   try{
