@@ -174,3 +174,12 @@ Di aplikasi, bagian **5. Media elektronik / TV**:
 3. Status item bisa ditandai **dipilih/ditolak** dan tersimpan balik
    ke tab BeritaTV. Formulir isi manual berita TV dan running text
    tetap tersedia di bagian yang sama.
+
+## Absensi Apel Pagi
+
+Menu tambahan **Absensi Apel Pagi** (`absensi.html`, tombol hijau di
+bilah atas aplikasi utama) mengelola kehadiran apel Biro Infohan:
+total kuat, hadir/tidak hadir, persen kehadiran, cari personel,
+saringan per bagian dan status, ketuk personel untuk ubah status,
+tambah/impor personel (satu baris `Nama | Bagian`), laporan WA siap
+salin, dan riwayat tersimpan di browser petugas.
