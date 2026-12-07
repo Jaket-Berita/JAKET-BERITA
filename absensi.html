@@ -102,8 +102,10 @@ a.back{color:#ffd9a8;font-weight:800;text-decoration:none}
 </nav>
 <script>
 const $=id=>document.getElementById(id);
-const KUNCI="jaket-absensi-apel-v1";
-let state=JSON.parse(localStorage.getItem(KUNCI)||"null")||{satuan:"BIRO INFOHAN SETJEN KEMHAN",tanggal:new Date().toISOString().slice(0,10),pawas:"",personel:[],riwayat:[]};
+const KUNCI="jaket-absensi-apel-v2";
+const SEED=[{"nama": "PNS Destri Hendita Malau", "bagian": "A. Bag. Opini", "ket": "HADIR"}, {"nama": "Letda Czi (K) Azka Fina Sahbania", "bagian": "A. Bag. Opini", "ket": "HADIR"}, {"nama": "Letda Czi Almas Shafwan", "bagian": "A. Bag. Opini", "ket": "HADIR"}, {"nama": "P3K Nursyahbani Robil F.", "bagian": "A. Bag. Opini", "ket": "HADIR"}, {"nama": "P3K Okta Hardian Saputro", "bagian": "A. Bag. Opini", "ket": "HADIR"}, {"nama": "P3K Hafiz Ikhtiawan", "bagian": "A. Bag. Opini", "ket": "HADIR"}, {"nama": "P3K Ade Fajar S.R.", "bagian": "A. Bag. Opini", "ket": "HADIR"}, {"nama": "Mayor Laut (KH) Bondy Mulyatmo", "bagian": "A. Bag. Opini", "ket": "DD"}, {"nama": "PNS Imam Sugito", "bagian": "A. Bag. Opini", "ket": "DD"}, {"nama": "PNS Mutiara Silaeni", "bagian": "A. Bag. Opini", "ket": "DD"}, {"nama": "PNS Zakiyatus Sholiha", "bagian": "A. Bag. Opini", "ket": "DL"}, {"nama": "PNS Wandi Saputra", "bagian": "A. Bag. Opini", "ket": "DIK"}, {"nama": "PNS Adi Setiawan", "bagian": "A. Bag. Opini", "ket": "DIK"}, {"nama": "Letda (K) Ananda Yessica M. Hutagalung", "bagian": "A. Bag. Opini", "ket": "DIK"}, {"nama": "Serka (W) Indah Nieng Tyas", "bagian": "A. Bag. Opini", "ket": "DIK"}, {"nama": "P3K Gita Orsana Dewi", "bagian": "A. Bag. Opini", "ket": "BP"}, {"nama": "Kolonel Laut (P) Slamet Nurdiharto", "bagian": "A. Bag. Opini", "ket": "SAKIT"}, {"nama": "Letkol Inf Dwi Sapto P", "bagian": "B. Bag. Bra", "ket": "HADIR"}, {"nama": "PNS Yuliana", "bagian": "B. Bag. Bra", "ket": "HADIR"}, {"nama": "PNS Eko Prasetyo", "bagian": "B. Bag. Bra", "ket": "HADIR"}, {"nama": "PNS Sasi", "bagian": "B. Bag. Bra", "ket": "HADIR"}, {"nama": "Serda Arif", "bagian": "B. Bag. Bra", "ket": "HADIR"}, {"nama": "Kolonel Inf Dikson", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "PNS Anton", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "PNS Erik", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "Kapt Caj Eko Edi", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "PNS Rendy", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "PNS Nunik", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "P3K Indra", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "P3K Farandy Purba", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "P3K Dewi", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "P3K Juli", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "Peltu Iswahyudi", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "Serma Elly", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "Serka Nur Eka", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "Serka (K) Andi Nurita", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "P3K Dandi", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "P3K Achmad D", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "TKS Sahudin", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "TKS Vania", "bagian": "B. Bag. Bra", "ket": "DD"}, {"nama": "P3K Akim", "bagian": "B. Bag. Bra", "ket": "IZIN"}, {"nama": "Serma Aman", "bagian": "B. Bag. Bra", "ket": "CUTI"}, {"nama": "P3K Mutia", "bagian": "B. Bag. Bra", "ket": "CUTI"}, {"nama": "Letda Czi (K) Wanda", "bagian": "B. Bag. Bra", "ket": "DIK"}, {"nama": "Letda Yosep", "bagian": "B. Bag. Bra", "ket": "BP"}, {"nama": "PNS Sinta Tuhuningrum", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "Letkol Cku Selvi Rahmat", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "PNS Dyah Ayu S.", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "PNS Endah S.", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "PNS S Alamsyah", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "PNS Dwi Hardana", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "PNS Dafa", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "Aprillia Dwi", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "PPPK budiman P", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "PPPK Heru Prasetio", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "PPPK Tamimi Z.", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "PPPK Octavia Elvana", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "PPPK Arlez Putu", "bagian": "C. Bag. Hubmitra", "ket": "HADIR"}, {"nama": "Kolonel Inf A. Yoyok Pranowo", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "Mayor Inf Dedy Supandi", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "PNS Seno Sarwanto", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "Kapten Cku M. Iqbal", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "Kapten Laut (K/W) Tryastika M.", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "Lettu Laut Angga S.", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "Letda Laut (E) Naufal Adama", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "Serka Dani W.", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "Serka Andy Jaka", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "Sertu Sumadi Hery", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "Praka Kanando J.", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "PPPK M. Reza", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "Honorer Syuaib", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "Honorer Andi Raditya", "bagian": "C. Bag. Hubmitra", "ket": "DD"}, {"nama": "PNS Lia Nurulita", "bagian": "C. Bag. Hubmitra", "ket": "DL"}, {"nama": "Letda Czi Savitri S.", "bagian": "C. Bag. Hubmitra", "ket": "SPRI"}, {"nama": "Serka (Nav/W) Juni S.", "bagian": "C. Bag. Hubmitra", "ket": "SPRI"}, {"nama": "Serda Sanudin", "bagian": "C. Bag. Hubmitra", "ket": "SPRI"}, {"nama": "Kopda Imam W.", "bagian": "C. Bag. Hubmitra", "ket": "SPRI"}, {"nama": "Serka Nandang", "bagian": "C. Bag. Hubmitra", "ket": "BP"}, {"nama": "PPPK Siti M.", "bagian": "C. Bag. Hubmitra", "ket": "BP"}, {"nama": "PNS Endang Rahayu", "bagian": "D. Bag. Infopubliktaka", "ket": "HADIR"}, {"nama": "PNS M. Daud", "bagian": "D. Bag. Infopubliktaka", "ket": "HADIR"}, {"nama": "PNS Nadia Maretti", "bagian": "D. Bag. Infopubliktaka", "ket": "HADIR"}, {"nama": "PNS Budiono", "bagian": "D. Bag. Infopubliktaka", "ket": "HADIR"}, {"nama": "PPPK Siska Siboro", "bagian": "D. Bag. Infopubliktaka", "ket": "HADIR"}, {"nama": "Kol. Arm Joko Riyanto", "bagian": "D. Bag. Infopubliktaka", "ket": "DD"}, {"nama": "PNS Mandiri Triadi", "bagian": "D. Bag. Infopubliktaka", "ket": "DD"}, {"nama": "PNS Imam Rosyadi", "bagian": "D. Bag. Infopubliktaka", "ket": "DD"}, {"nama": "PNS Nellia Ningsih", "bagian": "D. Bag. Infopubliktaka", "ket": "DD"}, {"nama": "Letda Laut (KH/W) Diastuty Fajar Utami", "bagian": "D. Bag. Infopubliktaka", "ket": "DD"}, {"nama": "PPPK Kamilia S", "bagian": "D. Bag. Infopubliktaka", "ket": "DD"}, {"nama": "PNS Seri Indah Sari", "bagian": "D. Bag. Infopubliktaka", "ket": "DL"}, {"nama": "PNS Dian Ayuningtyas", "bagian": "D. Bag. Infopubliktaka", "ket": "IZIN"}, {"nama": "Sertu AR Bugis", "bagian": "D. Bag. Infopubliktaka", "ket": "KUM"}, {"nama": "Kolonel Kal pantjasunu Ludijanto (Sehat)", "bagian": "E. Analis dan Pustakawan", "ket": "HADIR"}, {"nama": "Kolonel Inf Eko Pramono Arifin (Sehat)", "bagian": "E. Analis dan Pustakawan", "ket": "HADIR"}, {"nama": "Kolonel Inf Arif Nursahid (Sehat)", "bagian": "E. Analis dan Pustakawan", "ket": "HADIR"}, {"nama": "Kolonel Laut (E) Supriyanto (Sehat)", "bagian": "E. Analis dan Pustakawan", "ket": "HADIR"}, {"nama": "Kolonel Czi Bambang Santoso (Sehat)", "bagian": "E. Analis dan Pustakawan", "ket": "HADIR"}];
+const KET_LABEL={HADIR:"Hadir",DD:"Dinas Dalam",DL:"Dinas Luar",DIK:"DIK",IZIN:"Izin",CUTI:"Cuti",BP:"BP",SPRI:"SPRI",KUM:"Kum",SAKIT:"Sakit",WFH:"WFH"};
+let state=JSON.parse(localStorage.getItem(KUNCI)||"null")||{satuan:"BIRO INFOHAN SETJEN KEMHAN",tanggal:new Date().toISOString().slice(0,10),pawas:"Penata III/c Dyah Ayu Setyorini, S Ikom., M. Si",personel:SEED,pawasAwal:"",riwayat:[]};
 let filterBagian="",filterStatus="";
 function simpan(){localStorage.setItem(KUNCI,JSON.stringify(state));}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -111,28 +113,30 @@ function notice(t){const n=$("notice");n.textContent=t;n.style.display="block";c
 function tanggalIndo(iso){if(!iso)return"-";return new Date(iso+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
 function render(){
   $("satuanTampil").textContent=state.satuan;$("tanggal").value=state.tanggal;$("pawas").value=state.pawas;
-  const total=state.personel.length,hadir=state.personel.filter(p=>p.hadir).length;
+  const total=state.personel.length,hadir=state.personel.filter(p=>p.ket==="HADIR").length;
   $("stTotal").textContent=total;$("stHadir").textContent=hadir;$("stTidak").textContent=total-hadir;
   const persen=total?Math.round(hadir/total*100):0;
   $("persen").textContent="Kehadiran "+persen+"%";$("barHadir").style.width=persen+"%";
   const bagian=[...new Set(state.personel.map(p=>p.bagian||"Tanpa Bagian"))];
   $("daftarBagian").innerHTML=bagian.map(b=>`<option value="${esc(b)}">`).join("");
   $("chipsBagian").innerHTML=`<button type="button" class="chip${filterBagian===""?" on":""}" data-bagian="">Semua (${total})</button>`+
-    bagian.map(b=>{const isi=state.personel.filter(p=>(p.bagian||"Tanpa Bagian")===b);return `<button type="button" class="chip${filterBagian===b?" on":""}" data-bagian="${esc(b)}">${esc(b)} (${isi.filter(p=>p.hadir).length}/${isi.length})</button>`;}).join("");
+    bagian.map(b=>{const isi=state.personel.filter(p=>(p.bagian||"Tanpa Bagian")===b);return `<button type="button" class="chip${filterBagian===b?" on":""}" data-bagian="${esc(b)}">${esc(b)} (${isi.filter(p=>p.ket==="HADIR").length}/${isi.length})</button>`;}).join("");
   document.querySelectorAll("[data-bagian]").forEach(c=>c.onclick=()=>{filterBagian=c.dataset.bagian;render();});
   const q=$("cari").value.trim().toLowerCase();
   const tampil=state.personel.map((p,i)=>({...p,i})).filter(p=>
     (!filterBagian||(p.bagian||"Tanpa Bagian")===filterBagian)&&
-    (!filterStatus||(filterStatus==="hadir")===!!p.hadir)&&
+    (!filterStatus||(filterStatus==="hadir")===!!p.ket==="HADIR")&&
     (!q||(p.nama+" "+(p.bagian||"")).toLowerCase().includes(q)));
   $("daftar").innerHTML=tampil.length?tampil.map(p=>`
     <div class="person" data-toggle="${p.i}" role="button" tabindex="0">
       <div class="num">${p.i+1}</div>
       <div><div class="nama">${esc(p.nama)}</div><div class="bagian">${esc(p.bagian||"Tanpa Bagian")}</div></div>
-      <span class="badge ${p.hadir?"hadir":"tidak"}">${p.hadir?"✓ Hadir":"Tidak Hadir"}</span>
+      <select data-ket="${p.i}" style="width:auto;flex:none" aria-label="Keterangan">${Object.entries(KET_LABEL).map(([k,v])=>`<option value="${k}"${p.ket===k?" selected":""}>${v}</option>`).join("")}</select>
     </div>`).join(""):'<p class="meta">Belum ada personel. Tambahkan atau impor daftar personel di bawah.</p>';
+  document.querySelectorAll("[data-ket]").forEach(sel=>{sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{
+    state.personel[+sel.dataset.ket].ket=sel.value;simpan();render();};});
   document.querySelectorAll("[data-toggle]").forEach(el=>el.onclick=()=>{
-    const p=state.personel[+el.dataset.toggle];p.hadir=!p.hadir;simpan();render();});
+    const p=state.personel[+el.dataset.toggle];p.ket=p.ket==="HADIR"?"DD":"HADIR";simpan();render();});
   $("riwayatList").innerHTML=state.riwayat.length?state.riwayat.map((r,i)=>`
     <div style="border-top:1px solid #ead9d5;padding:10px 0"><strong>${esc(tanggalIndo(r.tanggal))}</strong>
     <div class="meta">Total ${r.total} · Hadir ${r.hadir} · Tidak hadir ${r.total-r.hadir}</div>
@@ -141,16 +145,44 @@ function render(){
     $("outputWa").value=state.riwayat[+b.dataset.riwayat].laporan;pindahTab("tabOutput");});
 }
 function buatLaporan(){
-  const total=state.personel.length,hadir=state.personel.filter(p=>p.hadir),tidak=state.personel.filter(p=>!p.hadir);
-  const perBagian={};state.personel.forEach(p=>{const b=p.bagian||"Tanpa Bagian";perBagian[b]=perBagian[b]||{t:0,h:0};perBagian[b].t++;if(p.hadir)perBagian[b].h++;});
-  const baris=[`*LAPORAN ABSENSI APEL PAGI*`,`*${state.satuan}*`,tanggalIndo(state.tanggal),
-    state.pawas?`Pawas: ${state.pawas}`:"","",
-    `Total Kuat: ${total} personel`,`Hadir Apel: ${hadir.length} personel`,
-    `Tidak Hadir: ${tidak.length} personel`,
-    `Kehadiran: ${total?Math.round(hadir.length/total*100):0}%`,"","*Per Bagian:*",
-    ...Object.entries(perBagian).map(([b,v])=>`- ${b}: ${v.h}/${v.t} hadir`)];
-  if(tidak.length){baris.push("","*Tidak Hadir:*",...tidak.map((p,i)=>`${i+1}. ${p.nama} (${p.bagian||"Tanpa Bagian"})`));}
-  return baris.filter(x=>x!=="").join("\n");
+  const total=state.personel.length;
+  const hadir=state.personel.filter(p=>p.ket==="HADIR");
+  const tidak=state.personel.filter(p=>p.ket!=="HADIR");
+  const bagianList=[...new Set(state.personel.map(p=>p.bagian||"Tanpa Bagian"))];
+  const L=["Kepada","Yth. Karo Infohan Setjen Kemhan","","Selamat pagi.",
+    `Mohon ijin melaporkan kekuatan apel pagi personel Biro Infohan hari ${tanggalIndo(state.tanggal)}, sebagai berikut:`,"",
+    `Pawas : ${state.pawas||"-"}`,"",
+    `*Jumlah pers yg melaksanakan apel pagi: ${hadir.length} orang.*`,"","Ket. sbb :"];
+  bagianList.forEach(b=>{
+    const isi=hadir.filter(p=>(p.bagian||"Tanpa Bagian")===b);
+    L.push(`${b} hadir laks. apel : ${isi.length} orang`,"");
+    isi.forEach((p,i)=>L.push(`${i+1}. ${p.nama}`));
+    L.push("","---","");
+  });
+  L.push(`*Jumlah pers yg tidak laksanakan apel : ${tidak.length} orang*`,"");
+  bagianList.forEach(b=>{
+    const isi=tidak.filter(p=>(p.bagian||"Tanpa Bagian")===b);
+    L.push(`${b} : ${isi.length} orang`);
+    if(!isi.length){L.push("- Nihil");}
+    else{
+      L.push("Keterangan:","");
+      Object.keys(KET_LABEL).filter(k=>k!=="HADIR").forEach(k=>{
+        const grup=isi.filter(p=>p.ket===k);
+        if(grup.length){L.push(`${KET_LABEL[k]} : ${grup.length} orang`);
+          grup.forEach((p,i)=>L.push(`${i+1}. ${p.nama}`));L.push("");}
+      });
+    }
+    L.push("---","");
+  });
+  const hitung=k=>state.personel.filter(p=>p.ket===k).length;
+  L.push("*Rekapitulasi Kehadiran Personel Biro Infohan:*",`- Jumlah : ${total}`,
+    `- Kurang : ${tidak.length}`,`- Hadir : ${hadir.length}`,"","Keterangan:",
+    `- WFO : ${hadir.length}`,`- WFH : ${hitung("WFH")||"-"}`,`- DD : ${hitung("DD")}`,
+    `- DL : ${hitung("DL")}`,`- DIK : ${hitung("DIK")}`,`- IZIN : ${hitung("IZIN")}`,
+    `- CUTI : ${hitung("CUTI")}`,`- BP : ${hitung("BP")}`,`- SPRI : ${hitung("SPRI")}`,
+    `- KUM : ${hitung("KUM")}`,`- SAKIT : ${hitung("SAKIT")}`,"",
+    "Demikian dilaporkan. Mmp.","","Tembusan:","- Kabag Biro Infohan.");
+  return L.join("\n");
 }
 function pindahTab(id){
   ["tabAbsensi","tabOutput","tabRiwayat"].forEach(t=>$(t).classList.toggle("hidden",t!==id));
@@ -166,16 +198,16 @@ $("tanggal").onchange=e=>{state.tanggal=e.target.value;simpan();};
 $("pawas").oninput=e=>{state.pawas=e.target.value;simpan();};
 $("tambahPersonel").onclick=()=>{
   const nama=$("namaBaru").value.trim();if(!nama)return notice("Isi nama personel dulu ya.");
-  state.personel.push({nama,bagian:$("bagianBaru").value.trim(),hadir:false});
+  state.personel.push({nama,bagian:$("bagianBaru").value.trim(),ket:"DD"});
   $("namaBaru").value="";simpan();render();notice(nama+" ditambahkan.");};
 $("imporBtn").onclick=()=>{
   const baris=$("impor").value.split("\n").map(s=>s.trim()).filter(Boolean);let n=0;
   baris.forEach(b=>{const[nama,bagian]=b.split("|").map(s=>(s||"").trim());
     if(nama&&!state.personel.some(p=>p.nama.toLowerCase()===nama.toLowerCase())){
-      state.personel.push({nama,bagian:bagian||"",hadir:false});n++;}});
+      state.personel.push({nama,bagian:bagian||"",ket:"DD"});n++;}});
   $("impor").value="";simpan();render();notice(n+" personel diimpor.");};
-$("semuaHadir").onclick=()=>{state.personel.forEach(p=>p.hadir=true);simpan();render();};
-$("resetStatus").onclick=()=>{state.personel.forEach(p=>p.hadir=false);simpan();render();};
+$("semuaHadir").onclick=()=>{state.personel.forEach(p=>p.ket="HADIR");simpan();render();};
+$("resetStatus").onclick=()=>{state.personel.forEach(p=>p.ket="DD");simpan();render();};
 $("buatOutput").onclick=()=>{$("outputWa").value=buatLaporan();};
 $("salinOutput").onclick=async()=>{$("outputWa").value=buatLaporan();
   try{await navigator.clipboard.writeText($("outputWa").value);notice("Laporan tersalin, siap ditempel ke WhatsApp.");}
@@ -183,7 +215,7 @@ $("salinOutput").onclick=async()=>{$("outputWa").value=buatLaporan();
 $("simpanRiwayat").onclick=()=>{
   const laporan=buatLaporan();
   state.riwayat.unshift({tanggal:state.tanggal,total:state.personel.length,
-    hadir:state.personel.filter(p=>p.hadir).length,laporan});
+    hadir:state.personel.filter(p=>p.ket==="HADIR").length,laporan});
   simpan();render();notice("Riwayat apel tersimpan.");};
 render();
 </script>
