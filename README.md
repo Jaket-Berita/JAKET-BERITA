@@ -18,6 +18,10 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   Wamenhan, Karo Infohan, Panglima TNI, dll.).
 - Tempel banyak tautan sekaligus: klasifikasi otomatis Media Online
   Nasional/Amatir/Media Sosial, deduplikasi, pengelompokan per isu.
+  Berita dianggap duplikat hanya bila **judul, media, dan tautan
+  sama persis**; tautan berbeda tidak dianggap sama, berlaku di
+  tempel manual, memasukkan dari database, dan pengambilan RSS
+  otomatis ke tab Berita.
 - Berita yang tidak masuk isu khusus masuk kelompok gabungan
   **Berita Kemhan-TNI**.
 - Formulir Berita TV dan running text per stasiun dan jam tayang.

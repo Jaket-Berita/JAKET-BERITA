@@ -509,12 +509,22 @@ ${i+1}. ${x.url}
   }
   r+=footer();$("preview").value=r;return r;
 }
+function normalJudulApp(j){return String(j||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+// Duplikat hanya bila judul, media, DAN tautan sama persis.
+// Tautan berbeda tidak dianggap sama (permintaan Bang Best).
+function beritaSamaPersis(a,b){
+  return normalJudulApp(a.judul)===normalJudulApp(b.judul)&&
+    String(a.media||"").trim().toLowerCase()===String(b.media||"").trim().toLowerCase()&&
+    String(a.url||"").trim()===String(b.url||"").trim();
+}
 $("addLinks").onclick=()=>{
   const urls=$("links").value.split(/\s+/).map(s=>s.trim()).filter(s=>/^https?:\/\//i.test(s));
   const isuManual=$("isu").value.trim();let added=0,dup=0;
-  urls.forEach(url=>{if(state.links.some(x=>x.url===url)){dup++;return;}
-    state.links.push({id:uid(),url,media:mediaName(url),kategori:categoryOf(url),isu:isuManual||detectIssue(url),judul:titleFromUrl(url)});added++;});
-  $("links").value="";save();render();notice(`${added} tautan ditambahkan${dup?`, ${dup} duplikat dilewati`:""}.`);
+  urls.forEach(url=>{
+    const item={id:uid(),url,media:mediaName(url),kategori:categoryOf(url),isu:isuManual||detectIssue(url),judul:titleFromUrl(url)};
+    if(state.links.some(x=>beritaSamaPersis(x,item))){dup++;return;}
+    state.links.push(item);added++;});
+  $("links").value="";save();render();notice(`${added} tautan ditambahkan${dup?`, ${dup} duplikat (judul, media, dan tautan sama) dilewati`:""}.`);
 };
 $("clearLinks").onclick=()=>{state.links=[];save();render();};
 $("addTv").onclick=()=>{const title=$("tvTitle").value.trim(),time=$("tvTime").value;
@@ -715,17 +725,18 @@ function masukkanDbKeLaporan(){
   if(!dipilih.length)return notice("Centang dulu berita database yang mau dimasukkan ya.");
   let added=0,dup=0;
   dipilih.forEach(x=>{
-    if(state.links.some(y=>y.url===x.tautan)){dup++;return;}
-    state.links.push({id:uid(),url:x.tautan,media:x.media||mediaName(x.tautan),
+    const item={id:uid(),url:x.tautan,media:x.media||mediaName(x.tautan),
       kategori:kategoriDbKeApp(x.kategori),
-      isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan)});
+      isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan)};
+    if(state.links.some(y=>beritaSamaPersis(y,item))){dup++;return;}
+    state.links.push(item);
     added++;
   });
   const menonjol=dipilih.filter(x=>x.menonjol)
     .sort((a,b)=>priorityScore(b.judul)-priorityScore(a.judul))[0];
   if(menonjol)$("menonjol").value=menonjol.judul;
   save();render();generate();
-  notice(`${added} berita database masuk ke penyusun laporan${dup?`, ${dup} duplikat dilewati`:""}.`);
+  notice(`${added} berita database masuk ke penyusun laporan${dup?`, ${dup} duplikat (judul, media, dan tautan sama) dilewati`:""}.`);
 }
 
 // ===== Database TV (hasil pengambilan terjadwal Vidio + YouTube) =====
