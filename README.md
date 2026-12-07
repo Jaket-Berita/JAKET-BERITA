@@ -1,6 +1,7 @@
 # Jaket-Berita — Piket Online
 
-Aplikasi web statis satu berkas (`index.html`) untuk piket monitoring
+Aplikasi web statis (`index.html` + halaman `admin.html` khusus
+Administrator) untuk piket monitoring
 berita Kemhan/TNI, dibuat dari nol menggantikan tampilan lama
 Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
 
@@ -83,13 +84,20 @@ Aplikasi sekarang memakai akun petugas:
 3. Lupa kata sandi: klik **Lupa kata sandi?**, isi username atau email
    terdaftar, lalu buka tautan reset yang dikirim ke email. Tautan
    berlaku 1 jam dan hanya bisa dipakai sekali.
-4. **Administrator** melihat bagian **10. Kelola akun** untuk membuat
-   akun petugas, mengubah nama/email/peran, mengaktifkan atau
+4. **Administrator** melihat tombol **Kelola akun** di halaman utama
+   yang membuka halaman terpisah `admin.html`
+   (https://jaket-berita.github.io/JAKET-BERITA/admin.html) untuk
+   membuat akun petugas, mengubah nama/email/peran, mengaktifkan atau
    menonaktifkan akun, dan mereset kata sandi pengguna. Petugas biasa
-   tidak melihat bagian ini. Administrator tidak bisa menonaktifkan
-   dirinya sendiri atau Administrator aktif terakhir.
-5. Kata sandi tidak disimpan polos di Spreadsheet: yang tersimpan
+   tidak melihat tombol ini dan ditolak di halaman admin. Administrator
+   tidak bisa menonaktifkan dirinya sendiri atau Administrator aktif
+   terakhir.
+5. **Kata sandi lama tidak bisa dilihat siapa pun**, termasuk
+   Administrator, karena tersimpan sebagai hash. Kolom kata sandi di
+   halaman admin selalu kosong dan hanya untuk membuat akun baru atau
+   mereset ke kata sandi baru.
+6. Kata sandi tidak disimpan polos di Spreadsheet: yang tersimpan
    hanya salt dan hash SHA-256 beriterasi di tab **Pengguna**; token
    sesi dan token reset juga hanya disimpan hash-nya (tab **Sesi**).
-6. Token API lama tetap diterima sebagai jalan masuk cadangan di
+7. Token API lama tetap diterima sebagai jalan masuk cadangan di
    bagian 2, tetapi petugas sehari-hari cukup login dengan akunnya.

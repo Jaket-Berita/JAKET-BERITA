@@ -55,6 +55,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div class="sub">Jadwal piket: pukul 06.00 sampai 08.00 esok harinya.</div>
   <div class="userbar" id="userBar" hidden>
     <span class="userinfo" id="userInfo"></span>
+    <a id="linkKelolaAkun" href="admin.html" hidden style="background:linear-gradient(180deg,#f2c14e,var(--gold) 55%,#b9821d);color:#1a1405;border-radius:9px;padding:8px 12px;font-weight:800;text-decoration:none">Kelola akun</a>
     <button id="btnGantiSandiSaya" type="button" class="secondary">Ganti kata sandi</button>
     <button id="btnKeluar" type="button" class="secondary">Keluar</button>
   </div>
@@ -267,27 +268,6 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div id="arsipInfo" class="small" style="margin-top:10px">Belum dimuat. Login lalu klik “Muat daftar arsip”.</div>
   <div id="arsipList"></div>
 </section>
-<!--ADMIN-SECTION-->
-<section id="adminSection" hidden>
-  <h2>10. Kelola akun (Administrator) <small>— buat, ubah, reset sandi, dan nonaktifkan akun petugas</small></h2>
-  <div class="grid">
-    <div><label for="admUsername">Username baru</label><input id="admUsername" placeholder="mis. petugas1"></div>
-    <div><label for="admNama">Nama</label><input id="admNama" placeholder="Nama petugas"></div>
-    <div><label for="admEmail">Email (untuk reset kata sandi)</label><input id="admEmail" type="email" placeholder="nama@email.com"></div>
-    <div><label for="admPeran">Peran</label>
-      <select id="admPeran"><option value="petugas">Petugas</option><option value="administrator">Administrator</option></select></div>
-    <div><label for="admSandi">Kata sandi awal (min. 8 karakter)</label><input type="password" id="admSandi" autocomplete="new-password"></div>
-  </div>
-  <div style="height:10px"></div>
-  <div class="row">
-    <button id="btnBuatPengguna" type="button">Buat akun</button>
-    <button id="btnMuatPengguna" type="button" class="secondary">Muat daftar akun</button>
-  </div>
-  <p class="small">Pengguna baru wajib mengganti kata sandi awal saat login pertama. Menghapus akun di sini menonaktifkannya dan menghapus sesinya; Administrator tidak bisa menonaktifkan dirinya sendiri atau Administrator aktif terakhir.</p>
-  <div id="admInfo" class="small" style="margin-top:10px">Daftar akun belum dimuat.</div>
-  <div id="admList"></div>
-</section>
-<!--/ADMIN-SECTION-->
 </main>
 <footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual</footer>
 <script>
@@ -738,7 +718,7 @@ $("buatArsipUji").onclick=async()=>{
   }catch(e){$("arsipInfo").textContent="Gagal membuat arsip uji: "+e.message;notice("Gagal membuat arsip uji: "+e.message);}
   finally{btn.disabled=false;}
 };
-// ===== Login, sesi, reset sandi, kelola akun =====
+// ===== Login, sesi, reset sandi (kelola akun di admin.html) =====
 let penggunaLogin=null, modeToken=false, tokenReset="";
 const BAGIAN_AUTH=["loginSection","gantiSandiSection","resetSandiSection"];
 function sembunyikanSemuaBagian(){
@@ -756,24 +736,21 @@ function tampilkanApp(pengguna,viaToken){
   sembunyikanSemuaBagian();
   document.querySelectorAll("main > section").forEach(s=>{
     if(BAGIAN_AUTH.includes(s.id))return;
-    if(s.id==="adminSection"){
-      s.hidden=!(penggunaLogin&&penggunaLogin.peran==="administrator");
-      return;
-    }
     s.hidden=false;
   });
+  $("linkKelolaAkun").hidden=!(penggunaLogin&&penggunaLogin.peran==="administrator");
   $("userBar").hidden=false;
   $("userInfo").textContent=modeToken
     ?"Masuk dengan token API (cadangan)"
     :`Masuk sebagai ${penggunaLogin.nama||penggunaLogin.username} (${penggunaLogin.username} • ${penggunaLogin.peran})`;
   $("btnGantiSandiSaya").hidden=modeToken;
-  if(penggunaLogin&&penggunaLogin.peran==="administrator")muatPengguna();
 }
 function tampilkanGanti(wajib){
   sembunyikanSemuaBagian();
   $("gantiSandiSection").hidden=false;
   $("userBar").hidden=false;
   $("btnBatalGanti").hidden=!!wajib;
+  $("linkKelolaAkun").hidden=true;
   $("gantiKeterangan").textContent=wajib
     ?"Kata sandi awal wajib diganti dulu sebelum memakai aplikasi. Kata sandi baru minimal 8 karakter."
     :"Masukkan kata sandi lama dan kata sandi baru (minimal 8 karakter).";
@@ -857,85 +834,6 @@ async function lakukanResetSandi(){
   }catch(e){$("resetInfo").textContent="Gagal mereset: "+e.message;}
   finally{btn.disabled=false;}
 }
-// ===== Kelola akun (Administrator) =====
-function renderPengguna(list){
-  $("admInfo").textContent=list.length
-    ?`${list.length} akun terdaftar.`
-    :"Belum ada akun terdaftar.";
-  $("admList").innerHTML=list.length?list.map(u=>`
-  <div class="item"><div class="grow">
-    <span class="badge">${esc(u.peran)}</span>
-    <span class="badge">${u.aktif?"aktif":"nonaktif"}</span>
-    ${u.wajib_ganti_sandi?'<span class="badge">wajib ganti sandi</span>':""}
-    <strong>${esc(u.nama||u.username)}</strong> (${esc(u.username)})
-    <div class="meta">${esc(u.email||"-")} • terakhir login: ${esc(u.terakhir_login_wib?fmtWaktuDb(u.terakhir_login_wib):"belum pernah")}</div>
-    <div class="dbcontrols">
-      <label>Nama<input data-adm-nama="${esc(u.username)}" value="${esc(u.nama||"")}"></label>
-      <label>Email<input data-adm-email="${esc(u.username)}" value="${esc(u.email||"")}"></label>
-      <label>Peran<select data-adm-peran="${esc(u.username)}">
-        <option value="petugas"${u.peran==="petugas"?" selected":""}>Petugas</option>
-        <option value="administrator"${u.peran==="administrator"?" selected":""}>Administrator</option>
-      </select></label>
-      <label><input type="checkbox" data-adm-aktif="${esc(u.username)}" style="width:auto" ${u.aktif?"checked":""}> Akun aktif</label>
-      <label>Kata sandi baru (kosongkan bila tidak diganti)<input type="password" data-adm-sandi="${esc(u.username)}" autocomplete="new-password"></label>
-    </div>
-    <div class="row" style="margin-top:8px">
-      <button type="button" class="secondary" data-adm-simpan="${esc(u.username)}">Simpan perubahan</button>
-      <button type="button" class="danger" data-adm-hapus="${esc(u.username)}">Nonaktifkan akun</button>
-    </div>
-  </div></div>`).join(""):'<div class="empty">Belum ada akun.</div>';
-  document.querySelectorAll("[data-adm-simpan]").forEach(b=>b.onclick=()=>simpanPengguna(b.dataset.admSimpan));
-  document.querySelectorAll("[data-adm-hapus]").forEach(b=>b.onclick=()=>hapusPengguna(b.dataset.admHapus));
-}
-async function muatPengguna(){
-  try{
-    $("admInfo").textContent="Memuat daftar akun…";
-    const d=await apiPost({action:"daftarPengguna"});
-    renderPengguna(d.pengguna||[]);
-  }catch(e){$("admInfo").textContent="Gagal memuat akun: "+e.message;}
-}
-async function buatPenggunaBaru(){
-  const body={action:"buatPengguna",
-    username:$("admUsername").value.trim().toLowerCase(),
-    nama:$("admNama").value.trim(),
-    email:$("admEmail").value.trim().toLowerCase(),
-    peran:$("admPeran").value,
-    sandi_awal:$("admSandi").value};
-  if(!body.username||!body.nama||!body.email||body.sandi_awal.length<8){
-    $("admInfo").textContent="Lengkapi username, nama, email, dan kata sandi awal minimal 8 karakter.";return;
-  }
-  const btn=$("btnBuatPengguna");btn.disabled=true;
-  try{
-    const d=await apiPost(body);
-    $("admUsername").value=$("admNama").value=$("admEmail").value=$("admSandi").value="";
-    notice(d.pesan||"Akun dibuat.");
-    await muatPengguna();
-  }catch(e){$("admInfo").textContent="Gagal membuat akun: "+e.message;}
-  finally{btn.disabled=false;}
-}
-async function simpanPengguna(username){
-  const ambil=sel=>document.querySelector(`[${sel}="${CSS.escape(username)}"]`);
-  const body={action:"ubahPengguna",username,
-    nama:ambil("data-adm-nama").value.trim(),
-    email:ambil("data-adm-email").value.trim().toLowerCase(),
-    peran:ambil("data-adm-peran").value,
-    aktif:ambil("data-adm-aktif").checked};
-  const sandi=ambil("data-adm-sandi").value;
-  if(sandi)body.sandi_baru=sandi;
-  try{
-    const d=await apiPost(body);
-    notice(d.pesan||"Akun diperbarui.");
-    await muatPengguna();
-  }catch(e){$("admInfo").textContent="Gagal menyimpan akun: "+e.message;notice("Gagal menyimpan akun: "+e.message);}
-}
-async function hapusPengguna(username){
-  if(!confirm(`Nonaktifkan akun ${username}? Pengguna tidak bisa login lagi dan sesinya dihapus.`))return;
-  try{
-    const d=await apiPost({action:"hapusPengguna",username});
-    notice(d.pesan||"Akun dinonaktifkan.");
-    await muatPengguna();
-  }catch(e){$("admInfo").textContent="Gagal menonaktifkan akun: "+e.message;notice("Gagal menonaktifkan akun: "+e.message);}
-}
 $("btnLogin").onclick=lakukanLogin;
 $("loginSandi").addEventListener("keydown",e=>{if(e.key==="Enter")lakukanLogin();});
 $("loginUsername").addEventListener("keydown",e=>{if(e.key==="Enter")lakukanLogin();});
@@ -948,8 +846,6 @@ $("btnGantiSandi").onclick=lakukanGantiSandi;
 $("btnBatalGanti").onclick=()=>{if(penggunaLogin)tampilkanApp(penggunaLogin,modeToken);};
 $("btnResetSandi").onclick=lakukanResetSandi;
 $("btnBatalReset").onclick=()=>{tokenReset="";tampilkanLogin();};
-$("btnBuatPengguna").onclick=buatPenggunaBaru;
-$("btnMuatPengguna").onclick=muatPengguna;
 
 (async function initAuth(){
   let tokenDariTautan="",resetDariTautan="";
