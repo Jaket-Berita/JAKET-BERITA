@@ -305,11 +305,19 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
     <button id="kirimWa" type="button" class="green">Kirim ke WhatsApp</button>
     <button id="download" type="button" class="secondary">Unduh .txt</button>
     <button id="unduhPdf" type="button" class="secondary">Unduh PDF laporan</button>
+    <button id="buatInfografis" type="button">Buat Infografis</button>
     <button id="simpanDb" type="button" class="secondary">Simpan laporan ke database</button>
     <button id="reset" type="button" class="danger">Reset semua data</button>
   </div>
   <div style="height:10px"></div>
   <textarea id="preview" readonly placeholder="Hasil laporan akan muncul di sini…"></textarea>
+  <div id="infografisWrap" hidden style="margin-top:12px">
+    <img id="infografisImg" alt="Infografis berita terpilih" style="width:100%;border-radius:14px">
+    <div class="row" style="margin-top:10px">
+      <a id="unduhInfografis" href="#" download="infografis-jaket-berita.png" style="background:linear-gradient(180deg,#2e9e63,#177245);color:#fff;border-radius:11px;padding:11px 14px;font-weight:800;text-decoration:none;text-align:center">Unduh Infografis (PNG)</a>
+    </div>
+    <p class="sub">Tekan lama gambar untuk membagikannya ke WhatsApp, atau unduh dulu lalu kirim sebagai foto.</p>
+  </div>
 </section>
 
 <section hidden>
@@ -564,6 +572,66 @@ $("copy").onclick=async()=>{if(!$("preview").value)generate();
   catch(e){$("preview").select();document.execCommand("copy");notice("Laporan tersalin.");}};
 $("kirimWa").onclick=()=>{if(!$("preview").value)generate();
   window.open("https://wa.me/?text="+encodeURIComponent($("preview").value),"_blank");};
+
+function bungkusTeks(ctx,teks,x,y,lebar,tinggiBaris,maksBaris){
+  const kata=String(teks||"").split(/\s+/);let baris="",n=0;
+  for(const k of kata){
+    const uji=baris?baris+" "+k:k;
+    if(ctx.measureText(uji).width>lebar&&baris){
+      ctx.fillText(baris,x,y);y+=tinggiBaris;n++;baris=k;
+      if(n>=maksBaris-1){baris+="…";break;}
+    }else baris=uji;
+  }
+  if(baris)ctx.fillText(baris,x,y);
+  return y+tinggiBaris;
+}
+$("buatInfografis").onclick=()=>{
+  if(!state.links.length)return notice("Pilih/masukkan berita dulu ya, baru infografisnya bisa dibuat.");
+  const c=document.createElement("canvas");c.width=1080;c.height=1350;
+  const x=c.getContext("2d");
+  const grad=x.createLinearGradient(0,0,0,1350);
+  grad.addColorStop(0,"#9b1b2e");grad.addColorStop(1,"#5d0d18");
+  x.fillStyle=grad;x.fillRect(0,0,1080,1350);
+  x.fillStyle="#d9a441";x.fillRect(0,0,1080,14);x.fillRect(0,1336,1080,14);
+  x.fillStyle="#fff";x.font="800 54px system-ui,sans-serif";
+  x.fillText("🧥 JAKET-BERITA",60,105);
+  x.font="700 34px system-ui,sans-serif";x.fillStyle="#ffd9a8";
+  x.fillText("Monitoring Berita Kemhan/TNI",60,155);
+  x.font="400 30px system-ui,sans-serif";x.fillStyle="#ffe9e4";
+  x.fillText(new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),60,205);
+  const kat={nasional:0,amatir:0,sosial:0};
+  state.links.forEach(l=>{if(kat[l.kategori]!==undefined)kat[l.kategori]++;});
+  const stats=[[state.links.length,"Berita Terpilih"],[kat.nasional,"Nasional"],[kat.amatir,"Amatir"],[kat.sosial,"Media Sosial"]];
+  stats.forEach((s,i)=>{
+    const bx=60+i*245;
+    x.fillStyle="rgba(255,255,255,.14)";x.beginPath();x.roundRect(bx,245,225,150,22);x.fill();
+    x.fillStyle="#fff";x.font="800 64px system-ui,sans-serif";x.fillText(String(s[0]),bx+24,330);
+    x.font="600 26px system-ui,sans-serif";x.fillStyle="#ffd9a8";x.fillText(s[1],bx+24,372);
+  });
+  let y=465;
+  x.fillStyle="#d9a441";x.font="800 36px system-ui,sans-serif";
+  x.fillText("BERITA MENONJOL",60,y);y+=18;
+  x.fillStyle="#fff";x.font="700 40px system-ui,sans-serif";
+  y=bungkusTeks(x,$("menonjol").value.trim()||state.links[0].judul,60,y+48,960,52,3)+28;
+  const groups=groupBy(state.links,l=>l.isu||"Berita Kemhan-TNI");
+  x.fillStyle="#d9a441";x.font="800 36px system-ui,sans-serif";
+  x.fillText("ISU UTAMA",60,y);y+=52;
+  Object.entries(groups).slice(0,4).forEach(([isu,isi])=>{
+    if(y>1180)return;
+    x.fillStyle="#fff";x.font="800 34px system-ui,sans-serif";
+    y=bungkusTeks(x,`${isu} (${isi.length} berita)`,60,y,960,44,2);
+    x.font="400 29px system-ui,sans-serif";x.fillStyle="#ffe9e4";
+    isi.slice(0,2).forEach(l=>{if(y<1210)y=bungkusTeks(x,`• ${l.media}: ${l.judul}`,84,y,920,38,2);});
+    y+=16;
+  });
+  x.fillStyle="#ffd9a8";x.font="600 27px system-ui,sans-serif";
+  x.fillText("Biro Infohan Setjen Kemhan • Piket Online",60,1295);
+  const url=c.toDataURL("image/png");
+  $("infografisImg").src=url;$("unduhInfografis").href=url;
+  $("infografisWrap").hidden=false;
+  $("infografisWrap").scrollIntoView({behavior:"smooth"});
+  notice("Infografis jadi. Tekan lama gambarnya untuk membagikan ke WhatsApp.");
+};
 $("download").onclick=()=>{if(!$("preview").value)generate();
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("preview").value],{type:"text/plain"}));
   a.download="laporan-piket-online.txt";a.click();URL.revokeObjectURL(a.href);};
