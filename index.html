@@ -1,781 +1,342 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulasi CAT SKD CPNS BKN — Best D Pamungkas</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-    html,
-    body {
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-
-    @media print {
-      header,
-      footer,
-      .no-print {
-        display: none !important;
-      }
-
-      body {
-        background: #ffffff !important;
-      }
-
-      #resultScreen {
-        padding: 0 !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaket-Berita — Piket Online</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c30;--panel2:#16233c;--line:#26365a;--text:#eef2f8;--muted:#9fb0c9;--gold:#d4a72c;--green:#2fbf71;--red:#e5534b;--blue:#3b82f6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#0b1220,#0e1830);color:var(--text)}
+header{padding:22px 18px 14px;border-bottom:3px solid var(--gold);background:radial-gradient(900px 300px at 20% 0%,#1d335f,transparent)}
+h1{margin:0;font-size:30px;letter-spacing:.5px}h1 span{color:var(--gold)}
+.sub{color:var(--muted);margin-top:6px;max-width:900px;line-height:1.5}
+.clock{margin-top:10px;font-weight:700;color:#ffe08a}
+main{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:16px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{margin:0 0 12px;font-size:19px}h2 small{color:var(--muted);font-weight:400;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px;font:inherit}
+textarea{min-height:96px;resize:vertical}textarea#preview{min-height:420px;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.55}
+button{background:var(--gold);color:#1a1405;border:0;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}
+button.secondary{background:#22345c;color:var(--text)}button.green{background:var(--green);color:#04150b}button.danger{background:var(--red);color:#fff}
+button:hover{filter:brightness(1.08)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1}.row button{flex:0 0 auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#22345c;color:var(--text);text-decoration:none;padding:8px 11px;border-radius:999px;font-size:13px;border:1px solid var(--line)}
+.item{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+.item .grow{flex:1;min-width:0}.item a{color:#8fc1ff;word-break:break-all}.meta{color:var(--muted);font-size:12px;margin-top:3px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#26365a;font-size:11px;margin-right:5px}.badge.nasional{background:#14532d}.badge.amatir{background:#713f12}.badge.sosial{background:#4c1d95}
+.empty{color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:12px;margin-top:8px}
+.notice{background:#172a1c;border:1px solid #27633c;color:#b9f4cd;border-radius:10px;padding:10px 12px;display:none}
+footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
+@media(max-width:640px){h1{font-size:24px}.row>*{flex:1 1 100%}.row button{flex:1}}
+</style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+<body>
+<header>
+  <h1>🧥 JAKET-BERITA <span>— Piket Online</span></h1>
+  <div class="sub"><strong>Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual.</strong>
+  Cari berita online dan TV, kelompokkan per isu, lalu hasilkan laporan monitoring siap salin ke WhatsApp.</div>
+  <div class="clock" id="clock">Memuat jam WIB…</div>
+  <div class="sub">Jadwal piket: pukul 06.00 sampai 08.00 esok harinya.</div>
+</header>
+<main>
+<div class="notice" id="notice"></div>
 
-  <!-- HEADER UTAMA -->
-  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center font-extrabold text-lg tracking-tight">CAT</div>
-        <div>
-          <h1 class="font-bold text-base sm:text-lg leading-tight">Simulasi CAT SKD CPNS — Standar BKN</h1>
-          <p class="text-xs text-slate-300">KepmenPANRB No. 321 Tahun 2024 • Dibuat oleh <span class="text-amber-400 font-semibold">Best D Pamungkas</span></p>
-        </div>
-      </div>
-
-      <div id="navHeaderControls" class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="showScreen('setup')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold px-3 py-2 rounded-lg transition">
-          Beranda Ujian
-        </button>
-        <button type="button" onclick="openDashboard()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition">
-          Dashboard Skor
-        </button>
-        <button type="button" onclick="openDonationModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-lg transition">
-          Donasi Seikhlasnya
-        </button>
-        <button type="button" id="logoutBtn" onclick="logoutParticipant()" class="hidden bg-slate-800 hover:bg-rose-600 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg transition">
-          Keluar
-        </button>
-      </div>
-
-      <div id="examHeaderControls" class="hidden items-center gap-3">
-        <div class="hidden sm:block text-right">
-          <div id="headerParticipantName" class="text-xs font-semibold text-slate-200"></div>
-          <div id="headerExamMode" class="text-[11px] text-slate-400"></div>
-        </div>
-        <div class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg text-center">
-          <div class="text-[10px] uppercase tracking-wider text-slate-400">Sisa Waktu</div>
-          <div id="timerDisplay" class="font-mono font-bold text-lg text-emerald-400">100:00</div>
-        </div>
-        <button type="button" onclick="confirmFinishExam()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition shadow">
-          Selesai Ujian
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- HALAMAN 1: AKUN UNIK & KONFIGURASI PESERTA -->
-  <main id="setupScreen" class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-6">
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-slate-900 p-6 sm:p-8 text-white">
-        <span id="heroQuestionSummaryBadge" class="inline-block bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold px-3 py-1 rounded-full mb-3">
-          110 Soal • TWK (30) • TIU (35) • TKP (45)
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Computer Assisted Test (CAT) SKD CPNS</h2>
-        <p class="text-sm text-blue-100 max-w-2xl">
-          Soal-Soal akan selalu diupdate Sesuai dengan Peraturan Kemenpan RB dan BKN Terbaru.
-        </p>
-      </div>
-
-      <div id="authCard" class="p-6 sm:p-8 border-b border-slate-200 bg-slate-50/70">
-        <div id="loggedInAccountBanner" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-extrabold text-emerald-900">Anda Sudah Login</div>
-            <div id="loggedInAccountDetail" class="text-xs text-emerald-800 mt-0.5"></div>
-          </div>
-          <button type="button" onclick="logoutParticipant()" class="bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-lg transition">
-            Ganti Akun / Keluar
-          </button>
-        </div>
-
-        <div id="authFormsContainer">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div>
-              <h3 class="text-base font-extrabold text-slate-800">Akun Peserta Unik (Reset via Email)</h3>
-              <p class="text-xs text-slate-500">Daftar dengan email aktif agar kode reset password dapat dikirim langsung ke email Anda.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="activeSessionBadge" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full"></span>
-              <div class="inline-flex rounded-xl bg-slate-200 p-1 text-xs font-bold">
-                <button type="button" id="tabLoginBtn" onclick="switchAuthMode('login')" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm">
-                  Login
-                </button>
-                <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')" class="px-3 py-1.5 rounded-lg text-slate-700">
-                  Daftar Akun
-                </button>
-                <button type="button" id="tabResetBtn" onclick="switchAuthMode('reset')" class="px-3 py-1.5 rounded-lg text-slate-700">
-                  Reset Password
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div id="loginModePanel" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
-            <div>
-              <label for="loginUsernameInput" class="block text-xs font-bold text-slate-700 mb-1.5">
-                Nama Akun atau Email <span class="text-rose-600">*</span>
-              </label>
-              <input type="text" id="loginUsernameInput" placeholder="Nama akun atau email terdaftar..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-medium" />
-            </div>
-            <div>
-              <label for="loginPasswordInput" class="block text-xs font-bold text-slate-700 mb-1.5">
-                Password <span class="text-rose-600">*</span>
-              </label>
-              <input type="password" id="loginPasswordInput" placeholder="Masukkan password..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-medium" />
-            </div>
-            <div>
-              <button type="button" onclick="handleLoginSubmit()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">
-                Masuk ke Akun
-              </button>
-            </div>
-          </div>
-
-          <div id="registerModePanel" class="hidden grid-cols-1 sm:grid-cols-4 gap-4 items-end">
-            <div>
-              <label for="regUsernameInput" class="block text-xs font-bold text-slate-700 mb-1.5">
-                Nama Akun Unik <span class="text-rose-600">*</span>
-              </label>
-              <input type="text" id="regUsernameInput" placeholder="Contoh: Best D Pamungkas"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-medium" />
-            </div>
-            <div>
-              <label for="regEmailInput" class="block text-xs font-bold text-slate-700 mb-1.5">
-                Email Aktif <span class="text-rose-600">*</span>
-              </label>
-              <input type="email" id="regEmailInput" placeholder="nama@email.com"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-medium" />
-            </div>
-            <div>
-              <label for="regPasswordInput" class="block text-xs font-bold text-slate-700 mb-1.5">
-                Password (Min. 4) <span class="text-rose-600">*</span>
-              </label>
-              <input type="password" id="regPasswordInput" placeholder="Minimal 4 karakter"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-medium" />
-            </div>
-            <div>
-              <button type="button" onclick="handleRegisterSubmit()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">
-                Daftar Akun Baru
-              </button>
-            </div>
-          </div>
-
-          <div id="resetModePanel" class="hidden space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
-              <div class="sm:col-span-2">
-                <label for="resetEmailInput" class="block text-xs font-bold text-slate-700 mb-1.5">
-                  Email Terdaftar <span class="text-rose-600">*</span>
-                </label>
-                <input type="email" id="resetEmailInput" placeholder="Masukkan email saat pendaftaran..."
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-medium" />
-              </div>
-              <div>
-                <button type="button" id="sendResetOtpBtn" onclick="handleRequestResetOtp()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">
-                  Kirim Kode ke Email
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end pt-2 border-t border-slate-200">
-              <div>
-                <label for="resetOtpInput" class="block text-xs font-bold text-slate-700 mb-1.5">
-                  Kode 6 Digit dari Email <span class="text-rose-600">*</span>
-                </label>
-                <input type="text" id="resetOtpInput" maxlength="6" placeholder="Contoh: 482910"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-medium" />
-              </div>
-              <div>
-                <label for="resetNewPasswordInput" class="block text-xs font-bold text-slate-700 mb-1.5">
-                  Password Baru (Min. 4) <span class="text-rose-600">*</span>
-                </label>
-                <input type="password" id="resetNewPasswordInput" placeholder="Password pengganti"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-medium" />
-              </div>
-              <div>
-                <button type="button" onclick="handleConfirmResetOtp()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition">
-                  Verifikasi & Ubah Password
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p id="authFeedbackText" class="hidden text-xs font-semibold mt-2.5"></p>
-      </div>
-
-      <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2 space-y-5">
-          <div>
-            <label for="participantNameInput" class="block text-sm font-bold text-slate-700 mb-1.5">
-              Nama Lengkap Peserta <span class="text-rose-600">*</span>
-            </label>
-            <input type="text" id="participantNameInput" placeholder="Masukkan nama lengkap Anda..."
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm font-medium" />
-            <p id="nameProfanityWarning" class="hidden text-xs font-semibold text-rose-600 mt-1.5"></p>
-            <p class="text-xs text-slate-500 mt-1">Nama ini akan tercatat pada hasil ujian dan rekap database Google Sheets.</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="appliedFormationInput" class="block text-sm font-bold text-slate-700 mb-1.5">
-                Formasi yang Dilamar <span class="text-rose-600">*</span>
-              </label>
-              <input type="text" id="appliedFormationInput"
-                placeholder="Contoh: Terampil - Pranata Komputer"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm font-medium" />
-              <p id="formationProfanityWarning" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
-              <p class="text-[11px] text-slate-500 mt-1">Ketik formasi yang dilamar (misal: Terampil - Pranata Komputer).</p>
-            </div>
-
-            <div>
-              <label for="appliedInstitutionInput" class="block text-sm font-bold text-slate-700 mb-1.5">
-                Instansi yang Dilamar <span class="text-rose-600">*</span>
-              </label>
-              <input type="text" id="appliedInstitutionInput"
-                placeholder="Contoh: Kementerian Pertahanan"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-sm font-medium" />
-              <p id="institutionProfanityWarning" class="hidden text-xs font-semibold text-rose-600 mt-1"></p>
-              <p class="text-[11px] text-slate-500 mt-1">Ketik nama lengkap instansi (misal: Kementerian Pertahanan).</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label for="durationSelect" class="block text-sm font-bold text-slate-700 mb-1.5">Jalur & Durasi Ujian</label>
-              <select id="durationSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-medium">
-                <option value="100">Jalur Reguler (100 Menit)</option>
-                <option value="130">Disabilitas Sensorik Netra (130 Menit)</option>
-              </select>
-            </div>
-            <div>
-              <label for="orderSelect" class="block text-sm font-bold text-slate-700 mb-1.5">Urutan Paket Soal</label>
-              <select id="orderSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-medium">
-                <option value="standard">Standar BKN (TWK → TIU → TKP)</option>
-                <option value="shuffled">Acak Soal per Subtes</option>
-              </select>
-            </div>
-            <div>
-              <label for="subtestFocusSelect" class="block text-sm font-bold text-slate-700 mb-1.5">Mode Fokus Subtes</label>
-              <select id="subtestFocusSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-blue-600 outline-none text-sm font-medium">
-                <option value="ALL">Paket Lengkap (110 Soal)</option>
-                <option value="TWK">Fokus TWK (30 Soal)</option>
-                <option value="TIU">Fokus TIU (35 Soal)</option>
-                <option value="TKP">Fokus TKP (45 Soal)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="pt-2">
-            <button type="button" id="startExamBtn" onclick="startExam()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition text-base">
-              Mulai Ujian Simulasi CAT Sekarang
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-4">
-          <h3 class="font-bold text-sm text-slate-800 border-b border-slate-200 pb-2">Ketentuan Nilai Ambang Batas (BKN)</h3>
-          <div class="space-y-2.5 text-xs">
-            <div class="bg-white p-3 rounded-lg border border-slate-200">
-              <div class="flex justify-between font-bold text-slate-800">
-                <span id="twkCountLabel">1. TWK (30 Soal)</span>
-                <span class="text-blue-700">PG: 65</span>
-              </div>
-              <p class="text-slate-500 mt-1">Benar: +5 | Salah/Kosong: 0 | Maks: 150</p>
-            </div>
-            <div class="bg-white p-3 rounded-lg border border-slate-200">
-              <div class="flex justify-between font-bold text-slate-800">
-                <span id="tiuCountLabel">2. TIU (35 Soal)</span>
-                <span class="text-blue-700">PG: 80</span>
-              </div>
-              <p class="text-slate-500 mt-1">Benar: +5 | Salah/Kosong: 0 | Maks: 175</p>
-            </div>
-            <div class="bg-white p-3 rounded-lg border border-slate-200">
-              <div class="flex justify-between font-bold text-slate-800">
-                <span id="tkpCountLabel">3. TKP (45 Soal)</span>
-                <span class="text-blue-700">PG: 166</span>
-              </div>
-              <p class="text-slate-500 mt-1">Skala Poin: 1 s.d. 5 | Kosong: 0 | Maks: 225</p>
-            </div>
-          </div>
-          <div class="text-[11px] text-slate-500 pt-2 border-t border-slate-200 space-y-1">
-            <div>
-              Status Integrasi Sheet:
-              <span id="scriptConfigBadge" class="font-semibold"></span>
-            </div>
-            <div id="bankLoadStatus" class="text-slate-600 font-medium"></div>
-            <div class="text-slate-400">Auto-save aktif: aman jika halaman ter-refresh.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-slate-100 px-6 py-3 border-t border-slate-200 text-center text-xs text-slate-500">
-        Aplikasi Simulasi CAT SKD CPNS • Dibuat oleh <strong class="text-slate-700">Best D Pamungkas</strong>
-      </div>
-    </div>
-  </main>
-
-  <!-- HALAMAN 2: RUANG UJIAN CAT -->
-  <section id="examScreen" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 flex flex-col justify-between">
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
-            <div class="flex items-center gap-2">
-              <span id="questionSubtestBadge" class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">TWK</span>
-              <span id="questionCategoryLabel" class="text-xs font-medium text-slate-500">Nasionalisme</span>
-            </div>
-            <span id="questionNumberTitle" class="text-sm font-extrabold text-slate-700">Soal No. 1 dari 110</span>
-          </div>
-
-          <div id="questionText" class="text-sm sm:text-base text-slate-800 leading-relaxed mb-6 whitespace-pre-line"></div>
-          <div id="questionMedia" class="mb-6 hidden"></div>
-          <div id="optionsContainer" class="space-y-3"></div>
-        </div>
-
-        <div class="pt-6 mt-8 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="prevQuestion()" id="prevBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40">
-              ← Sebelumnya
-            </button>
-            <button type="button" onclick="toggleDoubt()" id="doubtBtn" class="px-4 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-sm font-semibold hover:bg-amber-200">
-              Ragu-Ragu
-            </button>
-          </div>
-          <button type="button" onclick="saveAndNext()" id="nextBtn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow">
-            Simpan & Lanjutkan →
-          </button>
-        </div>
-      </div>
-
-      <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-bold text-sm text-slate-800">Navigasi Nomor Soal</h3>
-          <span id="answeredCounter" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">0 / 110 Dijawab</span>
-        </div>
-
-        <div class="flex gap-1.5 mb-3">
-          <button type="button" onclick="filterNav('ALL')" class="nav-filter-btn flex-1 py-1.5 text-xs font-bold rounded-lg bg-slate-800 text-white" data-filter="ALL">Semua</button>
-          <button type="button" onclick="filterNav('TWK')" class="nav-filter-btn flex-1 py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700" data-filter="TWK">TWK</button>
-          <button type="button" onclick="filterNav('TIU')" class="nav-filter-btn flex-1 py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700" data-filter="TIU">TIU</button>
-          <button type="button" onclick="filterNav('TKP')" class="nav-filter-btn flex-1 py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-700" data-filter="TKP">TKP</button>
-        </div>
-
-        <div id="questionGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-[360px] overflow-y-auto custom-scroll p-1"></div>
-
-        <div class="mt-4 pt-3 border-t border-slate-200 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
-          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Sudah Dijawab</div>
-          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-Ragu</div>
-          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Belum Dijawab</div>
-          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-blue-600 bg-blue-100 inline-block"></span> Soal Aktif</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HALAMAN 3: HASIL UJIAN, RIWAYAT SEBELUM/SESUDAH & PEMBAHASAN -->
-  <section id="resultScreen" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div id="resultBanner" class="p-6 sm:p-8 text-white bg-slate-900 flex flex-wrap items-center justify-between gap-4">
-        <div class="max-w-2xl">
-          <span id="resultStatusBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2 bg-emerald-500 text-white">
-            MEMENUHI PASSING GRADE
-          </span>
-          <h2 id="resultParticipantTitle" class="text-2xl font-extrabold">Hasil Simulasi CAT SKD CPNS</h2>
-          <p id="resultFormationInfo" class="text-xs sm:text-sm text-amber-300 font-semibold mt-1"></p>
-          <p id="resultMetaInfo" class="text-xs text-slate-400 mt-1.5"></p>
-          <p id="resultFocusTargetNote" class="hidden text-xs text-emerald-300 font-semibold mt-1"></p>
-          <p id="resultComparisonNote" class="hidden text-xs text-sky-300 font-semibold mt-1"></p>
-        </div>
-        <div class="bg-white/10 backdrop-blur px-6 py-4 rounded-2xl text-center border border-white/15">
-          <div class="text-xs uppercase tracking-wider text-slate-300">Total Skor SKD</div>
-          <div id="totalScoreDisplay" class="text-4xl font-extrabold text-amber-400 mt-0.5">0</div>
-          <div class="text-[11px] text-slate-300">Maksimal 550</div>
-        </div>
-      </div>
-
-      <div id="sheetSyncStatus" class="px-6 py-3 bg-blue-50 border-b border-blue-100 text-xs font-medium text-blue-800 flex items-center justify-between gap-3">
-        <span id="sheetSyncText">Menyiapkan pengiriman hasil ke Google Sheets...</span>
-        <button type="button" onclick="retrySendToSheet()" id="retrySyncBtn" class="no-print hidden underline font-bold shrink-0">Kirim Ulang</button>
-      </div>
-
-      <div id="userAnomalyAlert" class="hidden mx-6 mt-4 p-4 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs sm:text-sm space-y-1">
-        <div class="font-extrabold flex items-center gap-2">
-          <span>⚠️ Peringatan Sistem Pemantauan (Anomali Terdeteksi)</span>
-        </div>
-        <p id="userAnomalyDetail" class="text-xs text-amber-800 leading-relaxed"></p>
-      </div>
-
-      <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="border border-slate-200 rounded-xl p-4">
-          <div class="flex justify-between items-center mb-1">
-            <span class="font-bold text-sm text-slate-700">Tes Wawasan Kebangsaan (TWK)</span>
-            <span id="twkPassBadge" class="text-xs font-bold px-2 py-0.5 rounded"></span>
-          </div>
-          <div class="text-3xl font-extrabold text-slate-900 my-1" id="twkScoreVal">0</div>
-          <div class="text-xs text-slate-500">Ambang Batas (PG): <strong>65</strong> / 150</div>
-        </div>
-
-        <div class="border border-slate-200 rounded-xl p-4">
-          <div class="flex justify-between items-center mb-1">
-            <span class="font-bold text-sm text-slate-700">Tes Intelegensia Umum (TIU)</span>
-            <span id="tiuPassBadge" class="text-xs font-bold px-2 py-0.5 rounded"></span>
-          </div>
-          <div class="text-3xl font-extrabold text-slate-900 my-1" id="tiuScoreVal">0</div>
-          <div class="text-xs text-slate-500">Ambang Batas (PG): <strong>80</strong> / 175</div>
-        </div>
-
-        <div class="border border-slate-200 rounded-xl p-4">
-          <div class="flex justify-between items-center mb-1">
-            <span class="font-bold text-sm text-slate-700">Tes Karakteristik Pribadi (TKP)</span>
-            <span id="tkpPassBadge" class="text-xs font-bold px-2 py-0.5 rounded"></span>
-          </div>
-          <div class="text-3xl font-extrabold text-slate-900 my-1" id="tkpScoreVal">0</div>
-          <div class="text-xs text-slate-500">Ambang Batas (PG): <strong>166</strong> / 225</div>
-        </div>
-      </div>
-
-      <div class="px-6 pb-4 no-print">
-        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-800">Riwayat Ujian Sebelum & Sesudah (Klik untuk Review)</h3>
-              <p class="text-[11px] text-slate-500">Bandingkan perkembangan skor dan buka pembahasan tiap sesi ujian.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button type="button" onclick="exportLocalHistoryToCsv()" class="text-xs font-bold text-blue-700 hover:underline">
-                Unduh Riwayat (CSV)
-              </button>
-              <button type="button" onclick="restoreClearedExamHistory()" class="restore-history-btn hidden text-xs font-bold text-emerald-700 hover:underline">
-                Pulihkan Riwayat
-              </button>
-              <button type="button" onclick="clearLocalExamHistory()" class="text-xs font-bold text-rose-700 hover:underline">
-                Hapus Riwayat Lokal
-              </button>
-              <span id="historyCountBadge" class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full">0 Sesi</span>
-            </div>
-          </div>
-          <div id="attemptHistoryList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-56 overflow-y-auto custom-scroll pr-1"></div>
-        </div>
-      </div>
-
-      <div class="px-6 pb-6 flex flex-wrap gap-3 no-print">
-        <button type="button" onclick="resetAndRestartFromSetup()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl">
-          Ulangi Simulasi Baru
-        </button>
-        <button type="button" onclick="retryWrongAndDoubtQuestions()" class="bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl">
-          Ulangi Soal Salah & Ragu
-        </button>
-        <button type="button" onclick="openDashboard()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl">
-          Lihat Dashboard Semua Skor
-        </button>
-        <button type="button" onclick="window.print()" class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl">
-          Cetak / Simpan PDF
-        </button>
-        <button type="button" id="toggleReviewBtn" onclick="toggleReviewSection()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold px-5 py-2.5 rounded-xl">
-          Lihat Kunci Jawaban & Pembahasan (110 Soal)
-        </button>
-      </div>
-    </div>
-
-    <footer class="text-center text-xs text-slate-500 pb-4">
-      Simulasi CAT SKD CPNS BKN • Dibuat oleh <strong class="text-slate-700">Best D Pamungkas</strong>
-    </footer>
-  </section>
-
-  <!-- HALAMAN 4: DASHBOARD SEMUA SKOR PESERTA -->
-  <section id="dashboardScreen" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-gradient-to-r from-slate-900 via-blue-900 to-blue-800 p-6 sm:p-7 text-white flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <span class="inline-block bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold px-3 py-1 rounded-full mb-2">
-            Rekapitulasi & Peringkat Peserta
-          </span>
-          <h2 class="text-2xl font-extrabold">Dashboard Semua Skor Peserta</h2>
-          <p id="dashboardSourceInfo" class="text-xs text-blue-100 mt-1">Memuat data skor peserta...</p>
-        </div>
-        <button type="button" onclick="refreshDashboardData()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
-          Muat Ulang Data Skor
-        </button>
-      </div>
-
-      <div class="p-6 grid grid-cols-2 lg:grid-cols-4 gap-4 border-b border-slate-200">
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <div class="text-xs font-semibold text-slate-500">Total Percobaan</div>
-          <div id="dashTotalAttempts" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <div class="text-xs font-semibold text-slate-500">Skor Tertinggi</div>
-          <div id="dashHighestScore" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <div class="text-xs font-semibold text-slate-500">Rata-Rata Skor</div>
-          <div id="dashAverageScore" class="text-2xl font-extrabold text-blue-700 mt-1">0</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <div class="text-xs font-semibold text-slate-500">Lulus Passing Grade</div>
-          <div id="dashPassCount" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
-        </div>
-      </div>
-
-      <div class="px-6 pt-5 grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-7 border border-slate-200 bg-slate-50/70 rounded-xl p-4 space-y-3">
-          <div>
-            <h3 class="text-sm font-extrabold text-slate-800">Grafik Perkembangan Skor (Paket Lengkap vs. Fokus)</h3>
-            <p id="trendPgSummary" class="text-[11px] text-slate-500">PG Acuan: TWK >= 65 • TIU >= 80 • TKP >= 166 (Total >= 311)</p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="bg-white border border-slate-200 rounded-lg p-2.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[11px] font-extrabold text-slate-800">Grafik Lengkap</span>
-                <span id="fullTrendBadge" class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">0 Sesi</span>
-              </div>
-              <div id="userFullTrendChart" class="min-h-[145px] flex items-center justify-center"></div>
-            </div>
-
-            <div class="bg-white border border-slate-200 rounded-lg p-2.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[11px] font-extrabold text-slate-800">Grafik Fokus</span>
-                <span id="focusTrendBadge" class="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">0 Sesi</span>
-              </div>
-              <div id="userFocusTrendChart" class="min-h-[145px] flex items-center justify-center"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 border border-blue-200 bg-blue-50/50 rounded-xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 id="dashUserHistoryTitle" class="text-sm font-extrabold text-slate-800">Ujian Sebelumnya (User Aktif)</h3>
-              <p class="text-[11px] text-slate-500">Klik Review untuk membuka pembahasan sesi sebelumnya.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="restoreClearedExamHistory()" class="restore-history-btn hidden text-[11px] font-bold text-emerald-700 hover:underline">
-                Pulihkan Riwayat
-              </button>
-              <button type="button" onclick="clearLocalExamHistory()" class="text-[11px] font-bold text-rose-700 hover:underline">
-                Hapus Riwayat Lokal
-              </button>
-              <span id="dashUserHistoryCount" class="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-1 rounded-full">0 Sesi</span>
-            </div>
-          </div>
-          <div id="dashUserHistoryList" class="grid grid-cols-1 gap-2 max-h-52 overflow-y-auto custom-scroll pr-1"></div>
-        </div>
-      </div>
-<div class="px-6 pt-4">
-        <div class="border border-emerald-200 bg-emerald-50/50 rounded-xl p-4 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-800">Donasi Terverifikasi</h3>
-              <p class="text-[11px] text-slate-500">Hanya menampilkan donasi yang sudah dicek dan disetujui (status TERVERIFIKASI).</p>
-            </div>
-            <span id="dashboardVerifiedDonationsCount" class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">0 Terverifikasi</span>
-          </div>
-          <div id="dashboardVerifiedDonationsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2"></div>
-        </div>
-      </div>
-      <div class="p-6 pb-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="scopeAllBtn" onclick="setDashboardScope('ALL')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white">
-            Semua Peserta
-          </button>
-          <button type="button" id="scopeMineBtn" onclick="setDashboardScope('MINE')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
-            Skor Saya Saja
-          </button>
-          <button type="button" id="scopeTop10Btn" onclick="setDashboardTop10Mode()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200">
-            10 Besar (Berurutan)
-          </button>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5">
-          <input type="text" id="dashboardSearchInput" oninput="renderDashboardTable()"
-            placeholder="Cari nama peserta, formasi, atau instansi..."
-            class="w-full sm:w-56 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-blue-600 outline-none" />
-          <select id="dashboardFilterInstansi" onchange="renderDashboardTable()"
-            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium focus:ring-2 focus:ring-blue-600 outline-none">
-            <option value="ALL">Semua Instansi</option>
-          </select>
-          <select id="dashboardFilterMode" onchange="renderDashboardTable()"
-            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium focus:ring-2 focus:ring-blue-600 outline-none">
-            <option value="ALL">Semua Mode</option>
-            <option value="FULL">Paket Lengkap</option>
-            <option value="FOCUS">Fokus Subtes</option>
-          </select>
-          <select id="dashboardFilterPg" onchange="renderDashboardTable()"
-            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium focus:ring-2 focus:ring-blue-600 outline-none">
-            <option value="ALL">Semua Status PG</option>
-            <option value="LULUS PG">LULUS PG</option>
-            <option value="TIDAK LULUS PG">TIDAK LULUS PG</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="px-6 pb-6 overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-              <th class="py-2.5 px-3 font-bold">#</th>
-              <th class="py-2.5 px-3 font-bold">Nama Peserta</th>
-              <th class="py-2.5 px-3 font-bold">Formasi</th>
-              <th class="py-2.5 px-3 font-bold">Instansi</th>
-              <th class="py-2.5 px-3 font-bold text-center">TWK</th>
-              <th class="py-2.5 px-3 font-bold text-center">TIU</th>
-              <th class="py-2.5 px-3 font-bold text-center">TKP</th>
-              <th class="py-2.5 px-3 font-bold text-center">Total</th>
-              <th class="py-2.5 px-3 font-bold text-center">Status PG</th>
-              <th class="py-2.5 px-3 font-bold">Waktu</th>
-            </tr>
-          </thead>
-          <tbody id="dashboardTableBody" class="divide-y divide-slate-100"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- PEMBAHASAN SOAL BERSAMA -->
-  <section id="reviewSection" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 pb-8 no-print">
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-        <div>
-          <h3 id="reviewSectionTitle" class="font-extrabold text-lg text-slate-800">Pembahasan Lengkap Soal SKD</h3>
-          <p id="reviewSessionSubtitle" class="text-xs text-slate-500"></p>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="renderReview('ALL')" data-subtest="ALL" class="review-subtest-btn active-subtest px-3 py-1 text-xs font-bold rounded-lg bg-slate-800 text-white">Semua</button>
-          <button type="button" onclick="renderReview('TWK')" data-subtest="TWK" class="review-subtest-btn px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">TWK</button>
-          <button type="button" onclick="renderReview('TIU')" data-subtest="TIU" class="review-subtest-btn px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">TIU</button>
-          <button type="button" onclick="renderReview('TKP')" data-subtest="TKP" class="review-subtest-btn px-3 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-700">TKP</button>
-          <select id="reviewCategoryFilter" onchange="renderReview(document.querySelector('.review-subtest-btn.active-subtest')?.dataset.subtest || 'ALL')"
-            class="px-2.5 py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white text-slate-700">
-            <option value="ALL">Semua Kategori</option>
-          </select>
-          <button type="button" id="reviewOnlyWeakBtn" onclick="toggleReviewWeakOnly()"
-            class="px-3 py-1 text-xs font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">
-            Hanya Salah / Poin &lt; 5
-          </button>
-        </div>
-      </div>
-
-      <div id="reviewSubtestStats" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
-      <div id="reviewCategoryStats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-
-      <div id="reviewList" class="space-y-4 max-h-[650px] overflow-y-auto custom-scroll pr-2"></div>
-    </div>
-  </section>
-
-  <footer class="text-center text-xs text-slate-500 pb-4">
-    Simulasi CAT SKD CPNS BKN • Dibuat oleh <strong class="text-slate-700">Best D Pamungkas</strong>
-  </footer>
-
-  <!-- MODAL DONASI SEIKHLASNYA -->
-  <div id="donationModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full overflow-hidden">
-      <div class="bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 p-5 text-white flex items-center justify-between gap-3">
-        <div>
-          <span class="inline-block bg-white/20 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1">
-            Dukungan Pengembangan Aplikasi
-          </span>
-          <h3 class="text-lg font-extrabold">Donasi Seikhlasnya</h3>
-          <p class="text-xs text-amber-50 mt-0.5">Bantu pembaruan bank soal, server, dan fitur simulasi CAT SKD CPNS.</p>
-        </div>
-        <button type="button" onclick="closeDonationModal()" class="bg-white/20 hover:bg-white/30 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
-          Tutup
-        </button>
-      </div>
-
-      <div class="p-5 space-y-4 text-xs sm:text-sm">
-        <div>
-          <div class="text-xs font-bold text-slate-700 mb-2">Pilihan Nominal Cepat (Opsional)</div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-amount="Rp10.000" onclick="selectDonationPreset('Rp10.000')" class="donation-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100">Rp10.000</button>
-            <button type="button" data-amount="Rp25.000" onclick="selectDonationPreset('Rp25.000')" class="donation-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100">Rp25.000</button>
-            <button type="button" data-amount="Rp50.000" onclick="selectDonationPreset('Rp50.000')" class="donation-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100">Rp50.000</button>
-            <button type="button" data-amount="Seikhlasnya" onclick="selectDonationPreset('Seikhlasnya')" class="donation-preset-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white">Seikhlasnya</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="donationSenderInput" class="block text-xs font-bold text-slate-700 mb-1">Nama / Inisial (Opsional)</label>
-            <input type="text" id="donationSenderInput" placeholder="Contoh: Peserta CPNS"
-              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 outline-none" />
-          </div>
-          <div>
-            <label for="donationAmountInput" class="block text-xs font-bold text-slate-700 mb-1">Nominal / Catatan</label>
-            <input type="text" id="donationAmountInput" value="Seikhlasnya"
-              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-amber-500 outline-none" />
-          </div>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="text-[11px] font-bold text-slate-500">E-Wallet / Shopee Pay</div>
-              <div class="text-xs font-extrabold text-slate-800">082388494114 • a.n. Budiman Putra</div>
-            </div>
-            <button type="button" onclick="copyDonationText('082388494114', 'donationCopyFeedback')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0">
-              Salin Nomor
-            </button>
-          </div>
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
-            <div>
-              <div class="text-[11px] font-bold text-slate-500">Rekening Bank</div>
-              <div class="text-xs font-extrabold text-slate-800">Bank BSI: 1149630924 - a.n. Budiman Putra</div>
-            </div>
-            <button type="button" onclick="copyDonationText('1149630924', 'donationCopyFeedback')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shrink-0">
-              Salin Rekening
-            </button>
-          </div>
-          <p id="donationCopyFeedback" class="hidden text-[11px] font-bold text-emerald-700"></p>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <button type="button" onclick="confirmDonationNote()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
-            Kirim Ucapan Dukungan
-          </button>
-          <button type="button" onclick="closeDonationModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-            Selesai
-          </button>
-        </div>
-
-        <p id="donationThankYouNote" class="hidden text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-3"></p>
-      </div>
-    </div>
+<section>
+  <h2>1. Data laporan <small>— nama Pawas dan petugas piket diinput manual</small></h2>
+  <div class="grid">
+    <div><label for="format">Format laporan</label>
+      <select id="format">
+        <option value="sore">Laporan sore media online 08.00–18.00 (Karo Infohan)</option>
+        <option value="whatsapp" selected>Laporan WhatsApp 06.00–21.00 (gabungan)</option>
+        <option value="pagi">Laporan pagi gabungan 08.00–06.00 esoknya (Kabag Opini)</option>
+      </select></div>
+    <div><label for="tglMulai">Tanggal mulai</label><input type="date" id="tglMulai"></div>
+    <div><label for="tglSelesai">Tanggal selesai</label><input type="date" id="tglSelesai"></div>
+    <div><label for="pawas">Nama Pawas (input manual)</label><input id="pawas" placeholder="Contoh: Pembina IV/a Nama, S.Ikom., M.AP"></div>
+    <div><label for="petugas1">Petugas piket 1 (input manual)</label><input id="petugas1" placeholder="Nama petugas piket 1"></div>
+    <div><label for="petugas2">Petugas piket 2 (input manual)</label><input id="petugas2" placeholder="Nama petugas piket 2"></div>
+    <div><label for="petugas3">Petugas piket 3 (bila ada)</label><input id="petugas3" placeholder="Nama petugas piket 3"></div>
   </div>
+</section>
 
-  <script src="js/config.js?v=7"></script>
-  <script src="js/questions.js?v=7"></script>
-  <script src="js/auth.js?v=7"></script>
-  <script src="js/dashboard.js?v=7"></script>
-  <script src="js/exam.js?v=7"></script>
+<section>
+  <h2>2. Cari berita <small>— klik kata kunci, salin tautan berita yang relevan</small></h2>
+  <div class="chips" id="chips"></div>
+  <p class="sub">Tombol di atas membuka pencarian berita terbaru. Untuk TV, catat stasiun, jam tayang, dan judulnya pada formulir Media Elektronik di bawah.</p>
+</section>
+
+<section>
+  <h2>3. Berita online <small>— tempel banyak tautan sekaligus, satu tautan per baris</small></h2>
+  <div class="grid">
+    <div><label for="isu">Nama isu utama (kosongkan untuk deteksi otomatis)</label>
+      <input id="isu" placeholder="Contoh: Menhan Sjafrie Tinjau Wamena"></div>
+  </div>
+  <div style="height:10px"></div>
+  <label for="links">Tautan berita</label>
+  <textarea id="links" placeholder="https://www.antaranews.com/berita/...&#10;https://www.cnnindonesia.com/nasional/..."></textarea>
+  <div style="height:10px"></div>
+  <div class="row">
+    <button id="addLinks" type="button">Tambahkan &amp; klasifikasikan</button>
+    <button id="sample" type="button" class="secondary">Isi contoh data</button>
+    <button id="clearLinks" type="button" class="danger">Kosongkan berita online</button>
+  </div>
+  <div id="linkList"></div>
+</section>
+
+<section>
+  <h2>4. Media elektronik / TV</h2>
+  <div class="grid">
+    <div><label for="tvStation">Stasiun TV</label>
+      <select id="tvStation"><option>Metro TV</option><option>TV One</option><option>CNN</option><option>iNews</option><option>RCTI</option><option>TVRI</option><option>Garuda TV</option><option>Sindonews TV</option><option>Kompas TV</option><option>Trans7</option><option>SCTV</option><option>Indosiar</option></select></div>
+    <div><label for="tvTime">Jam tayang (WIB)</label><input type="time" id="tvTime"></div>
+    <div><label for="tvKind">Jenis</label>
+      <select id="tvKind"><option value="berita">Berita TV</option><option value="running">Running text</option></select></div>
+    <div><label for="tvTitle">Judul berita</label><input id="tvTitle" placeholder="Judul yang tayang di TV"></div>
+  </div>
+  <div style="height:10px"></div>
+  <button id="addTv" type="button">Tambahkan berita TV</button>
+  <div id="tvList"></div>
+</section>
+
+<section>
+  <h2>5. E-paper &amp; media sosial</h2>
+  <div class="grid">
+    <div><label for="epaperUrl">Tautan e-paper</label><input id="epaperUrl" placeholder="https://..."></div>
+    <div><label for="epaperTitle">Judul berita e-paper</label><input id="epaperTitle" placeholder="Judul berita"></div>
+  </div>
+  <div style="height:10px"></div>
+  <button id="addEpaper" type="button" class="secondary">Tambahkan e-paper</button>
+  <div id="epaperList"></div>
+  <div style="height:16px"></div>
+  <div class="grid">
+    <div><label for="socialPlatform">Platform</label>
+      <select id="socialPlatform"><option>Instagram</option><option>Facebook</option><option>Twitter (X)</option><option>Youtube</option><option>TikTok</option></select></div>
+    <div><label for="socialUrl">Tautan unggahan</label><input id="socialUrl" placeholder="https://..."></div>
+  </div>
+  <div style="height:10px"></div>
+  <button id="addSocial" type="button" class="secondary">Tambahkan media sosial</button>
+  <div id="socialList"></div>
+</section>
+
+<section>
+  <h2>6. Berita menonjol, analisa &amp; saran</h2>
+  <div class="row">
+    <div><label for="menonjolCandidate">Kandidat judul menonjol (prioritas: Menhan, Wamenhan, Karo Infohan)</label>
+      <select id="menonjolCandidate"><option value="">— tambahkan berita dulu —</option></select></div>
+    <button id="applyMenonjol" type="button" class="secondary">Pakai pilihan ini</button>
+  </div>
+  <p class="sub">Hasil pilihan masuk ke kolom Berita menonjol di bawah dan tetap bisa diubah manual sebelum laporan dibuat.</p>
+  <div class="grid">
+    <div><label for="menonjol">Berita menonjol</label><textarea id="menonjol" placeholder="Isu paling menonjol selama periode piket"></textarea></div>
+    <div><label for="analisa">Analisa</label><textarea id="analisa" placeholder="Analisa arah pemberitaan"></textarea></div>
+    <div><label for="saran">Saran</label><textarea id="saran" placeholder="Saran tindak lanjut"></textarea></div>
+  </div>
+  <div style="height:10px"></div>
+  <button id="draft" type="button" class="secondary">Buatkan draf dari data berita</button>
+</section>
+
+<section>
+  <h2>7. Hasil laporan <small>— siap salin ke WhatsApp</small></h2>
+  <div class="row">
+    <button id="generate" type="button">Buat laporan</button>
+    <button id="copy" type="button" class="green">Salin laporan</button>
+    <button id="download" type="button" class="secondary">Unduh .txt</button>
+    <button id="reset" type="button" class="danger">Reset semua data</button>
+  </div>
+  <div style="height:10px"></div>
+  <textarea id="preview" readonly placeholder="Hasil laporan akan muncul di sini…"></textarea>
+</section>
+</main>
+<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual</footer>
+<script>
+const $=id=>document.getElementById(id);
+const NASIONAL=["tribunnews.com","garuda.tv","voi.id","antaranews.com","cnnindonesia.com","tvrinews.com","beritasatu.com","sindonews.com","kumparan.com","mediaindonesia.com","merdeka.com","cnbcindonesia.com","metrotvnews.com","kompas.com","kompas.id","detik.com","msn.com","republika.co.id","pikiran-rakyat.com","tvonenews.com","inews.id","rctiplus.com","tvri.go.id","liputan6.com","tempo.co","jpnn.com","okezone.com","suara.com","idntimes.com","viva.co.id","beritasatu.com","sindonews.com","inews.id"];
+const MEDIA_NAME={"tribunnews.com":"Tribun News","garuda.tv":"Garuda TV","voi.id":"Voi","antaranews.com":"Antara","cnnindonesia.com":"CNN Indonesia","tvrinews.com":"TVRI News","beritasatu.com":"Berita Satu","sindonews.com":"Sindo News","kumparan.com":"Kumparan","mediaindonesia.com":"Media Indonesia","merdeka.com":"Merdeka","cnbcindonesia.com":"CNBC Indonesia","metrotvnews.com":"Metro TV News","kompas.com":"Kompas","kompas.id":"Kompas","detik.com":"Detik","msn.com":"MSN","republika.co.id":"Republika","pikiran-rakyat.com":"Pikiran Rakyat","youtube.com":"Youtube","youtu.be":"Youtube","instagram.com":"Instagram","facebook.com":"Facebook","x.com":"Twitter (X)","twitter.com":"Twitter (X)","tiktok.com":"TikTok"};
+const KEYWORDS=["Kemhan","TNI","Menhan Sjafrie","Wamenhan","Karo Infohan","Panglima TNI","Kasad","Kasal","Kasau","Komcad","alutsista","Papua","Wamena"];
+let state={links:[],tv:[],epaper:[],sosial:[]};
+try{const saved=JSON.parse(localStorage.getItem("piketOnline")||"null");if(saved)state=saved;}catch(e){}
+function save(){localStorage.setItem("piketOnline",JSON.stringify(state));}
+function notice(msg){const n=$("notice");n.textContent=msg;n.style.display="block";setTimeout(()=>n.style.display="none",3500);}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function hostOf(url){try{return new URL(url).hostname.replace(/^www\./,"").replace(/^(m|amp|wow|wartakota|video|nasional|regional|yogyakarta|jatim|matabandung|ntt|sulsel)\./,"");}catch(e){return "";}}
+function mediaName(url){const h=hostOf(url);for(const k in MEDIA_NAME){if(h===k||h.endsWith("."+k))return MEDIA_NAME[k];}
+  const base=h.split(".")[0]||"Media";return base.charAt(0).toUpperCase()+base.slice(1);}
+function categoryOf(url){const h=hostOf(url);
+  if(["youtube.com","youtu.be","instagram.com","facebook.com","x.com","twitter.com","tiktok.com"].some(d=>h===d||h.endsWith("."+d)))return"sosial";
+  if(NASIONAL.some(d=>h===d||h.endsWith("."+d)))return"nasional";return"amatir";}
+function titleFromUrl(url){try{const p=new URL(url).pathname.split("/").filter(Boolean).pop()||"";
+  return decodeURIComponent(p).replace(/\.(html?|php)$/i,"").replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase()).trim();}catch(e){return "";}}
+function detectIssue(url){const t=(url+" "+titleFromUrl(url)).toLowerCase();
+  if(t.includes("wamena"))return"Menhan Sjafrie Tinjau Wamena";
+  if(t.includes("jerman"))return"Wamenhan Marsekal TNI Yusuf Terima Wamenhan Jerman";
+  if(t.includes("sri lanka")||t.includes("sri-lanka"))return"Wamenhan Bahas Kerja Sama Pertahanan Indonesia–Sri Lanka";
+  if(t.includes("karo infohan"))return"Karo Infohan Setjen Kemhan";
+  if(t.includes("wamenhan"))return"Wamenhan";
+  if(t.includes("menhan"))return"Menhan Sjafrie";
+  if(t.includes("papua"))return"Pemulihan Keamanan Papua";
+  return"Berita Kemhan-TNI";}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function renderList(el,items,html){el.innerHTML=items.length?items.map(html).join(""):'<div class="empty">Belum ada data.</div>';}
+function render(){
+  renderList($("linkList"),state.links,(x,i)=>`<div class="item"><div class="grow">
+    <span class="badge ${x.kategori}">${x.kategori}</span><span class="badge">${esc(x.isu)}</span>
+    <strong>${esc(x.media)}</strong><div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div>
+    <div class="meta">${esc(x.judul)}</div></div>
+    <button type="button" class="danger" data-del-link="${i}">Hapus</button></div>`);
+  renderList($("tvList"),state.tv,(x,i)=>`<div class="item"><div class="grow"><strong>${esc(x.station)}</strong>
+    <span class="badge">${x.kind==="running"?"Running text":"Berita TV"}</span>
+    <div>Pukul ${esc(x.time.replace(":","."))} WIB: ${esc(x.title)}</div></div>
+    <button type="button" class="danger" data-del-tv="${i}">Hapus</button></div>`);
+  renderList($("epaperList"),state.epaper,(x,i)=>`<div class="item"><div class="grow"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a>
+    <div class="meta">${esc(x.title)}</div></div><button type="button" class="danger" data-del-epaper="${i}">Hapus</button></div>`);
+  renderList($("socialList"),state.sosial,(x,i)=>`<div class="item"><div class="grow"><strong>${esc(x.platform)}</strong>
+    <div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div></div>
+    <button type="button" class="danger" data-del-social="${i}">Hapus</button></div>`);
+  document.querySelectorAll("[data-del-link]").forEach(b=>b.onclick=()=>{state.links.splice(+b.dataset.delLink,1);save();render();});
+  document.querySelectorAll("[data-del-tv]").forEach(b=>b.onclick=()=>{state.tv.splice(+b.dataset.delTv,1);save();render();});
+  document.querySelectorAll("[data-del-epaper]").forEach(b=>b.onclick=()=>{state.epaper.splice(+b.dataset.delEpaper,1);save();render();});
+  document.querySelectorAll("[data-del-social]").forEach(b=>b.onclick=()=>{state.sosial.splice(+b.dataset.delSocial,1);save();render();});
+  renderCandidates();
+}
+function priorityScore(text){
+  const t=String(text||"").toLowerCase();
+  if(t.includes("menhan")&&!t.includes("wamenhan"))return 300;
+  if(t.includes("wamenhan")||t.includes("wakil menteri pertahanan"))return 200;
+  if(t.includes("karo infohan")||t.includes("kepala biro informasi pertahanan"))return 100;
+  return 0;
+}
+function candidates(){
+  const counts={};state.links.forEach(x=>{if(x.isu!=="Berita Kemhan-TNI")counts[x.isu]=(counts[x.isu]||0)+1;});
+  const issues=Object.entries(counts).map(([isu,n])=>({label:`${isu} (${n} berita online)`,value:isu,score:priorityScore(isu)+n}));
+  const tv=state.tv.filter(x=>x.kind==="berita").map(x=>({label:`TV ${x.station}: ${x.title}`,value:x.title,score:priorityScore(x.title)+5}));
+  const titles=state.links.map(x=>({label:`${x.media}: ${x.judul}`,value:x.judul,score:priorityScore(x.judul+" "+x.isu)})).filter(x=>x.value);
+  const seen=new Set(),out=[];
+  [...issues,...tv,...titles].sort((a,b)=>b.score-a.score).forEach(c=>{if(c.value&&!seen.has(c.value)){seen.add(c.value);out.push(c);}});
+  return out.slice(0,12);
+}
+function renderCandidates(){
+  const sel=$("menonjolCandidate"),cur=sel.value,list=candidates();
+  sel.innerHTML=list.length?list.map(c=>`<option value="${esc(c.value)}">${esc(c.label)}</option>`).join(""):'<option value="">— tambahkan berita dulu —</option>';
+  if(list.some(c=>c.value===cur))sel.value=cur;
+}
+</script>
+<script>
+const HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function fmtDate(v){if(!v)return"-";const d=new Date(v+"T00:00:00");return `${HARI[d.getDay()]}, ${String(d.getDate()).padStart(2,"0")} ${BULAN[d.getMonth()]} ${d.getFullYear()}`;}
+function todayWIB(offset=0){const d=new Date(Date.now()+offset*864e5);return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta"}).format(d);}
+function groupBy(arr,key){const m=new Map();arr.forEach(x=>{const k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x);});return m;}
+function onlineBlock(items){
+  let out="";
+  [["nasional","A. Media Online Nasional:"],["amatir","B. Media Online Amatir:"]].forEach(([kat,label])=>{
+    const sub=items.filter(x=>x.kategori===kat);if(!sub.length)return;
+    out+=`\n${label}\n`;let n=0;
+    groupBy(sub,x=>x.media).forEach((list,media)=>{n++;out+=`\n${n}. ${media}:\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});
+  });
+  const sos=items.filter(x=>x.kategori==="sosial");
+  if(sos.length){out+=`\nC. Media Sosial:\n`;let n=0;
+    groupBy(sos,x=>x.media).forEach((list,media)=>{n++;out+=`\n${n}. ${media}:\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});}
+  return out;
+}
+function issueBlocks(){
+  let out="";const groups=groupBy(state.links,x=>x.isu);
+  const ordered=[...groups.keys()].sort((a,b)=>a==="Berita Kemhan-TNI"?1:b==="Berita Kemhan-TNI"?-1:groups.get(b).length-groups.get(a).length);
+  ordered.forEach(isu=>{out+=`\n*${isu}*\n`+onlineBlock(groups.get(isu));});
+  return out;
+}
+function tvBlock(){
+  let out="\n*I. Media Elektronik:*\n\nA. Berita TV:\n";
+  const berita=state.tv.filter(x=>x.kind==="berita");
+  if(berita.length){let n=0;groupBy(berita,x=>x.station).forEach((list,st)=>{n++;out+=`\n${n}. ${st}:\n`+
+    list.sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`- Pukul ${x.time.replace(":",".")} WIB: ${x.title}`).join("\n")+"\n";});}
+  else out+="\n-\n";
+  out+="\nB. Running text:\n";
+  const run=state.tv.filter(x=>x.kind==="running");
+  if(run.length){let n=0;groupBy(run,x=>x.station).forEach((list,st)=>{n++;out+=`\n${n}. ${st}:\n`+
+    list.sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`- Pukul ${x.time.replace(":",".")} WIB: ${x.title}`).join("\n")+"\n";});}
+  else out+="\n-\n";
+  out+=`\nC. Berita menonjol:\n${$("menonjol").value.trim()||"-"}\n`;
+  out+=`\nD. Analisa:\n${$("analisa").value.trim()||"-"}\n`;
+  out+=`\nE. Saran:\n${$("saran").value.trim()||"-"}\n\n=======================\n`;
+  return out;
+}
+function socialBlock(){
+  const platforms=["Instagram","Facebook","Twitter (X)","Youtube","TikTok"];
+  let out="\nC. Sosial Media:\n";
+  platforms.forEach((p,i)=>{out+=`${i+1}. ${p}:\n`;
+    state.sosial.filter(x=>x.platform===p).forEach(x=>out+=`- ${x.url}\n`);});
+  return out;
+}
+function footer(){
+  const petugas=[$("petugas1").value,$("petugas2").value,$("petugas3").value].map(s=>s.trim()).filter(Boolean);
+  return `\nDemikian dilaporkan, mmp.\n\nPawas :\n${$("pawas").value.trim()||"<nama Pawas>"}\n\nPiket monitoring:\n`+
+    (petugas.length?petugas.map((p,i)=>`${i+1}.  ${p}`).join("\n"):"1.  <nama petugas piket>")+"\n";
+}
+function generate(){
+  const f=$("format").value,mulai=fmtDate($("tglMulai").value),selesai=fmtDate($("tglSelesai").value);
+  let r="";
+  if(f==="sore"){
+    r=`Kepada\nYth. Karo Infohan Setjen Kemhan\n\nSelamat sore,\nmohon izin melaporkan hasil Monitoring Berita Media Online Kemhan - TNI, hari ${mulai}, pukul 08.00 s.d 18.00 WIB, sbb :\n`;
+    r+=issueBlocks()+socialBlock();
+  }else if(f==="whatsapp"){
+    r=`Kepada Yth.\nKabag Opini Biro Infohan Setjen Kemhan\n\nSelamat malam,\nizin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI, hari ${mulai} pukul 06.00 WIB s.d. pukul 21.00 WIB, sbb:\n`;
+    r+=tvBlock()+`\n*II. Media Online:*\n`+issueBlocks();
+    r+=`\n*III. Epaper:*\n`+(state.epaper.length?state.epaper.map((x,i)=>`\n${i+1}. ${x.url}\n- ${x.title}`).join("\n")+"\n":"\n-\n");
+  }else{
+    r=`Kepada Yth.\nKabag Opini Biro Infohan Setjen Kemhan\n\nSelamat pagi,\nizin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI, hari ${mulai} pukul 08.00 WIB s.d. ${selesai} pukul 06.00 WIB, sbb:\n`;
+    r+=tvBlock()+`\n*II. Media Online:*\n`+issueBlocks();
+    r+=`\n*III. Epaper:*\n`+(state.epaper.length?state.epaper.map((x,i)=>`\n${i+1}. ${x.url}\n- ${x.title}`).join("\n")+"\n":"\n-\n");
+  }
+  r+=footer();$("preview").value=r;return r;
+}
+$("addLinks").onclick=()=>{
+  const urls=$("links").value.split(/\s+/).map(s=>s.trim()).filter(s=>/^https?:\/\//i.test(s));
+  const isuManual=$("isu").value.trim();let added=0,dup=0;
+  urls.forEach(url=>{if(state.links.some(x=>x.url===url)){dup++;return;}
+    state.links.push({id:uid(),url,media:mediaName(url),kategori:categoryOf(url),isu:isuManual||detectIssue(url),judul:titleFromUrl(url)});added++;});
+  $("links").value="";save();render();notice(`${added} tautan ditambahkan${dup?`, ${dup} duplikat dilewati`:""}.`);
+};
+$("clearLinks").onclick=()=>{state.links=[];save();render();};
+$("addTv").onclick=()=>{const title=$("tvTitle").value.trim(),time=$("tvTime").value;
+  if(!title||!time)return notice("Isi jam tayang dan judul berita TV dulu ya.");
+  state.tv.push({station:$("tvStation").value,time,kind:$("tvKind").value,title});$("tvTitle").value="";save();render();};
+$("addEpaper").onclick=()=>{const url=$("epaperUrl").value.trim();if(!url)return;
+  state.epaper.push({url,title:$("epaperTitle").value.trim()});$("epaperUrl").value="";$("epaperTitle").value="";save();render();};
+$("addSocial").onclick=()=>{const url=$("socialUrl").value.trim();if(!url)return;
+  state.sosial.push({platform:$("socialPlatform").value,url});$("socialUrl").value="";save();render();};
+$("applyMenonjol").onclick=()=>{const v=$("menonjolCandidate").value;
+  if(!v)return notice("Belum ada kandidat, tambahkan berita dulu ya.");
+  $("menonjol").value=v;notice("Judul menonjol terisi dari pilihan sistem, masih bisa diubah manual.");};
+$("draft").onclick=()=>{
+  const c=candidates();if(c.length&&!$("menonjol").value.trim())$("menonjol").value=c[0].value;
+  const isuCount=groupBy(state.links,x=>x.isu).size;
+  $("analisa").value=`Selama periode monitoring terdapat ${state.links.length} tautan berita online dalam ${isuCount} kelompok isu dan ${state.tv.length} catatan berita TV/running text. Pemberitaan terbanyak berkaitan dengan ${c.length?c[0].value:"berita Kemhan-TNI"}. Perlu dipantau perkembangan isu tersebut pada media nasional, media amatir, dan media sosial.`;
+  $("saran").value="Melanjutkan pemantauan isu menonjol, memverifikasi informasi yang berkembang di media sosial, dan menyiapkan bahan keterangan resmi apabila diperlukan.";
+  notice("Draf berita menonjol, analisa, dan saran dibuat. Silakan disunting manual.");
+};
+$("generate").onclick=()=>{generate();notice("Laporan dibuat. Periksa lagi sebelum disalin ya.");};
+$("copy").onclick=async()=>{if(!$("preview").value)generate();
+  try{await navigator.clipboard.writeText($("preview").value);notice("Laporan tersalin, siap ditempel ke WhatsApp.");}
+  catch(e){$("preview").select();document.execCommand("copy");notice("Laporan tersalin.");}};
+$("download").onclick=()=>{if(!$("preview").value)generate();
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("preview").value],{type:"text/plain"}));
+  a.download="laporan-piket-online.txt";a.click();URL.revokeObjectURL(a.href);};
+$("reset").onclick=()=>{if(!confirm("Reset semua data berita dan laporan?"))return;
+  state={links:[],tv:[],epaper:[],sosial:[]};save();render();$("preview").value="";};
+$("sample").onclick=()=>{
+  $("links").value=["https://wow.tribunnews.com/news/418321/menhan-sjafrie-tinjau-wamena-usai-kerusuhan-fokus-kebutuhan-dasar-dan-keamanan",
+  "https://www.cnnindonesia.com/nasional/20261204081518-20-1434821/pemerintah-pulihkan-wamena-buka-penerbangan-dan-perbaiki-rumah-warga",
+  "https://www.antaranews.com/berita/5898039/babel-bersinergi-dengan-tni-perkuat-keamanan-kemaritiman"].join("\n");
+  if(!state.tv.length)state.tv.push({station:"Metro TV",time:"07:39",kind:"berita",title:"Presiden Utus Menhan Tinjau Situasi Di Wamena"});
+  save();render();notice("Contoh data dimuat. Nama Pawas dan petugas tetap diinput manual ya.");};
+$("chips").innerHTML=KEYWORDS.map(k=>`<a class="chip" target="_blank" rel="noopener" href="https://news.google.com/search?q=${encodeURIComponent(k+" Kemhan TNI")}&hl=id&gl=ID&ceid=ID:id">🔎 ${k}</a>`).join("")+
+  `<a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("Kemhan TNI berita hari ini")}">▶️ Youtube Kemhan/TNI</a>`;
+function tick(){const now=new Date();
+  $("clock").textContent=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now)+" WIB";}
+setInterval(tick,1000);tick();
+$("tglMulai").value=todayWIB(0);$("tglSelesai").value=todayWIB(1);
+render();
+</script>
 </body>
 </html>
