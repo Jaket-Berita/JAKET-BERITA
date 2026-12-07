@@ -34,3 +34,21 @@ Unggah `index.html` ini ke root repo `Jaket-Berita/JAKET-BERITA`
 menggantikan `index.html` lama, lalu aktifkan GitHub Pages dari
 branch utama. Folder `js/` lama aplikasi Bank-Best dapat dihapus
 setelah tampilan baru terverifikasi.
+
+## Database Google Spreadsheet
+
+Berita online diambil otomatis tiap 15 menit oleh Google Apps Script
+ke spreadsheet "Piket Online - Database Jaket-Berita". Di aplikasi,
+buka bagian **2. Database Berita (Google Spreadsheet)**:
+
+1. URL API sudah terisi bawaan.
+2. Isi **token API** pada kolom password. Token tidak ditulis di
+   repo/aplikasi; token hanya tersimpan di localStorage browser
+   petugas yang memasukkannya.
+3. Klik **Muat berita dari database**, saring menurut status,
+   pencarian, dan jam bebas di bagian 1 bila pimpinan meminta berita
+   jam tertentu.
+4. Centang berita, atur kelompok isu/status/tanda menonjol, simpan
+   balik ke Sheet, lalu **Masukkan tercentang ke laporan**.
+5. Setelah laporan terbentuk, **Simpan laporan ke database**
+   menyimpannya sebagai draf di tab Laporan.

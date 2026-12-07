@@ -29,6 +29,12 @@ button:hover{filter:brightness(1.08)}.row{display:flex;gap:10px;flex-wrap:wrap;a
 .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#93303f;font-size:11px;margin-right:5px}.badge.nasional{background:#14532d}.badge.amatir{background:#713f12}.badge.sosial{background:#4c1d95}
 .empty{color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:12px;margin-top:8px}
 .notice{background:#172a1c;border:1px solid #27633c;color:#b9f4cd;border-radius:10px;padding:10px 12px;display:none}
+
+.dbitem{display:grid;grid-template-columns:auto 1fr;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+.dbitem input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--gold)}
+.dbcontrols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:8px}
+.dbcontrols label{margin:0}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
 footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 @media(max-width:640px){h1{font-size:24px}.row>*{flex:1 1 100%}.row button{flex:1}}
 </style>
@@ -63,17 +69,47 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
     <div><label for="petugas1">Petugas piket 1 (input manual)</label><input id="petugas1" placeholder="Nama petugas piket 1"></div>
     <div><label for="petugas2">Petugas piket 2 (input manual)</label><input id="petugas2" placeholder="Nama petugas piket 2"></div>
     <div><label for="petugas3">Petugas piket 3 (bila ada)</label><input id="petugas3" placeholder="Nama petugas piket 3"></div>
+    <div><label for="bebasMulai">Jam bebas mulai (bila pimpinan minta jam tertentu)</label><input type="datetime-local" id="bebasMulai"></div>
+    <div><label for="bebasSelesai">Jam bebas selesai</label><input type="datetime-local" id="bebasSelesai"></div>
   </div>
+  <p class="small">Bila jam bebas mulai dan selesai diisi, filter database dan periode pada kepala laporan mengikuti rentang itu. Kosongkan untuk kembali ke preset format laporan di atas.</p>
+  <button id="kosongkanRentang" type="button" class="secondary">Kosongkan jam bebas</button>
+</section>
+
+
+<section>
+  <h2>2. Database Berita (Google Spreadsheet) <small>— berita otomatis masuk tiap 15 menit, petugas tinggal memilih</small></h2>
+  <div class="grid">
+    <div><label for="apiUrl">URL API database</label><input id="apiUrl" value="https://script.google.com/macros/s/AKfycbx6PUUi7Vz32ZEmIN2xOkB_r2gPhbRo9sYDkV_ptoDl219UFGr9gZYY3GouWmyJUJdu/exec"></div>
+    <div><label for="apiToken">Token API (tersimpan hanya di browser ini)</label><input type="password" id="apiToken" placeholder="Masukkan token API" autocomplete="off"></div>
+    <div><label for="dbStatus">Filter status</label>
+      <select id="dbStatus"><option value="">Semua status</option><option value="baru">Baru</option><option value="dipilih">Dipilih</option><option value="ditolak">Ditolak</option></select></div>
+    <div><label for="dbCari">Cari judul / media / kata kunci</label><input id="dbCari" placeholder="Contoh: Menhan, Antara, Papua"></div>
+  </div>
+  <p class="small">Token tidak ditulis di aplikasi/repo; token hanya tersimpan di localStorage browser petugas yang memasukkannya. Filter jam mengikuti jam bebas di bagian 1 bila diisi.</p>
+  <div class="row">
+    <button id="muatDb" type="button">Muat berita dari database</button>
+    <button id="pilihSemuaDb" type="button" class="secondary">Centang semua yang tampil</button>
+    <button id="masukkanDb" type="button" class="green">Masukkan tercentang ke laporan</button>
+  </div>
+  <div style="height:10px"></div>
+  <div class="row">
+    <button id="tandaiDipilih" type="button" class="secondary">Tandai tercentang: Dipilih</button>
+    <button id="tandaiDitolak" type="button" class="secondary">Tandai tercentang: Ditolak</button>
+    <button id="tandaiBaru" type="button" class="secondary">Tandai tercentang: Baru</button>
+  </div>
+  <div id="dbInfo" class="small" style="margin-top:10px">Belum dimuat. Isi token lalu klik “Muat berita dari database”.</div>
+  <div id="dbList"></div>
 </section>
 
 <section>
-  <h2>2. Cari berita <small>— klik kata kunci, salin tautan berita yang relevan</small></h2>
+  <h2>3. Cari berita <small>— klik kata kunci, salin tautan berita yang relevan</small></h2>
   <div class="chips" id="chips"></div>
   <p class="sub">Tombol di atas membuka pencarian berita terbaru. Untuk TV, catat stasiun, jam tayang, dan judulnya pada formulir Media Elektronik di bawah.</p>
 </section>
 
 <section>
-  <h2>3. Berita online <small>— tempel banyak tautan sekaligus, satu tautan per baris</small></h2>
+  <h2>4. Berita online <small>— tempel banyak tautan sekaligus, satu tautan per baris</small></h2>
   <div class="grid">
     <div><label for="isu">Nama isu utama (kosongkan untuk deteksi otomatis)</label>
       <input id="isu" placeholder="Contoh: Menhan Sjafrie Tinjau Wamena"></div>
@@ -91,7 +127,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 </section>
 
 <section>
-  <h2>4. Media elektronik / TV</h2>
+  <h2>5. Media elektronik / TV</h2>
   <div class="grid">
     <div><label for="tvStation">Stasiun TV</label>
       <select id="tvStation"><option>Metro TV</option><option>TV One</option><option>CNN</option><option>iNews</option><option>RCTI</option><option>TVRI</option><option>Garuda TV</option><option>Sindonews TV</option><option>Kompas TV</option><option>Trans7</option><option>SCTV</option><option>Indosiar</option></select></div>
@@ -106,7 +142,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 </section>
 
 <section>
-  <h2>5. E-paper &amp; media sosial</h2>
+  <h2>6. E-paper &amp; media sosial</h2>
   <div class="grid">
     <div><label for="epaperUrl">Tautan e-paper</label><input id="epaperUrl" placeholder="https://..."></div>
     <div><label for="epaperTitle">Judul berita e-paper</label><input id="epaperTitle" placeholder="Judul berita"></div>
@@ -126,7 +162,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 </section>
 
 <section>
-  <h2>6. Berita menonjol, analisa &amp; saran</h2>
+  <h2>7. Berita menonjol, analisa &amp; saran</h2>
   <div class="row">
     <div><label for="menonjolCandidate">Kandidat judul menonjol (prioritas: Menhan, Wamenhan, Karo Infohan)</label>
       <select id="menonjolCandidate"><option value="">— tambahkan berita dulu —</option></select></div>
@@ -143,11 +179,12 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 </section>
 
 <section>
-  <h2>7. Hasil laporan <small>— siap salin ke WhatsApp</small></h2>
+  <h2>8. Hasil laporan <small>— siap salin ke WhatsApp</small></h2>
   <div class="row">
     <button id="generate" type="button">Buat laporan</button>
     <button id="copy" type="button" class="green">Salin laporan</button>
     <button id="download" type="button" class="secondary">Unduh .txt</button>
+    <button id="simpanDb" type="button" class="secondary">Simpan laporan ke database</button>
     <button id="reset" type="button" class="danger">Reset semua data</button>
   </div>
   <div style="height:10px"></div>
@@ -281,18 +318,47 @@ function footer(){
 }
 function generate(){
   const f=$("format").value,mulai=fmtDate($("tglMulai").value),selesai=fmtDate($("tglSelesai").value);
+  const bebas=rentangBebas();
+  const perBebas=bebas?`hari ${fmtDateTimeLocal(bebas.mulai)} WIB s.d. ${fmtDateTimeLocal(bebas.selesai)} WIB`:null;
   let r="";
   if(f==="sore"){
-    r=`Kepada\nYth. Karo Infohan Setjen Kemhan\n\nSelamat sore,\nmohon izin melaporkan hasil Monitoring Berita Media Online Kemhan - TNI, hari ${mulai}, pukul 08.00 s.d 18.00 WIB, sbb :\n`;
+    r=`Kepada
+Yth. Karo Infohan Setjen Kemhan
+
+Selamat sore,
+mohon izin melaporkan hasil Monitoring Berita Media Online Kemhan - TNI, ${perBebas||`hari ${mulai}, pukul 08.00 s.d 18.00 WIB`}, sbb :
+`;
     r+=issueBlocks()+socialBlock();
   }else if(f==="whatsapp"){
-    r=`Kepada Yth.\nKabag Opini Biro Infohan Setjen Kemhan\n\nSelamat malam,\nizin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI, hari ${mulai} pukul 06.00 WIB s.d. pukul 21.00 WIB, sbb:\n`;
-    r+=tvBlock()+`\n*II. Media Online:*\n`+issueBlocks();
-    r+=`\n*III. Epaper:*\n`+(state.epaper.length?state.epaper.map((x,i)=>`\n${i+1}. ${x.url}\n- ${x.title}`).join("\n")+"\n":"\n-\n");
+    r=`Kepada Yth.
+Kabag Opini Biro Infohan Setjen Kemhan
+
+Selamat malam,
+izin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI, ${perBebas||`hari ${mulai} pukul 06.00 WIB s.d. pukul 21.00 WIB`}, sbb:
+`;
+    r+=tvBlock()+`
+*II. Media Online:*
+`+issueBlocks();
+    r+=`
+*III. Epaper:*
+`+(state.epaper.length?state.epaper.map((x,i)=>`
+${i+1}. ${x.url}
+- ${x.title}`).join("\n")+"\n":"\n-\n");
   }else{
-    r=`Kepada Yth.\nKabag Opini Biro Infohan Setjen Kemhan\n\nSelamat pagi,\nizin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI, hari ${mulai} pukul 08.00 WIB s.d. ${selesai} pukul 06.00 WIB, sbb:\n`;
-    r+=tvBlock()+`\n*II. Media Online:*\n`+issueBlocks();
-    r+=`\n*III. Epaper:*\n`+(state.epaper.length?state.epaper.map((x,i)=>`\n${i+1}. ${x.url}\n- ${x.title}`).join("\n")+"\n":"\n-\n");
+    r=`Kepada Yth.
+Kabag Opini Biro Infohan Setjen Kemhan
+
+Selamat pagi,
+izin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI, ${perBebas||`hari ${mulai} pukul 08.00 WIB s.d. ${selesai} pukul 06.00 WIB`}, sbb:
+`;
+    r+=tvBlock()+`
+*II. Media Online:*
+`+issueBlocks();
+    r+=`
+*III. Epaper:*
+`+(state.epaper.length?state.epaper.map((x,i)=>`
+${i+1}. ${x.url}
+- ${x.title}`).join("\n")+"\n":"\n-\n");
   }
   r+=footer();$("preview").value=r;return r;
 }
@@ -338,6 +404,174 @@ $("sample").onclick=()=>{
   save();render();notice("Contoh data dimuat. Nama Pawas dan petugas tetap diinput manual ya.");};
 $("chips").innerHTML=KEYWORDS.map(k=>`<a class="chip" target="_blank" rel="noopener" href="https://news.google.com/search?q=${encodeURIComponent(k+" Kemhan TNI")}&hl=id&gl=ID&ceid=ID:id">🔎 ${k}</a>`).join("")+
   `<a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("Kemhan TNI berita hari ini")}">▶️ Youtube Kemhan/TNI</a>`;
+// ===== Database Berita (Google Spreadsheet via Apps Script) =====
+let dbItems=[];
+function rentangBebas(){
+  const a=$("bebasMulai").value,b=$("bebasSelesai").value;
+  return (a&&b)?{mulai:a,selesai:b}:null;
+}
+function fmtDateTimeLocal(v){
+  if(!v)return"-";const d=new Date(v);
+  return `${HARI[d.getDay()]}, ${String(d.getDate()).padStart(2,"0")} ${BULAN[d.getMonth()]} ${d.getFullYear()} pukul ${String(d.getHours()).padStart(2,"0")}.${String(d.getMinutes()).padStart(2,"0")}`;
+}
+function wibLocalToIsoUtc(v){
+  // Input datetime-local dibaca sebagai jam dinding WIB; API membandingkan
+  // string waktu ISO UTC dari Sheet, jadi geser mundur 7 jam.
+  const d=new Date(v+":00Z");d.setUTCHours(d.getUTCHours()-7);return d.toISOString();
+}
+function fmtWaktuDb(v){
+  const d=new Date(v);if(isNaN(d))return String(v||"");
+  return new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(d)+" WIB";
+}
+function apiConfig(){
+  const url=$("apiUrl").value.trim(),token=$("apiToken").value.trim();
+  localStorage.setItem("piketDbUrl",url);
+  if(token)localStorage.setItem("piketDbToken",token);
+  return{url,token};
+}
+async function apiGet(params){
+  const{url,token}=apiConfig();
+  if(!url)throw new Error("URL API kosong.");
+  if(!token)throw new Error("Token API belum diisi.");
+  const q=new URLSearchParams({token,...params});
+  const r=await fetch(url+"?"+q.toString());
+  const d=await r.json();
+  if(!d.ok)throw new Error(d.pesan||"API menolak permintaan.");
+  return d;
+}
+async function apiPost(body){
+  const{url,token}=apiConfig();
+  if(!url)throw new Error("URL API kosong.");
+  if(!token)throw new Error("Token API belum diisi.");
+  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({token,...body})});
+  const d=await r.json();
+  if(!d.ok)throw new Error(d.pesan||"API menolak permintaan.");
+  return d;
+}
+function kategoriDbKeApp(k){
+  const s=String(k||"").toLowerCase();
+  if(s.includes("sosial"))return"sosial";
+  if(s.includes("nasional"))return"nasional";
+  return"amatir";
+}
+function dbTampil(){
+  const q=$("dbCari").value.trim().toLowerCase();
+  if(!q)return dbItems;
+  return dbItems.filter(x=>[x.judul,x.media,x.kata_kunci,x.kelompok_isu,x.domain]
+    .join(" ").toLowerCase().includes(q));
+}
+function renderDb(){
+  const list=dbTampil();
+  $("dbInfo").textContent=dbItems.length?
+    `Menampilkan ${list.length} dari ${dbItems.length} berita database. Centang berita, atur kelompok isu/status/menonjol, lalu simpan per berita atau tandai massal.`:
+    "Tidak ada berita database yang cocok dengan filter.";
+  $("dbList").innerHTML=list.length?list.map(x=>`
+  <div class="dbitem">
+    <input type="checkbox" data-db-check="${esc(x.id)}" aria-label="Pilih berita">
+    <div>
+      <span class="badge ${kategoriDbKeApp(x.kategori)}">${esc(x.kategori||"Amatir")}</span>
+      <span class="badge">${esc(x.status||"baru")}</span>
+      ${x.menonjol?'<span class="badge">menonjol</span>':""}
+      <strong>${esc(x.media||x.domain||"Media")}</strong>
+      <div><a href="${esc(x.tautan)}" target="_blank" rel="noopener">${esc(x.judul||x.tautan)}</a></div>
+      <div class="meta">${esc(fmtWaktuDb(x.waktu_terbit_wib))} • kata kunci: ${esc(x.kata_kunci||"-")} • skor ${esc(x.skor_relevansi??"-")}</div>
+      <div class="dbcontrols">
+        <label>Kelompok isu<input data-db-isu="${esc(x.id)}" value="${esc(x.kelompok_isu||"Berita Kemhan-TNI")}"></label>
+        <label>Status<select data-db-status="${esc(x.id)}">
+          ${["baru","dipilih","ditolak"].map(st=>`<option value="${st}"${x.status===st?" selected":""}>${st}</option>`).join("")}
+        </select></label>
+        <label><input type="checkbox" data-db-menonjol="${esc(x.id)}" style="width:auto" ${x.menonjol?"checked":""}> Berita menonjol</label>
+        <button type="button" class="secondary" data-db-simpan="${esc(x.id)}">Simpan ke Sheet</button>
+      </div>
+    </div>
+  </div>`).join(""):'<div class="empty">Belum ada berita database yang tampil.</div>';
+  document.querySelectorAll("[data-db-simpan]").forEach(b=>b.onclick=()=>simpanDbItem(b.dataset.dbSimpan));
+}
+async function muatDb(){
+  try{
+    $("dbInfo").textContent="Memuat berita dari database…";
+    const params={action:"berita"};
+    const st=$("dbStatus").value;if(st)params.status=st;
+    const bebas=rentangBebas();
+    if(bebas){params.dari=wibLocalToIsoUtc(bebas.mulai);params.sampai=wibLocalToIsoUtc(bebas.selesai);}
+    const d=await apiGet(params);
+    dbItems=d.berita||[];renderDb();
+    notice(`${dbItems.length} berita dimuat dari database.`);
+  }catch(e){$("dbInfo").textContent="Gagal memuat: "+e.message;notice("Gagal memuat database: "+e.message);}
+}
+function dbCheckedIds(){
+  return [...document.querySelectorAll("[data-db-check]:checked")].map(c=>c.dataset.dbCheck);
+}
+async function simpanDbItem(id,statusPaksa){
+  const item=dbItems.find(x=>x.id===id);if(!item)return;
+  const isu=document.querySelector(`[data-db-isu="${CSS.escape(id)}"]`);
+  const st=document.querySelector(`[data-db-status="${CSS.escape(id)}"]`);
+  const mj=document.querySelector(`[data-db-menonjol="${CSS.escape(id)}"]`);
+  const body={action:"updateBerita",id,
+    status:statusPaksa||(st?st.value:item.status||"baru"),
+    kelompok_isu:isu?isu.value.trim()||"Berita Kemhan-TNI":item.kelompok_isu,
+    menonjol:mj&&mj.checked?"ya":"",
+    dipilih_oleh:($("petugas1").value.trim()||"Petugas piket")};
+  await apiPost(body);
+  Object.assign(item,{status:body.status,kelompok_isu:body.kelompok_isu,menonjol:body.menonjol,dipilih_oleh:body.dipilih_oleh});
+}
+async function tandaiMassal(status){
+  const ids=dbCheckedIds();
+  if(!ids.length)return notice("Centang dulu berita yang mau ditandai ya.");
+  try{
+    for(const id of ids)await simpanDbItem(id,status);
+    renderDb();notice(`${ids.length} berita ditandai "${status}" dan tersimpan ke Sheet.`);
+  }catch(e){notice("Gagal menyimpan status: "+e.message);}
+}
+function masukkanDbKeLaporan(){
+  const ids=new Set(dbCheckedIds());
+  const dipilih=dbItems.filter(x=>ids.has(x.id));
+  if(!dipilih.length)return notice("Centang dulu berita database yang mau dimasukkan ya.");
+  let added=0,dup=0;
+  dipilih.forEach(x=>{
+    if(state.links.some(y=>y.url===x.tautan)){dup++;return;}
+    state.links.push({id:uid(),url:x.tautan,media:x.media||mediaName(x.tautan),
+      kategori:kategoriDbKeApp(x.kategori),
+      isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan)});
+    added++;
+  });
+  const menonjol=dipilih.filter(x=>x.menonjol)
+    .sort((a,b)=>priorityScore(b.judul)-priorityScore(a.judul))[0];
+  if(menonjol)$("menonjol").value=menonjol.judul;
+  save();render();generate();
+  notice(`${added} berita database masuk ke penyusun laporan${dup?`, ${dup} duplikat dilewati`:""}.`);
+}
+$("muatDb").onclick=muatDb;
+$("dbCari").oninput=renderDb;
+$("pilihSemuaDb").onclick=()=>document.querySelectorAll("[data-db-check]").forEach(c=>c.checked=true);
+$("masukkanDb").onclick=masukkanDbKeLaporan;
+$("tandaiDipilih").onclick=()=>tandaiMassal("dipilih");
+$("tandaiDitolak").onclick=()=>tandaiMassal("ditolak");
+$("tandaiBaru").onclick=()=>tandaiMassal("baru");
+$("kosongkanRentang").onclick=()=>{$("bebasMulai").value="";$("bebasSelesai").value="";notice("Jam bebas dikosongkan, kembali ke preset laporan.");};
+$("simpanDb").onclick=async()=>{
+  try{
+    if(!$("preview").value)generate();
+    const f=$("format").value,bebas=rentangBebas();
+    const jenis={sore:"Laporan sore media online 08.00-18.00",whatsapp:"Laporan WhatsApp 06.00-21.00",pagi:"Laporan pagi gabungan 08.00-06.00"}[f];
+    await apiPost({action:"simpanLaporan",jenis_laporan:jenis,
+      periode_mulai_wib:bebas?bebas.mulai.replace("T"," ")+":00":$("tglMulai").value,
+      periode_selesai_wib:bebas?bebas.selesai.replace("T"," ")+":00":$("tglSelesai").value,
+      tujuan:f==="sore"?"Karo Infohan Setjen Kemhan":"Kabag Opini Biro Infohan Setjen Kemhan",
+      pawas:$("pawas").value.trim(),
+      petugas_piket:[$("petugas1").value,$("petugas2").value,$("petugas3").value].map(s=>s.trim()).filter(Boolean).join(", "),
+      jumlah_berita:state.links.length+state.tv.length,
+      isi_laporan:$("preview").value,status_kirim:"draf"});
+    notice("Laporan tersimpan ke database sebagai draf.");
+  }catch(e){notice("Gagal menyimpan laporan: "+e.message);}
+};
+(function initDb(){
+  const url=localStorage.getItem("piketDbUrl"),token=localStorage.getItem("piketDbToken");
+  if(url)$("apiUrl").value=url;
+  if(token)$("apiToken").value=token;
+})();
+
 function tick(){const now=new Date();
   $("clock").textContent=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now)+" WIB";}
 setInterval(tick,1000);tick();
