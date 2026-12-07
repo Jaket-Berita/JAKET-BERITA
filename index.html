@@ -36,6 +36,10 @@ button:hover{filter:brightness(1.08)}.row{display:flex;gap:10px;flex-wrap:wrap;a
 .dbcontrols label{margin:0}
 .small{font-size:12px;color:var(--muted);line-height:1.5}
 footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
+[hidden]{display:none!important}
+.userbar{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.userbar .userinfo{font-weight:700;color:#ffe08a}
+.userbar button{padding:8px 12px}
 @media(max-width:640px){h1{font-size:24px}.row>*{flex:1 1 100%}.row button{flex:1}}
 </style>
 </head>
@@ -49,12 +53,73 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   Cari berita online dan TV, kelompokkan per isu, lalu hasilkan laporan monitoring siap salin ke WhatsApp.</div>
   <div class="clock" id="clock">Memuat jam WIB…</div>
   <div class="sub">Jadwal piket: pukul 06.00 sampai 08.00 esok harinya.</div>
+  <div class="userbar" id="userBar" hidden>
+    <span class="userinfo" id="userInfo"></span>
+    <button id="btnGantiSandiSaya" type="button" class="secondary">Ganti kata sandi</button>
+    <button id="btnKeluar" type="button" class="secondary">Keluar</button>
+  </div>
   </div>
 </header>
 <main>
 <div class="notice" id="notice"></div>
 
-<section>
+<!--LOGIN-SECTION-->
+<section id="loginSection" hidden>
+  <h2>Login Piket Online <small>— masuk dengan akun petugas</small></h2>
+  <div class="grid">
+    <div><label for="loginUsername">Username</label><input id="loginUsername" autocomplete="username" placeholder="Username petugas"></div>
+    <div><label for="loginSandi">Kata sandi</label><input type="password" id="loginSandi" autocomplete="current-password" placeholder="Kata sandi"></div>
+  </div>
+  <div style="height:10px"></div>
+  <div class="row">
+    <button id="btnLogin" type="button">Masuk</button>
+    <button id="linkLupa" type="button" class="secondary">Lupa kata sandi?</button>
+  </div>
+  <div id="loginInfo" class="small" style="margin-top:10px">Belum punya akun? Minta Administrator membuatkan akun petugas.</div>
+  <div id="lupaBox" hidden>
+    <div style="height:12px"></div>
+    <div class="grid">
+      <div><label for="lupaInput">Username atau email terdaftar</label><input id="lupaInput" autocomplete="email" placeholder="Username atau email"></div>
+    </div>
+    <div style="height:10px"></div>
+    <button id="btnLupa" type="button" class="secondary">Kirim tautan reset ke email</button>
+    <div id="lupaInfo" class="small" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section id="gantiSandiSection" hidden>
+  <h2>Ganti kata sandi</h2>
+  <p class="small" id="gantiKeterangan">Masukkan kata sandi lama dan kata sandi baru (minimal 8 karakter).</p>
+  <div class="grid">
+    <div><label for="sandiLama">Kata sandi lama</label><input type="password" id="sandiLama" autocomplete="current-password"></div>
+    <div><label for="sandiBaru">Kata sandi baru</label><input type="password" id="sandiBaru" autocomplete="new-password"></div>
+    <div><label for="sandiBaru2">Ulangi kata sandi baru</label><input type="password" id="sandiBaru2" autocomplete="new-password"></div>
+  </div>
+  <div style="height:10px"></div>
+  <div class="row">
+    <button id="btnGantiSandi" type="button">Simpan kata sandi baru</button>
+    <button id="btnBatalGanti" type="button" class="secondary">Batal</button>
+  </div>
+  <div id="gantiInfo" class="small" style="margin-top:10px"></div>
+</section>
+
+<section id="resetSandiSection" hidden>
+  <h2>Buat kata sandi baru</h2>
+  <p class="small">Tautan reset dari email berlaku 1 jam dan hanya bisa dipakai sekali. Kata sandi baru minimal 8 karakter.</p>
+  <div class="grid">
+    <div><label for="resetSandiBaru">Kata sandi baru</label><input type="password" id="resetSandiBaru" autocomplete="new-password"></div>
+    <div><label for="resetSandiBaru2">Ulangi kata sandi baru</label><input type="password" id="resetSandiBaru2" autocomplete="new-password"></div>
+  </div>
+  <div style="height:10px"></div>
+  <div class="row">
+    <button id="btnResetSandi" type="button">Simpan kata sandi baru</button>
+    <button id="btnBatalReset" type="button" class="secondary">Kembali ke login</button>
+  </div>
+  <div id="resetInfo" class="small" style="margin-top:10px"></div>
+</section>
+<!--/LOGIN-SECTION-->
+
+<section hidden>
   <h2>1. Data laporan <small>— nama Pawas dan petugas piket diinput manual</small></h2>
   <div class="grid">
     <div><label for="format">Format laporan</label>
@@ -77,16 +142,16 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 </section>
 
 
-<section>
+<section hidden>
   <h2>2. Database Berita (Google Spreadsheet) <small>— berita otomatis masuk tiap 15 menit, petugas tinggal memilih</small></h2>
   <div class="grid">
     <div><label for="apiUrl">URL API database</label><input id="apiUrl" value="https://script.google.com/macros/s/AKfycbx6PUUi7Vz32ZEmIN2xOkB_r2gPhbRo9sYDkV_ptoDl219UFGr9gZYY3GouWmyJUJdu/exec"></div>
-    <div><label for="apiToken">Token API (tersimpan hanya di browser ini)</label><input type="password" id="apiToken" placeholder="Masukkan token API" autocomplete="off"></div>
+    <div><label for="apiToken">Token API cadangan (tersimpan hanya di browser ini)</label><input type="password" id="apiToken" placeholder="Masukkan token API" autocomplete="off"></div>
     <div><label for="dbStatus">Filter status</label>
       <select id="dbStatus"><option value="">Semua status</option><option value="baru">Baru</option><option value="dipilih">Dipilih</option><option value="ditolak">Ditolak</option></select></div>
     <div><label for="dbCari">Cari judul / media / kata kunci</label><input id="dbCari" placeholder="Contoh: Menhan, Antara, Papua"></div>
   </div>
-  <p class="small">Token tidak ditulis di aplikasi/repo; token hanya tersimpan di localStorage browser petugas yang memasukkannya. Filter jam mengikuti jam bebas di bagian 1 bila diisi.</p>
+  <p class="small">Biasanya petugas cukup login dengan akunnya; token API hanya jalan masuk cadangan. Token tidak ditulis di aplikasi/repo dan hanya tersimpan di localStorage browser ini. Filter jam mengikuti jam bebas di bagian 1 bila diisi.</p>
   <div class="row">
     <button id="muatDb" type="button">Muat berita dari database</button>
     <button id="pilihSemuaDb" type="button" class="secondary">Centang semua yang tampil</button>
@@ -98,17 +163,17 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
     <button id="tandaiDitolak" type="button" class="secondary">Tandai tercentang: Ditolak</button>
     <button id="tandaiBaru" type="button" class="secondary">Tandai tercentang: Baru</button>
   </div>
-  <div id="dbInfo" class="small" style="margin-top:10px">Belum dimuat. Isi token lalu klik “Muat berita dari database”.</div>
+  <div id="dbInfo" class="small" style="margin-top:10px">Belum dimuat. Login lalu klik “Muat berita dari database”.</div>
   <div id="dbList"></div>
 </section>
 
-<section>
+<section hidden>
   <h2>3. Cari berita <small>— klik kata kunci, salin tautan berita yang relevan</small></h2>
   <div class="chips" id="chips"></div>
   <p class="sub">Tombol di atas membuka pencarian berita terbaru. Untuk TV, catat stasiun, jam tayang, dan judulnya pada formulir Media Elektronik di bawah.</p>
 </section>
 
-<section>
+<section hidden>
   <h2>4. Berita online <small>— tempel banyak tautan sekaligus, satu tautan per baris</small></h2>
   <div class="grid">
     <div><label for="isu">Nama isu utama (kosongkan untuk deteksi otomatis)</label>
@@ -126,7 +191,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div id="linkList"></div>
 </section>
 
-<section>
+<section hidden>
   <h2>5. Media elektronik / TV</h2>
   <div class="grid">
     <div><label for="tvStation">Stasiun TV</label>
@@ -141,7 +206,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div id="tvList"></div>
 </section>
 
-<section>
+<section hidden>
   <h2>6. E-paper &amp; media sosial</h2>
   <div class="grid">
     <div><label for="epaperUrl">Tautan e-paper</label><input id="epaperUrl" placeholder="https://..."></div>
@@ -161,7 +226,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div id="socialList"></div>
 </section>
 
-<section>
+<section hidden>
   <h2>7. Berita menonjol, analisa &amp; saran</h2>
   <div class="row">
     <div><label for="menonjolCandidate">Kandidat judul menonjol (prioritas: Menhan, Wamenhan, Karo Infohan)</label>
@@ -178,7 +243,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <button id="draft" type="button" class="secondary">Buatkan draf dari data berita</button>
 </section>
 
-<section>
+<section hidden>
   <h2>8. Hasil laporan <small>— siap salin ke WhatsApp</small></h2>
   <div class="row">
     <button id="generate" type="button">Buat laporan</button>
@@ -192,16 +257,37 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <textarea id="preview" readonly placeholder="Hasil laporan akan muncul di sini…"></textarea>
 </section>
 
-<section>
+<section hidden>
   <h2>9. Arsip bulanan (PDF + CSV) <small>— database dibersihkan otomatis tiap tanggal 1</small></h2>
   <p class="small">Setiap tanggal 1 sekitar pukul 01.00 WIB, sistem mengarsipkan berita dan laporan bulan sebelumnya menjadi PDF dan CSV di Google Drive (folder “Arsip Piket Online”), mencatatnya di tab Arsip, baru kemudian membersihkan baris Berita bulan itu dari Spreadsheet. Berita 3 hari terakhir tidak pernah ikut terhapus. Di sini petugas bisa melihat daftar arsip dan mengunduh PDF/CSV-nya, atau membuat arsip uji bulan berjalan tanpa menghapus data apa pun.</p>
   <div class="row">
     <button id="muatArsip" type="button">Muat daftar arsip</button>
     <button id="buatArsipUji" type="button" class="secondary">Buat arsip uji (tanpa clear)</button>
   </div>
-  <div id="arsipInfo" class="small" style="margin-top:10px">Belum dimuat. Isi token API di bagian 2 lalu klik “Muat daftar arsip”.</div>
+  <div id="arsipInfo" class="small" style="margin-top:10px">Belum dimuat. Login lalu klik “Muat daftar arsip”.</div>
   <div id="arsipList"></div>
 </section>
+<!--ADMIN-SECTION-->
+<section id="adminSection" hidden>
+  <h2>10. Kelola akun (Administrator) <small>— buat, ubah, reset sandi, dan nonaktifkan akun petugas</small></h2>
+  <div class="grid">
+    <div><label for="admUsername">Username baru</label><input id="admUsername" placeholder="mis. petugas1"></div>
+    <div><label for="admNama">Nama</label><input id="admNama" placeholder="Nama petugas"></div>
+    <div><label for="admEmail">Email (untuk reset kata sandi)</label><input id="admEmail" type="email" placeholder="nama@email.com"></div>
+    <div><label for="admPeran">Peran</label>
+      <select id="admPeran"><option value="petugas">Petugas</option><option value="administrator">Administrator</option></select></div>
+    <div><label for="admSandi">Kata sandi awal (min. 8 karakter)</label><input type="password" id="admSandi" autocomplete="new-password"></div>
+  </div>
+  <div style="height:10px"></div>
+  <div class="row">
+    <button id="btnBuatPengguna" type="button">Buat akun</button>
+    <button id="btnMuatPengguna" type="button" class="secondary">Muat daftar akun</button>
+  </div>
+  <p class="small">Pengguna baru wajib mengganti kata sandi awal saat login pertama. Menghapus akun di sini menonaktifkannya dan menghapus sesinya; Administrator tidak bisa menonaktifkan dirinya sendiri atau Administrator aktif terakhir.</p>
+  <div id="admInfo" class="small" style="margin-top:10px">Daftar akun belum dimuat.</div>
+  <div id="admList"></div>
+</section>
+<!--/ADMIN-SECTION-->
 </main>
 <footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual</footer>
 <script>
@@ -468,26 +554,33 @@ function fmtWaktuDb(v){
 }
 function apiConfig(){
   const url=$("apiUrl").value.trim(),token=$("apiToken").value.trim();
+  const sesi=localStorage.getItem("piketSesi")||"";
   localStorage.setItem("piketDbUrl",url);
   if(token)localStorage.setItem("piketDbToken",token);
-  return{url,token};
+  return{url,token,sesi};
 }
 async function apiGet(params){
-  const{url,token}=apiConfig();
+  const{url,token,sesi}=apiConfig();
   if(!url)throw new Error("URL API kosong.");
-  if(!token)throw new Error("Token API belum diisi.");
-  const q=new URLSearchParams({token,...params});
+  if(!token&&!sesi)throw new Error("Silakan login dulu.");
+  const q=new URLSearchParams({...params});
+  if(token)q.set("token",token);
+  if(sesi)q.set("sesi",sesi);
   const r=await fetch(url+"?"+q.toString());
   const d=await r.json();
   if(!d.ok)throw new Error(d.pesan||"API menolak permintaan.");
   return d;
 }
 async function apiPost(body){
-  const{url,token}=apiConfig();
+  const{url,token,sesi}=apiConfig();
   if(!url)throw new Error("URL API kosong.");
-  if(!token)throw new Error("Token API belum diisi.");
+  const publik=["login","lupaSandi","resetSandi"].includes(body.action);
+  if(!token&&!sesi&&!publik)throw new Error("Silakan login dulu.");
+  const payload={...body};
+  if(token&&!payload.token)payload.token=token;
+  if(sesi&&!publik)payload.sesi=sesi;
   const r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({token,...body})});
+    body:JSON.stringify(payload)});
   const d=await r.json();
   if(!d.ok)throw new Error(d.pesan||"API menolak permintaan.");
   return d;
@@ -555,7 +648,7 @@ async function simpanDbItem(id,statusPaksa){
     status:statusPaksa||(st?st.value:item.status||"baru"),
     kelompok_isu:isu?isu.value.trim()||"Berita Kemhan-TNI":item.kelompok_isu,
     menonjol:mj&&mj.checked?"ya":"",
-    dipilih_oleh:($("petugas1").value.trim()||"Petugas piket")};
+    dipilih_oleh:$("petugas1").value.trim()};
   await apiPost(body);
   Object.assign(item,{status:body.status,kelompok_isu:body.kelompok_isu,menonjol:body.menonjol,dipilih_oleh:body.dipilih_oleh});
 }
@@ -645,19 +738,256 @@ $("buatArsipUji").onclick=async()=>{
   }catch(e){$("arsipInfo").textContent="Gagal membuat arsip uji: "+e.message;notice("Gagal membuat arsip uji: "+e.message);}
   finally{btn.disabled=false;}
 };
-(function initDb(){
-  let tokenDariTautan="";
+// ===== Login, sesi, reset sandi, kelola akun =====
+let penggunaLogin=null, modeToken=false, tokenReset="";
+const BAGIAN_AUTH=["loginSection","gantiSandiSection","resetSandiSection"];
+function sembunyikanSemuaBagian(){
+  document.querySelectorAll("main > section").forEach(s=>s.hidden=true);
+}
+function tampilkanLogin(pesan){
+  penggunaLogin=null;modeToken=false;
+  sembunyikanSemuaBagian();
+  $("loginSection").hidden=false;
+  $("userBar").hidden=true;
+  if(pesan)$("loginInfo").textContent=pesan;
+}
+function tampilkanApp(pengguna,viaToken){
+  penggunaLogin=pengguna||null;modeToken=!!viaToken;
+  sembunyikanSemuaBagian();
+  document.querySelectorAll("main > section").forEach(s=>{
+    if(BAGIAN_AUTH.includes(s.id))return;
+    if(s.id==="adminSection"){
+      s.hidden=!(penggunaLogin&&penggunaLogin.peran==="administrator");
+      return;
+    }
+    s.hidden=false;
+  });
+  $("userBar").hidden=false;
+  $("userInfo").textContent=modeToken
+    ?"Masuk dengan token API (cadangan)"
+    :`Masuk sebagai ${penggunaLogin.nama||penggunaLogin.username} (${penggunaLogin.username} • ${penggunaLogin.peran})`;
+  $("btnGantiSandiSaya").hidden=modeToken;
+  if(penggunaLogin&&penggunaLogin.peran==="administrator")muatPengguna();
+}
+function tampilkanGanti(wajib){
+  sembunyikanSemuaBagian();
+  $("gantiSandiSection").hidden=false;
+  $("userBar").hidden=false;
+  $("btnBatalGanti").hidden=!!wajib;
+  $("gantiKeterangan").textContent=wajib
+    ?"Kata sandi awal wajib diganti dulu sebelum memakai aplikasi. Kata sandi baru minimal 8 karakter."
+    :"Masukkan kata sandi lama dan kata sandi baru (minimal 8 karakter).";
+}
+function tampilkanReset(token){
+  tokenReset=token;
+  sembunyikanSemuaBagian();
+  $("resetSandiSection").hidden=false;
+  $("userBar").hidden=true;
+}
+function simpanSesiLogin(d){
+  localStorage.setItem("piketSesi",d.sesi);
+  localStorage.setItem("piketPengguna",JSON.stringify(d.pengguna));
+}
+async function lakukanLogin(){
+  const username=$("loginUsername").value.trim().toLowerCase();
+  const sandi=$("loginSandi").value;
+  if(!username||!sandi){$("loginInfo").textContent="Isi username dan kata sandi dulu ya.";return;}
+  const btn=$("btnLogin");btn.disabled=true;
+  try{
+    $("loginInfo").textContent="Memeriksa akun…";
+    const d=await apiPost({action:"login",username,sandi});
+    simpanSesiLogin(d);
+    $("loginSandi").value="";
+    if(d.pengguna.wajib_ganti_sandi){
+      penggunaLogin=d.pengguna;
+      $("userInfo").textContent=`Masuk sebagai ${d.pengguna.nama||d.pengguna.username} (${d.pengguna.username} • ${d.pengguna.peran})`;
+      tampilkanGanti(true);
+      notice("Login berhasil. Ganti kata sandi awal dulu ya.");
+    }else{
+      tampilkanApp(d.pengguna,false);
+      notice(`Selamat datang, ${d.pengguna.nama||d.pengguna.username}.`);
+      muatDb();
+    }
+  }catch(e){$("loginInfo").textContent="Gagal masuk: "+e.message;}
+  finally{btn.disabled=false;}
+}
+async function lakukanKeluar(){
+  try{if(localStorage.getItem("piketSesi"))await apiPost({action:"logout"});}catch(e){}
+  localStorage.removeItem("piketSesi");
+  localStorage.removeItem("piketPengguna");
+  localStorage.removeItem("piketDbToken");
+  $("apiToken").value="";
+  tampilkanLogin("Sudah keluar. Silakan login lagi bila mau memakai aplikasi.");
+}
+async function kirimLupaSandi(){
+  const isi=$("lupaInput").value.trim();
+  if(!isi){$("lupaInfo").textContent="Isi username atau email terdaftar dulu ya.";return;}
+  const btn=$("btnLupa");btn.disabled=true;
+  try{
+    const d=await apiPost({action:"lupaSandi",username_atau_email:isi});
+    $("lupaInfo").textContent=d.pesan||"Bila akun terdaftar, tautan reset sudah dikirim ke email.";
+  }catch(e){$("lupaInfo").textContent="Gagal mengirim: "+e.message;}
+  finally{btn.disabled=false;}
+}
+async function lakukanGantiSandi(){
+  const lama=$("sandiLama").value,baru=$("sandiBaru").value,baru2=$("sandiBaru2").value;
+  if(baru.length<8){$("gantiInfo").textContent="Kata sandi baru minimal 8 karakter.";return;}
+  if(baru!==baru2){$("gantiInfo").textContent="Ulangan kata sandi baru tidak sama.";return;}
+  const btn=$("btnGantiSandi");btn.disabled=true;
+  try{
+    const d=await apiPost({action:"gantiSandi",sandi_lama:lama,sandi_baru:baru});
+    simpanSesiLogin(d);
+    $("sandiLama").value=$("sandiBaru").value=$("sandiBaru2").value="";
+    tampilkanApp(d.pengguna,false);
+    notice(d.pesan||"Kata sandi berhasil diganti.");
+    muatDb();
+  }catch(e){$("gantiInfo").textContent="Gagal mengganti: "+e.message;}
+  finally{btn.disabled=false;}
+}
+async function lakukanResetSandi(){
+  const baru=$("resetSandiBaru").value,baru2=$("resetSandiBaru2").value;
+  if(baru.length<8){$("resetInfo").textContent="Kata sandi baru minimal 8 karakter.";return;}
+  if(baru!==baru2){$("resetInfo").textContent="Ulangan kata sandi baru tidak sama.";return;}
+  const btn=$("btnResetSandi");btn.disabled=true;
+  try{
+    const d=await apiPost({action:"resetSandi",token:tokenReset,sandi_baru:baru});
+    tokenReset="";
+    $("resetSandiBaru").value=$("resetSandiBaru2").value="";
+    tampilkanLogin(d.pesan||"Kata sandi berhasil direset. Silakan login.");
+  }catch(e){$("resetInfo").textContent="Gagal mereset: "+e.message;}
+  finally{btn.disabled=false;}
+}
+// ===== Kelola akun (Administrator) =====
+function renderPengguna(list){
+  $("admInfo").textContent=list.length
+    ?`${list.length} akun terdaftar.`
+    :"Belum ada akun terdaftar.";
+  $("admList").innerHTML=list.length?list.map(u=>`
+  <div class="item"><div class="grow">
+    <span class="badge">${esc(u.peran)}</span>
+    <span class="badge">${u.aktif?"aktif":"nonaktif"}</span>
+    ${u.wajib_ganti_sandi?'<span class="badge">wajib ganti sandi</span>':""}
+    <strong>${esc(u.nama||u.username)}</strong> (${esc(u.username)})
+    <div class="meta">${esc(u.email||"-")} • terakhir login: ${esc(u.terakhir_login_wib?fmtWaktuDb(u.terakhir_login_wib):"belum pernah")}</div>
+    <div class="dbcontrols">
+      <label>Nama<input data-adm-nama="${esc(u.username)}" value="${esc(u.nama||"")}"></label>
+      <label>Email<input data-adm-email="${esc(u.username)}" value="${esc(u.email||"")}"></label>
+      <label>Peran<select data-adm-peran="${esc(u.username)}">
+        <option value="petugas"${u.peran==="petugas"?" selected":""}>Petugas</option>
+        <option value="administrator"${u.peran==="administrator"?" selected":""}>Administrator</option>
+      </select></label>
+      <label><input type="checkbox" data-adm-aktif="${esc(u.username)}" style="width:auto" ${u.aktif?"checked":""}> Akun aktif</label>
+      <label>Kata sandi baru (kosongkan bila tidak diganti)<input type="password" data-adm-sandi="${esc(u.username)}" autocomplete="new-password"></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="secondary" data-adm-simpan="${esc(u.username)}">Simpan perubahan</button>
+      <button type="button" class="danger" data-adm-hapus="${esc(u.username)}">Nonaktifkan akun</button>
+    </div>
+  </div></div>`).join(""):'<div class="empty">Belum ada akun.</div>';
+  document.querySelectorAll("[data-adm-simpan]").forEach(b=>b.onclick=()=>simpanPengguna(b.dataset.admSimpan));
+  document.querySelectorAll("[data-adm-hapus]").forEach(b=>b.onclick=()=>hapusPengguna(b.dataset.admHapus));
+}
+async function muatPengguna(){
+  try{
+    $("admInfo").textContent="Memuat daftar akun…";
+    const d=await apiPost({action:"daftarPengguna"});
+    renderPengguna(d.pengguna||[]);
+  }catch(e){$("admInfo").textContent="Gagal memuat akun: "+e.message;}
+}
+async function buatPenggunaBaru(){
+  const body={action:"buatPengguna",
+    username:$("admUsername").value.trim().toLowerCase(),
+    nama:$("admNama").value.trim(),
+    email:$("admEmail").value.trim().toLowerCase(),
+    peran:$("admPeran").value,
+    sandi_awal:$("admSandi").value};
+  if(!body.username||!body.nama||!body.email||body.sandi_awal.length<8){
+    $("admInfo").textContent="Lengkapi username, nama, email, dan kata sandi awal minimal 8 karakter.";return;
+  }
+  const btn=$("btnBuatPengguna");btn.disabled=true;
+  try{
+    const d=await apiPost(body);
+    $("admUsername").value=$("admNama").value=$("admEmail").value=$("admSandi").value="";
+    notice(d.pesan||"Akun dibuat.");
+    await muatPengguna();
+  }catch(e){$("admInfo").textContent="Gagal membuat akun: "+e.message;}
+  finally{btn.disabled=false;}
+}
+async function simpanPengguna(username){
+  const ambil=sel=>document.querySelector(`[${sel}="${CSS.escape(username)}"]`);
+  const body={action:"ubahPengguna",username,
+    nama:ambil("data-adm-nama").value.trim(),
+    email:ambil("data-adm-email").value.trim().toLowerCase(),
+    peran:ambil("data-adm-peran").value,
+    aktif:ambil("data-adm-aktif").checked};
+  const sandi=ambil("data-adm-sandi").value;
+  if(sandi)body.sandi_baru=sandi;
+  try{
+    const d=await apiPost(body);
+    notice(d.pesan||"Akun diperbarui.");
+    await muatPengguna();
+  }catch(e){$("admInfo").textContent="Gagal menyimpan akun: "+e.message;notice("Gagal menyimpan akun: "+e.message);}
+}
+async function hapusPengguna(username){
+  if(!confirm(`Nonaktifkan akun ${username}? Pengguna tidak bisa login lagi dan sesinya dihapus.`))return;
+  try{
+    const d=await apiPost({action:"hapusPengguna",username});
+    notice(d.pesan||"Akun dinonaktifkan.");
+    await muatPengguna();
+  }catch(e){$("admInfo").textContent="Gagal menonaktifkan akun: "+e.message;notice("Gagal menonaktifkan akun: "+e.message);}
+}
+$("btnLogin").onclick=lakukanLogin;
+$("loginSandi").addEventListener("keydown",e=>{if(e.key==="Enter")lakukanLogin();});
+$("loginUsername").addEventListener("keydown",e=>{if(e.key==="Enter")lakukanLogin();});
+$("linkLupa").onclick=()=>{$("lupaBox").hidden=!$("lupaBox").hidden;};
+$("btnLupa").onclick=kirimLupaSandi;
+$("lupaInput").addEventListener("keydown",e=>{if(e.key==="Enter")kirimLupaSandi();});
+$("btnKeluar").onclick=lakukanKeluar;
+$("btnGantiSandiSaya").onclick=()=>tampilkanGanti(false);
+$("btnGantiSandi").onclick=lakukanGantiSandi;
+$("btnBatalGanti").onclick=()=>{if(penggunaLogin)tampilkanApp(penggunaLogin,modeToken);};
+$("btnResetSandi").onclick=lakukanResetSandi;
+$("btnBatalReset").onclick=()=>{tokenReset="";tampilkanLogin();};
+$("btnBuatPengguna").onclick=buatPenggunaBaru;
+$("btnMuatPengguna").onclick=muatPengguna;
+
+(async function initAuth(){
+  let tokenDariTautan="",resetDariTautan="";
   try{
     const h=new URLSearchParams(location.hash.replace(/^#/,""));
     tokenDariTautan=h.get("token")||"";
-    if(tokenDariTautan){
-      localStorage.setItem("piketDbToken",tokenDariTautan);
+    resetDariTautan=h.get("reset")||"";
+    if(tokenDariTautan||resetDariTautan){
+      if(tokenDariTautan)localStorage.setItem("piketDbToken",tokenDariTautan);
       history.replaceState(null,"",location.pathname+location.search);
     }
   }catch(e){}
-  const url=localStorage.getItem("piketDbUrl"),token=tokenDariTautan||localStorage.getItem("piketDbToken");
+  const url=localStorage.getItem("piketDbUrl");
+  const token=tokenDariTautan||localStorage.getItem("piketDbToken");
   if(url)$("apiUrl").value=url;
-  if(token){$("apiToken").value=token;setTimeout(()=>muatDb(),400);}
+  if(token)$("apiToken").value=token;
+  if(resetDariTautan){tampilkanReset(resetDariTautan);return;}
+  if(localStorage.getItem("piketSesi")){
+    try{
+      const d=await apiPost({action:"profil"});
+      localStorage.setItem("piketPengguna",JSON.stringify(d.pengguna));
+      if(d.pengguna.wajib_ganti_sandi){
+        penggunaLogin=d.pengguna;
+        $("userInfo").textContent=`Masuk sebagai ${d.pengguna.nama||d.pengguna.username} (${d.pengguna.username} \u2022 ${d.pengguna.peran})`;
+        tampilkanGanti(true);
+      }else{
+        tampilkanApp(d.pengguna,false);
+        setTimeout(()=>muatDb(),400);
+      }
+      return;
+    }catch(e){
+      localStorage.removeItem("piketSesi");
+      localStorage.removeItem("piketPengguna");
+      if(!token){tampilkanLogin("Sesi sudah berakhir, silakan login lagi.");return;}
+    }
+  }
+  if(token){tampilkanApp(null,true);setTimeout(()=>muatDb(),400);}
+  else tampilkanLogin();
 })();
 
 function tick(){const now=new Date();

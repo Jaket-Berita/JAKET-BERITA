@@ -71,3 +71,25 @@ bulanan setiap **tanggal 1 sekitar pukul 01.00 WIB**:
 3. Di aplikasi, bagian **9. Arsip bulanan** menampilkan daftar arsip
    beserta tautan unduh PDF/CSV, dan tombol **Buat arsip uji (tanpa
    clear)** membuat PDF+CSV bulan berjalan tanpa menghapus data.
+
+## Login, reset kata sandi, dan kelola akun
+
+Aplikasi sekarang memakai akun petugas:
+
+1. Buka aplikasi, masuk dengan **username dan kata sandi** pada layar
+   login. Sesi berlaku 7 hari dan tersimpan di browser.
+2. Akun baru (termasuk Administrator awal `bangbest`) wajib mengganti
+   kata sandi awal saat login pertama.
+3. Lupa kata sandi: klik **Lupa kata sandi?**, isi username atau email
+   terdaftar, lalu buka tautan reset yang dikirim ke email. Tautan
+   berlaku 1 jam dan hanya bisa dipakai sekali.
+4. **Administrator** melihat bagian **10. Kelola akun** untuk membuat
+   akun petugas, mengubah nama/email/peran, mengaktifkan atau
+   menonaktifkan akun, dan mereset kata sandi pengguna. Petugas biasa
+   tidak melihat bagian ini. Administrator tidak bisa menonaktifkan
+   dirinya sendiri atau Administrator aktif terakhir.
+5. Kata sandi tidak disimpan polos di Spreadsheet: yang tersimpan
+   hanya salt dan hash SHA-256 beriterasi di tab **Pengguna**; token
+   sesi dan token reset juga hanya disimpan hash-nya (tab **Sesi**).
+6. Token API lama tetap diterima sebagai jalan masuk cadangan di
+   bagian 2, tetapi petugas sehari-hari cukup login dengan akunnya.
