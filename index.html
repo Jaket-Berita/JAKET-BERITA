@@ -646,9 +646,18 @@ $("buatArsipUji").onclick=async()=>{
   finally{btn.disabled=false;}
 };
 (function initDb(){
-  const url=localStorage.getItem("piketDbUrl"),token=localStorage.getItem("piketDbToken");
+  let tokenDariTautan="";
+  try{
+    const h=new URLSearchParams(location.hash.replace(/^#/,""));
+    tokenDariTautan=h.get("token")||"";
+    if(tokenDariTautan){
+      localStorage.setItem("piketDbToken",tokenDariTautan);
+      history.replaceState(null,"",location.pathname+location.search);
+    }
+  }catch(e){}
+  const url=localStorage.getItem("piketDbUrl"),token=tokenDariTautan||localStorage.getItem("piketDbToken");
   if(url)$("apiUrl").value=url;
-  if(token)$("apiToken").value=token;
+  if(token){$("apiToken").value=token;setTimeout(()=>muatDb(),400);}
 })();
 
 function tick(){const now=new Date();
