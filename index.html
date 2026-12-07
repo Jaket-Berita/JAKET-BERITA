@@ -185,6 +185,16 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
     <button id="pilihSemuaDb" type="button" class="secondary">Centang semua yang tampil</button>
     <button id="masukkanDb" type="button" class="green">Masukkan tercentang ke laporan</button>
   </div>
+  <div style="height:12px"></div>
+  <div class="grid">
+    <div><label for="judulBeritaDb">Judul Berita / kelompok isu tujuan</label>
+      <input id="judulBeritaDb" list="daftarJudulBerita" placeholder="Contoh: Menhan ke Wamena">
+      <datalist id="daftarJudulBerita"></datalist></div>
+  </div>
+  <p class="small">Ketik judul baru secara manual, atau pilih judul yang sudah ada dari daftar. Berita tercentang akan dimasukkan ke judul itu, ditandai dipilih, tersimpan ke database, dan langsung masuk penyusun laporan.</p>
+  <div class="row">
+    <button id="masukkanKeJudul" type="button" class="green">Masukkan tercentang ke Judul Berita ini</button>
+  </div>
   <div style="height:10px"></div>
   <div class="row">
     <button id="tandaiDipilih" type="button" class="secondary">Tandai tercentang: Dipilih</button>
@@ -657,10 +667,19 @@ function dbTampil(){
   return dbItems.filter(x=>[x.judul,x.media,x.kata_kunci,x.kelompok_isu,x.domain]
     .join(" ").toLowerCase().includes(q));
 }
+function perbaruiDaftarJudul(){
+  const judul=new Set();
+  dbItems.forEach(x=>{if(x.kelompok_isu)judul.add(x.kelompok_isu);});
+  state.links.forEach(x=>{if(x.isu)judul.add(x.isu);});
+  judul.add("Berita Kemhan-TNI");
+  $("daftarJudulBerita").innerHTML=[...judul].sort()
+    .map(j=>`<option value="${esc(j)}"></option>`).join("");
+}
 function renderDb(){
+  perbaruiDaftarJudul();
   const list=dbTampil();
   $("dbInfo").textContent=dbItems.length?
-    `Menampilkan ${list.length} dari ${dbItems.length} berita database. Centang berita, atur kelompok isu/status/menonjol, lalu simpan per berita atau tandai massal.`:
+    `Menampilkan ${list.length} dari ${dbItems.length} berita database. Centang berita, lalu masukkan ke Judul Berita tujuan, atau atur kelompok isu/status/menonjol per berita.`:
     "Tidak ada berita database yang cocok dengan filter.";
   $("dbList").innerHTML=list.length?list.map(x=>`
   <div class="dbitem">
@@ -678,7 +697,7 @@ function renderDb(){
           ${["baru","dipilih","ditolak"].map(st=>`<option value="${st}"${x.status===st?" selected":""}>${st}</option>`).join("")}
         </select></label>
         <label><input type="checkbox" data-db-menonjol="${esc(x.id)}" style="width:auto" ${x.menonjol?"checked":""}> Berita menonjol</label>
-        <button type="button" class="secondary" data-db-simpan="${esc(x.id)}">Simpan ke Sheet</button>
+        <button type="button" class="secondary" data-db-simpan="${esc(x.id)}">Simpan kelompok/status</button>
       </div>
     </div>
   </div>`).join(""):'<div class="empty">Belum ada berita database yang tampil.</div>';
@@ -720,6 +739,24 @@ async function tandaiMassal(status){
     renderDb();notice(`${ids.length} berita ditandai "${status}" dan tersimpan ke Sheet.`);
   }catch(e){notice("Gagal menyimpan status: "+e.message);}
 }
+async function masukkanKeJudulBerita(){
+  const judul=$("judulBeritaDb").value.trim();
+  if(!judul)return notice("Ketik Judul Berita tujuannya dulu ya, contoh: Menhan ke Wamena.");
+  const ids=dbCheckedIds();
+  if(!ids.length)return notice("Centang dulu berita yang mau dimasukkan ke Judul Berita itu ya.");
+  try{
+    for(const id of ids){
+      const isu=document.querySelector(`[data-db-isu="${CSS.escape(id)}"]`);
+      if(isu)isu.value=judul;
+      await simpanDbItem(id,"dipilih");
+    }
+    masukkanDbKeLaporan();
+    perbaruiDaftarJudul();
+    notice(`${ids.length} berita dimasukkan ke Judul Berita "${judul}", ditandai dipilih, tersimpan ke database, dan masuk penyusun laporan.`);
+  }catch(e){notice("Gagal memasukkan ke Judul Berita: "+e.message);}
+}
+$("masukkanKeJudul").onclick=masukkanKeJudulBerita;
+$("judulBeritaDb").addEventListener("keydown",e=>{if(e.key==="Enter")masukkanKeJudulBerita();});
 function masukkanDbKeLaporan(){
   const ids=new Set(dbCheckedIds());
   const dipilih=dbItems.filter(x=>ids.has(x.id));

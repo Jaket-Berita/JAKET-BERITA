@@ -61,8 +61,14 @@ buka bagian **2. Database Berita (Google Spreadsheet)**:
 3. Klik **Muat berita dari database**, saring menurut status,
    pencarian, dan jam bebas di bagian 1 bila pimpinan meminta berita
    jam tertentu.
-4. Centang berita, atur kelompok isu/status/tanda menonjol, simpan
-   balik ke Sheet, lalu **Masukkan tercentang ke laporan**.
+4. Centang berita, lalu ketik **Judul Berita / kelompok isu tujuan**
+   secara manual (misalnya "Menhan ke Wamena") atau pilih judul yang
+   sudah ada dari daftar, kemudian klik **Masukkan tercentang ke
+   Judul Berita ini**: berita ditandai dipilih, kelompok isunya
+   tersimpan ke database, dan langsung masuk penyusun laporan.
+   Kelompok isu/status/tanda menonjol per berita tetap bisa diatur
+   dan disimpan dengan tombol **Simpan kelompok/status**, atau klik
+   **Masukkan tercentang ke laporan** untuk memasukkan apa adanya.
 5. Setelah laporan terbentuk, **Simpan laporan ke database**
    menyimpannya sebagai draf di tab Laporan.
 
