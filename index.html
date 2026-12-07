@@ -213,10 +213,24 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 </section>
 
 <section hidden>
-  <h2>5. Media elektronik / TV</h2>
+  <h2>5. Media elektronik / TV <small>— hasil pengambilan terjadwal pukul 06.00, 10.00, 14.00, 18.00, dan 20.00 WIB dari Vidio + YouTube resmi, atau isi manual</small></h2>
+  <div class="row">
+    <button id="muatTvDb" type="button">Muat berita TV dari database</button>
+    <button id="pilihSemuaTvDb" type="button" class="secondary">Centang semua TV yang tampil</button>
+    <button id="masukkanTvDb" type="button" class="green">Masukkan TV tercentang ke laporan</button>
+  </div>
+  <div style="height:10px"></div>
+  <div class="row">
+    <button id="tandaiTvDipilih" type="button" class="secondary">Tandai TV tercentang: Dipilih</button>
+    <button id="tandaiTvDitolak" type="button" class="secondary">Tandai TV tercentang: Ditolak</button>
+    <button id="tandaiTvBaru" type="button" class="secondary">Tandai TV tercentang: Baru</button>
+  </div>
+  <div id="tvDbInfo" class="small" style="margin-top:10px">Belum dimuat. Login lalu klik “Muat berita TV dari database” untuk melihat hasil pengambilan terjadwal.</div>
+  <div id="tvDbList"></div>
+  <h3 style="margin:18px 0 8px">Isi manual berita TV / running text</h3>
   <div class="grid">
     <div><label for="tvStation">Stasiun TV</label>
-      <select id="tvStation"><option>Metro TV</option><option>TV One</option><option>CNN</option><option>iNews</option><option>RCTI</option><option>TVRI</option><option>Garuda TV</option><option>Sindonews TV</option><option>Kompas TV</option><option>Trans7</option><option>SCTV</option><option>Indosiar</option></select></div>
+      <select id="tvStation"><option>Metro TV</option><option>TVOne</option><option>CNN</option><option>iNews TV</option><option>RCTI</option><option>TVRI</option><option>Garuda TV</option><option>Sindonews TV</option><option>Kompas TV</option><option>Trans7</option><option>SCTV</option><option>Indosiar</option></select></div>
     <div><label for="tvTime">Jam tayang (WIB)</label><input type="time" id="tvTime"></div>
     <div><label for="tvKind">Jenis</label>
       <select id="tvKind"><option value="berita">Berita TV</option><option value="running">Running text</option></select></div>
@@ -706,6 +720,97 @@ function masukkanDbKeLaporan(){
   save();render();generate();
   notice(`${added} berita database masuk ke penyusun laporan${dup?`, ${dup} duplikat dilewati`:""}.`);
 }
+
+// ===== Database TV (hasil pengambilan terjadwal Vidio + YouTube) =====
+let tvDbItems=[];
+function jamTayangKeTime(v){
+  const m=String(v||"").match(/(\d{1,2})[:.](\d{2})/);
+  return m?String(m[1]).padStart(2,"0")+":"+m[2]:"00:00";
+}
+function renderTvDb(){
+  $("tvDbInfo").textContent=tvDbItems.length?
+    `Menampilkan ${tvDbItems.length} item TV dari database. Centang yang mau dipakai, lalu masukkan ke laporan atau tandai statusnya.`:
+    "Belum ada item TV di database untuk rentang ini. Hasil pengambilan terjadwal masuk pukul 06.00, 10.00, 14.00, 18.00, dan 20.00 WIB.";
+  $("tvDbList").innerHTML=tvDbItems.length?tvDbItems.map(x=>`
+  <div class="dbitem">
+    <input type="checkbox" data-tvdb-check="${esc(x.id)}" aria-label="Pilih item TV">
+    <div>
+      <span class="badge">${esc(x.stasiun||"TV")}</span>
+      <span class="badge">${x.jenis==="running_text"?"Running text":"Berita TV"}</span>
+      <span class="badge">${esc(x.status||"baru")}</span>
+      ${x.menonjol?'<span class="badge">menonjol</span>':""}
+      <div>${x.tautan?`<a href="${esc(x.tautan)}" target="_blank" rel="noopener">${esc(x.judul_atau_teks)}</a>`:esc(x.judul_atau_teks)}</div>
+      <div class="meta">Tayang ${esc(fmtWaktuDb(x.jam_tayang_wib))}${x.program?" • "+esc(x.program):""} • sumber ${esc(x.sumber||"Vidio")}${x.kata_kunci?" • kata kunci: "+esc(x.kata_kunci):""}</div>
+      <div class="dbcontrols">
+        <label>Status<select data-tvdb-status="${esc(x.id)}">
+          ${["baru","dipilih","ditolak"].map(st=>`<option value="${st}"${x.status===st?" selected":""}>${st}</option>`).join("")}
+        </select></label>
+        <label><input type="checkbox" data-tvdb-menonjol="${esc(x.id)}" style="width:auto" ${x.menonjol?"checked":""}> Berita menonjol</label>
+        <button type="button" class="secondary" data-tvdb-simpan="${esc(x.id)}">Simpan ke Sheet</button>
+      </div>
+    </div>
+  </div>`).join(""):'<div class="empty">Belum ada berita TV database yang tampil.</div>';
+  document.querySelectorAll("[data-tvdb-simpan]").forEach(b=>b.onclick=()=>simpanTvDbItem(b.dataset.tvdbSimpan));
+}
+async function muatTvDb(){
+  try{
+    $("tvDbInfo").textContent="Memuat berita TV dari database…";
+    const params={action:"tv"};
+    const bebas=rentangBebas();
+    if(bebas){
+      params.dari=bebas.mulai.replace("T"," ")+":00";
+      params.sampai=bebas.selesai.replace("T"," ")+":00";
+    }
+    const d=await apiGet(params);
+    tvDbItems=d.tv||[];renderTvDb();
+    notice(`${tvDbItems.length} item TV dimuat dari database.`);
+  }catch(e){$("tvDbInfo").textContent="Gagal memuat TV: "+e.message;notice("Gagal memuat database TV: "+e.message);}
+}
+function tvDbCheckedIds(){
+  return [...document.querySelectorAll("[data-tvdb-check]:checked")].map(c=>c.dataset.tvdbCheck);
+}
+async function simpanTvDbItem(id,statusPaksa){
+  const item=tvDbItems.find(x=>x.id===id);if(!item)return;
+  const st=document.querySelector(`[data-tvdb-status="${CSS.escape(id)}"]`);
+  const mj=document.querySelector(`[data-tvdb-menonjol="${CSS.escape(id)}"]`);
+  const body={action:"updateTv",id,
+    status:statusPaksa||(st?st.value:item.status||"baru"),
+    menonjol:mj&&mj.checked?"ya":""};
+  await apiPost(body);
+  Object.assign(item,{status:body.status,menonjol:!!body.menonjol});
+}
+async function tandaiTvMassal(status){
+  const ids=tvDbCheckedIds();
+  if(!ids.length)return notice("Centang dulu item TV yang mau ditandai ya.");
+  try{
+    for(const id of ids)await simpanTvDbItem(id,status);
+    renderTvDb();notice(`${ids.length} item TV ditandai "${status}" dan tersimpan ke Sheet.`);
+  }catch(e){notice("Gagal menyimpan status TV: "+e.message);}
+}
+function masukkanTvDbKeLaporan(){
+  const ids=new Set(tvDbCheckedIds());
+  const dipilih=tvDbItems.filter(x=>ids.has(x.id));
+  if(!dipilih.length)return notice("Centang dulu item TV yang mau dimasukkan ya.");
+  let added=0,dup=0;
+  dipilih.forEach(x=>{
+    const entry={station:x.stasiun||"TV",time:jamTayangKeTime(x.jam_tayang_wib),
+      kind:x.jenis==="running_text"?"running":"berita",title:x.judul_atau_teks};
+    if(state.tv.some(y=>y.station===entry.station&&y.time===entry.time&&
+        y.kind===entry.kind&&y.title===entry.title)){dup++;return;}
+    state.tv.push(entry);added++;
+  });
+  const menonjol=dipilih.filter(x=>x.menonjol&&x.jenis!=="running_text")
+    .sort((a,b)=>priorityScore(b.judul_atau_teks)-priorityScore(a.judul_atau_teks))[0];
+  if(menonjol)$("menonjol").value=menonjol.judul_atau_teks;
+  save();render();generate();
+  notice(`${added} item TV database masuk ke laporan${dup?`, ${dup} duplikat dilewati`:""}.`);
+}
+$("muatTvDb").onclick=muatTvDb;
+$("pilihSemuaTvDb").onclick=()=>document.querySelectorAll("[data-tvdb-check]").forEach(c=>c.checked=true);
+$("masukkanTvDb").onclick=masukkanTvDbKeLaporan;
+$("tandaiTvDipilih").onclick=()=>tandaiTvMassal("dipilih");
+$("tandaiTvDitolak").onclick=()=>tandaiTvMassal("ditolak");
+$("tandaiTvBaru").onclick=()=>tandaiTvMassal("baru");
 $("muatDb").onclick=muatDb;
 $("dbCari").oninput=renderDb;
 $("pilihSemuaDb").onclick=()=>document.querySelectorAll("[data-db-check]").forEach(c=>c.checked=true);
@@ -977,8 +1082,8 @@ const BASIS_TANYA=[
   jawab:"Di bagian 8 Hasil laporan ada tombol \u201cSimpan laporan ke database\u201d. Laporan yang sudah dibuat akan tersimpan di tab Laporan sebagai draf, lengkap dengan jenis, periode, tujuan, dan isinya, jadi bisa ditelusuri lagi nanti."},
  {kata:["berita menonjol","menonjol","prioritas"],
   jawab:"Berita menonjol dipilihkan sistem dengan prioritas Menhan, lalu Wamenhan, lalu Karo Infohan, dari berita yang dicentang/ditandai bintang. Hasilnya tampil di bagian 7 dan tetap bisa diubah manual sebelum laporan dibuat."},
- {kata:["jadwal tv","berita tv","running text","tvone","metro tv","youtube","vidio"],
-  jawab:"Pengambilan berita TV dirancang ringan tiap 4 jam pukul 06.00, 10.00, 14.00, 18.00, dan terakhir 20.00 WIB untuk tvOne, TVRI, RCTI, SCTV, Garuda TV, iNews TV, dan Metro TV dari Vidio dan kanal YouTube resmi, termasuk contoh running text pada jam pemeriksaan. Saat ini sumber TV otomatisnya masih dalam tahap uji, jadi untuk sementara berita TV dan running text diisi manual di bagian 5."},
+ {kata:["jadwal tv","berita tv","running text","tvone","metro tv","youtube","vidio","database tv","muat berita tv","pengambilan tv"],
+  jawab:"Database TV sudah aktif. Pengambilan berita TV berjalan ringan tiap 4 jam pukul 06.00, 10.00, 14.00, 18.00, dan terakhir 20.00 WIB untuk TVOne, TVRI, RCTI, SCTV, Garuda TV, iNews TV, dan Metro TV dari Vidio, dengan cadangan kanal YouTube resmi untuk TVRI, RCTI, dan iNews TV, termasuk contoh running text pada jam pemeriksaan. Cara memakainya: di bagian 5 Media elektronik/TV klik \u201cMuat berita TV dari database\u201d, centang berita atau running text yang mau dipakai, lalu klik tombol hijau \u201cMasukkan TV tercentang ke laporan\u201d. Yang dobel otomatis dilewati, dan statusnya bisa ditandai dipilih atau ditolak. Isi manual juga tetap bisa lewat formulir di bagian 5."},
  {kata:["hubungi administrator","hubungi admin","kontak","minta dibuatkan akun","minta akun"],
   jawab:"Untuk urusan akun dan kendala aplikasi, hubungi Administrator (Bang Best). Atau tulis saja pertanyaannya di panel ini: bila Dek M belum bisa menjawab langsung, pertanyaan bisa dikirim dan akan dijawab Administrator, jawabannya tampil kembali di panel ini."},
  {kata:["halo","hai","assalamualaikum","selamat pagi","selamat siang","selamat sore","selamat malam"],

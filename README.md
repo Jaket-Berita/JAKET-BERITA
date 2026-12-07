@@ -121,3 +121,27 @@ pengguna) yang membuka panel chat bantuan seputar aplikasi:
    Administrator dari bagian **Pertanyaan ke Dek M** di `admin.html`;
    jawabannya tampil kembali di panel lewat tombol **Pertanyaan saya**.
    Mengirim dan melihat pertanyaan wajib login dengan akun petugas.
+
+## Database TV (Vidio + YouTube resmi)
+
+Hasil pengambilan berita TV terjadwal pukul **06.00, 10.00, 14.00,
+18.00, dan 20.00 WIB** dari Vidio (TVOne, SCTV, Garuda TV, Metro TV
+teruji bisa diputar; TVRI, RCTI, dan iNews TV memakai cadangan kanal
+YouTube resmi bila Vidio membatasi tayangan) tersimpan di tab
+**BeritaTV** database, termasuk contoh running text pada jam
+pemeriksaan. Rancangan lengkapnya ada di `jadwal-tv.md` pada folder
+proyek.
+
+Di aplikasi, bagian **5. Media elektronik / TV**:
+
+1. Klik **Muat berita TV dari database** untuk melihat hasil
+   pengambilan (stasiun, jam tayang, jenis berita/running text,
+   judul/teks, program, dan sumber Vidio/YouTube). Filter jam bebas
+   di bagian 1 ikut berlaku bila diisi.
+2. Centang item yang mau dipakai, lalu **Masukkan TV tercentang ke
+   laporan**; yang dobel dengan catatan TV yang sudah ada otomatis
+   dilewati, dan item bertanda menonjol mengisi kolom Berita
+   menonjol.
+3. Status item bisa ditandai **dipilih/ditolak** dan tersimpan balik
+   ke tab BeritaTV. Formulir isi manual berita TV dan running text
+   tetap tersedia di bagian yang sama.
