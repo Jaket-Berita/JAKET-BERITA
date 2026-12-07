@@ -45,11 +45,13 @@ a.back{color:#ffd9a8;font-weight:800;text-decoration:none}
     <div class="row" style="margin-top:10px">
       <div><label for="tanggal">Tanggal apel</label><input type="date" id="tanggal"></div>
       <div><label for="pawas">Pawas</label><input id="pawas" placeholder="Nama Pawas"></div>
-      <div><label for="jenis">Jenis kegiatan</label><select id="jenis">
-        <option value="Apel Pagi">Apel Pagi</option>
-        <option value="Upacara">Upacara</option>
-        <option value="Kehadiran">Kehadiran saja</option>
-      </select></div>
+      <div><label for="jenis">Jenis kegiatan (pilih atau ketik manual)</label>
+      <input id="jenis" list="daftarJenis" placeholder="Apel Pagi / Upacara / Kehadiran">
+      <datalist id="daftarJenis">
+        <option value="Apel Pagi"></option>
+        <option value="Upacara"></option>
+        <option value="Kehadiran"></option>
+      </datalist></div>
     </div>
     <div class="stats">
       <div class="stat total"><b id="stTotal">0</b>Total Kuat</div>
@@ -207,7 +209,7 @@ document.querySelectorAll("#chipsStatus .chip").forEach(c=>c.onclick=()=>{
 $("cari").oninput=render;
 $("tanggal").onchange=e=>{state.tanggal=e.target.value;simpan();};
 $("pawas").oninput=e=>{state.pawas=e.target.value;simpan();};
-$("jenis").onchange=e=>{state.jenis=e.target.value;simpan();render();notice("Jenis kegiatan diganti jadi "+state.jenis+".");};
+$("jenis").onchange=e=>{state.jenis=e.target.value.trim()||"Apel Pagi";simpan();render();notice("Jenis kegiatan diganti jadi "+state.jenis+".");};
 $("tambahPersonel").onclick=()=>{
   const nama=$("namaBaru").value.trim();if(!nama)return notice("Isi nama personel dulu ya.");
   state.personel.push({nama,bagian:$("bagianBaru").value.trim(),ket:"DD"});
