@@ -40,6 +40,25 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 .userbar{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .userbar .userinfo{font-weight:700;color:#ffe08a}
 .userbar button{padding:8px 12px}
+
+/* ===== Tanya Dek M ===== */
+#btnTanyaFloat{position:fixed;right:16px;bottom:16px;z-index:60;border-radius:999px;padding:13px 18px;font-size:15px}
+#panelTanya{position:fixed;right:16px;bottom:76px;z-index:61;width:min(400px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 110px));display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 42%),var(--panel);border:1px solid var(--gold);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.55);overflow:hidden}
+#panelTanya[hidden]{display:none!important}
+.tanya-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(180deg,#a32438,#641624);border-bottom:2px solid var(--gold)}
+.tanya-head strong{flex:1;font-size:16px}
+.tanya-head button{padding:6px 11px}
+#tanyaChat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:180px}
+.gelembung{max-width:88%;padding:10px 12px;border-radius:14px;line-height:1.5;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.gelembung.dekm{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.gelembung.saya{align-self:flex-end;background:linear-gradient(180deg,#f2c14e,var(--gold));color:#1a1405;border-bottom-right-radius:4px;font-weight:600}
+.gelembung .siapa{display:block;font-size:11px;font-weight:800;opacity:.75;margin-bottom:3px}
+.gelembung button{margin-top:8px;padding:8px 12px}
+.tanya-cepat{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 10px}
+.tanya-cepat button{background:linear-gradient(180deg,#c62b42,#7d1626);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;box-shadow:none}
+.tanya-kirim{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:rgba(0,0,0,.18)}
+.tanya-kirim input{flex:1}
+.tanya-kirim button{flex:0 0 auto}
 @media(max-width:640px){h1{font-size:24px}.row>*{flex:1 1 100%}.row button{flex:1}}
 </style>
 </head>
@@ -56,6 +75,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div class="userbar" id="userBar" hidden>
     <span class="userinfo" id="userInfo"></span>
     <a id="linkKelolaAkun" href="admin.html" hidden style="background:linear-gradient(180deg,#f2c14e,var(--gold) 55%,#b9821d);color:#1a1405;border-radius:9px;padding:8px 12px;font-weight:800;text-decoration:none">Kelola akun</a>
+    <button id="btnTanyaDekM" type="button">💬 Tanya Dek M</button>
     <button id="btnGantiSandiSaya" type="button" class="secondary">Ganti kata sandi</button>
     <button id="btnKeluar" type="button" class="secondary">Keluar</button>
   </div>
@@ -175,10 +195,10 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 </section>
 
 <section hidden>
-  <h2>4. Berita online <small>— tempel banyak tautan sekaligus, satu tautan per baris</small></h2>
+  <h2>4. Berita online <small>— tempel banyak tautan sekaligus, satu tautan per baris; judul dan kelompok isu tiap berita bisa diedit langsung di daftar bawah</small></h2>
   <div class="grid">
-    <div><label for="isu">Nama isu utama (kosongkan untuk deteksi otomatis)</label>
-      <input id="isu" placeholder="Contoh: Menhan Sjafrie Tinjau Wamena"></div>
+    <div><label for="isu">Kelompok isu utama (kosongkan untuk deteksi otomatis)</label>
+      <input id="isu" placeholder="Contoh: Kemhan - TNI"></div>
   </div>
   <div style="height:10px"></div>
   <label for="links">Tautan berita</label>
@@ -269,6 +289,21 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div id="arsipList"></div>
 </section>
 </main>
+
+<button id="btnTanyaFloat" type="button">💬 Tanya Dek M</button>
+<div id="panelTanya" hidden role="dialog" aria-label="Tanya Dek M">
+  <div class="tanya-head">
+    <strong>💬 Tanya Dek M</strong>
+    <button id="btnPertanyaanSaya" type="button" class="secondary">Pertanyaan saya</button>
+    <button id="btnTutupTanya" type="button" class="secondary" aria-label="Tutup">✕</button>
+  </div>
+  <div id="tanyaChat"></div>
+  <div class="tanya-cepat" id="tanyaCepat"></div>
+  <div class="tanya-kirim">
+    <input id="tanyaInput" placeholder="Tulis pertanyaan seputar aplikasi…" maxlength="1000">
+    <button id="btnKirimTanya" type="button">Kirim</button>
+  </div>
+</div>
 <footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -301,9 +336,12 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 function renderList(el,items,html){el.innerHTML=items.length?items.map(html).join(""):'<div class="empty">Belum ada data.</div>';}
 function render(){
   renderList($("linkList"),state.links,(x,i)=>`<div class="item"><div class="grow">
-    <span class="badge ${x.kategori}">${x.kategori}</span><span class="badge">${esc(x.isu)}</span>
+    <span class="badge ${x.kategori}">${x.kategori}</span>
     <strong>${esc(x.media)}</strong><div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div>
-    <div class="meta">${esc(x.judul)}</div></div>
+    <div class="dbcontrols">
+      <label>Judul berita<input data-link-judul="${i}" value="${esc(x.judul||"")}" placeholder="Contoh: Menhan ke Wamena"></label>
+      <label>Kelompok isu<input data-link-isu="${i}" value="${esc(x.isu||"Berita Kemhan-TNI")}" placeholder="Contoh: Kemhan - TNI"></label>
+    </div></div>
     <button type="button" class="danger" data-del-link="${i}">Hapus</button></div>`);
   renderList($("tvList"),state.tv,(x,i)=>`<div class="item"><div class="grow"><strong>${esc(x.station)}</strong>
     <span class="badge">${x.kind==="running"?"Running text":"Berita TV"}</span>
@@ -315,6 +353,16 @@ function render(){
     <div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div></div>
     <button type="button" class="danger" data-del-social="${i}">Hapus</button></div>`);
   document.querySelectorAll("[data-del-link]").forEach(b=>b.onclick=()=>{state.links.splice(+b.dataset.delLink,1);save();render();});
+  document.querySelectorAll("[data-link-judul]").forEach(inp=>{
+    inp.oninput=()=>{const x=state.links[+inp.dataset.linkJudul];if(!x)return;
+      x.judul=inp.value;save();renderCandidates();};
+  });
+  document.querySelectorAll("[data-link-isu]").forEach(inp=>{
+    inp.oninput=()=>{const x=state.links[+inp.dataset.linkIsu];if(!x)return;
+      x.isu=inp.value;save();renderCandidates();};
+    inp.onchange=()=>{const x=state.links[+inp.dataset.linkIsu];if(!x)return;
+      x.isu=inp.value.trim()||"Berita Kemhan-TNI";save();render();};
+  });
   document.querySelectorAll("[data-del-tv]").forEach(b=>b.onclick=()=>{state.tv.splice(+b.dataset.delTv,1);save();render();});
   document.querySelectorAll("[data-del-epaper]").forEach(b=>b.onclick=()=>{state.epaper.splice(+b.dataset.delEpaper,1);save();render();});
   document.querySelectorAll("[data-del-social]").forEach(b=>b.onclick=()=>{state.sosial.splice(+b.dataset.delSocial,1);save();render();});
@@ -891,6 +939,140 @@ function tick(){const now=new Date();
 setInterval(tick,1000);tick();
 $("tglMulai").value=todayWIB(0);$("tglSelesai").value=todayWIB(1);
 render();
+
+// ===== Tanya Dek M =====
+// Jawaban langsung dari basis pengetahuan lokal aplikasi. Bila tidak
+// terjawab, pertanyaan bisa dikirim ke Dek M (tersimpan di database,
+// dijawab Administrator dari halaman admin, jawaban tampil di sini).
+const TANYA_CEPAT=[
+  "Cara memasukkan berita ke laporan?",
+  "Cara membuat judul berita?",
+  "Cara pakai jam bebas?",
+  "Lupa kata sandi bagaimana?",
+  "Cara unduh PDF arsip?",
+  "Siapa yang bisa kelola akun?"
+];
+const BASIS_TANYA=[
+ {kata:["masukkan berita","memasukkan berita","berita ke laporan","centang","pilih berita","database berita","muat berita"],
+  jawab:"Begini caranya ya:\n1. Di bagian 1, pilih format laporan dan jamnya.\n2. Di bagian 2 Database Berita, klik \u201cMuat berita dari database\u201d.\n3. Saring pakai filter status atau kolom cari judul/media.\n4. Centang berita yang mau dimasukkan; ubah kelompok isunya bila perlu, tandai bintang untuk yang menonjol.\n5. Klik tombol hijau \u201cMasukkan tercentang ke laporan\u201d. Berita dobel otomatis dilewati.\n6. Terakhir di bagian 8 klik \u201cBuat laporan\u201d, lalu salin ke WhatsApp."},
+ {kata:["judul berita","buat judul","membuat judul","mengubah judul","edit judul","ganti judul","kelompok isu","nama isu","kemhan - tni","menhan ke wamena"],
+  jawab:"Judul dan kelompok isu bisa dibuat/diubah langsung di aplikasi:\n1. Masukkan beritanya dulu, dari Database Berita (centang lalu \u201cMasukkan tercentang ke laporan\u201d) atau tempel tautan di bagian 4.\n2. Di daftar berita bagian 4, tiap berita ada kolom \u201cJudul berita\u201d dan \u201cKelompok isu\u201d. Tinggal ketik judulnya, misalnya kelompok isunya \u201cKemhan - TNI\u201d dan judulnya \u201cMenhan ke Wamena\u201d.\n3. Perubahan tersimpan otomatis dan langsung dipakai saat klik \u201cBuat laporan\u201d: berita dikelompokkan menurut kelompok isunya, dan judulnya ikut jadi kandidat Berita menonjol di bagian 7.\nTips membuat judul: singkat, sebut siapa dan kegiatannya, misalnya \u201cMenhan ke Wamena\u201d, \u201cWamenhan Terima Dubes Jerman\u201d, atau \u201cPanglima TNI Pimpin Sertijab\u201d."},
+ {kata:["jam bebas","jam tertentu","periode bebas","tanggal dan jam","pimpinan minta"],
+  jawab:"Selain preset, jamnya bisa dipilih bebas kok. Di bagian 1 Data laporan ada kolom tanggal dan jam mulai serta selesai. Isi keduanya, maka filter berita di Database Berita dan periode pada kepala laporan mengikuti rentang itu. Bila dikosongkan lagi (ada tombol kosongkan), laporan kembali ke preset: sore 08.00\u201318.00, WhatsApp 06.00\u201321.00, atau pagi 08.00\u201306.00 esoknya."},
+ {kata:["preset","format laporan","laporan sore","laporan pagi","laporan whatsapp"],
+  jawab:"Ada tiga format laporan di bagian 1:\n\u2022 Sore 08.00\u201318.00 khusus Media Online ke Karo Infohan.\n\u2022 WhatsApp 06.00\u201321.00.\n\u2022 Pagi gabungan 08.00\u201306.00 esoknya ke Kabag Opini, lengkap TV, online, dan e-paper.\nDi luar itu bisa pakai jam bebas sesuai permintaan pimpinan."},
+ {kata:["lupa kata sandi","lupa password","reset kata sandi","reset password","kata sandi lupa"],
+  jawab:"Klik \u201cLupa kata sandi?\u201d di layar login, isi username atau email akunnya, lalu kirim. Tautan reset akan masuk ke email dan berlaku 1 jam; klik tautan itu untuk membuat kata sandi baru. Cek juga folder spam ya. Bila emailnya tidak bisa diakses, hubungi Administrator untuk meresetkan."},
+ {kata:["login","masuk aplikasi","tidak bisa masuk","gagal masuk","akun petugas"],
+  jawab:"Masuk memakai username dan kata sandi akun petugas masing-masing. Bila baru dibuatkan akun, kata sandi awal wajib diganti saat login pertama. Bila lupa kata sandi, pakai \u201cLupa kata sandi?\u201d di layar login agar tautan reset dikirim ke email. Belum punya akun? Minta dibuatkan ke Administrator ya."},
+ {kata:["kelola akun","buat akun","tambah akun","hapus akun","nonaktifkan akun","halaman admin","administrator"],
+  jawab:"Kelola akun ada di halaman terpisah khusus Administrator: tombol \u201cKelola akun\u201d di bilah atas (hanya tampil untuk Administrator) atau buka admin.html. Di sana Administrator bisa membuat, mengubah, mereset kata sandi, dan menonaktifkan akun petugas. Petugas biasa tidak bisa membuka halaman itu."},
+ {kata:["lihat kata sandi","melihat kata sandi","lihat password","kata sandi pengguna","reza"],
+  jawab:"Kata sandi tidak bisa dilihat siapa pun, termasuk Administrator, karena tersimpan teracak (hash) di database. Administrator hanya bisa meresetnya ke kata sandi baru dari halaman Kelola akun. Jadi tidak ada yang bisa mengintip kata sandi pengguna lain."},
+ {kata:["arsip","pdf arsip","clear","bersihkan database","database penuh","sebulan"],
+  jawab:"Tiap tanggal 1 sekitar pukul 01.00 WIB, berita bulan sebelumnya otomatis diarsipkan jadi PDF + CSV di Google Drive, setelah itu baru dibersihkan dari Spreadsheet; berita beberapa hari terakhir tetap dipertahankan. Untuk mengunduhnya, buka bagian 9 Arsip bulanan, klik \u201cMuat daftar arsip\u201d, lalu klik Unduh PDF atau Unduh CSV pada bulan yang dicari. Ada juga tombol membuat arsip uji bulan berjalan tanpa menghapus data."},
+ {kata:["unduh pdf","pdf laporan","cetak laporan"],
+  jawab:"Setelah laporan terbentuk di bagian 8 Hasil laporan, klik \u201cUnduh PDF laporan\u201d. Jendela cetak akan terbuka; pilih tujuan \u201cSimpan sebagai PDF\u201d (Save as PDF), lalu simpan. Bila jendelanya tidak muncul, izinkan pop-up untuk halaman ini ya."},
+ {kata:["simpan laporan","arsip laporan","database laporan"],
+  jawab:"Di bagian 8 Hasil laporan ada tombol \u201cSimpan laporan ke database\u201d. Laporan yang sudah dibuat akan tersimpan di tab Laporan sebagai draf, lengkap dengan jenis, periode, tujuan, dan isinya, jadi bisa ditelusuri lagi nanti."},
+ {kata:["berita menonjol","menonjol","prioritas"],
+  jawab:"Berita menonjol dipilihkan sistem dengan prioritas Menhan, lalu Wamenhan, lalu Karo Infohan, dari berita yang dicentang/ditandai bintang. Hasilnya tampil di bagian 7 dan tetap bisa diubah manual sebelum laporan dibuat."},
+ {kata:["jadwal tv","berita tv","running text","tvone","metro tv","youtube","vidio"],
+  jawab:"Pengambilan berita TV dirancang ringan tiap 4 jam pukul 06.00, 10.00, 14.00, 18.00, dan terakhir 20.00 WIB untuk tvOne, TVRI, RCTI, SCTV, Garuda TV, iNews TV, dan Metro TV dari Vidio dan kanal YouTube resmi, termasuk contoh running text pada jam pemeriksaan. Saat ini sumber TV otomatisnya masih dalam tahap uji, jadi untuk sementara berita TV dan running text diisi manual di bagian 5."},
+ {kata:["hubungi administrator","hubungi admin","kontak","minta dibuatkan akun","minta akun"],
+  jawab:"Untuk urusan akun dan kendala aplikasi, hubungi Administrator (Bang Best). Atau tulis saja pertanyaannya di panel ini: bila Dek M belum bisa menjawab langsung, pertanyaan bisa dikirim dan akan dijawab Administrator, jawabannya tampil kembali di panel ini."},
+ {kata:["halo","hai","assalamualaikum","selamat pagi","selamat siang","selamat sore","selamat malam"],
+  jawab:"Halo juga! Dek M siap membantu seputar Piket Online. Silakan tanya, misalnya cara memasukkan berita ke laporan, jam bebas, lupa kata sandi, atau arsip PDF. Klik pertanyaan cepat di bawah juga bisa."}
+];
+let tanyaTerakhirBelumTerjawab="";
+function gelembungTanya(siapa,teks,kelas){
+  const d=document.createElement("div");
+  d.className="gelembung "+kelas;
+  const label=document.createElement("span");label.className="siapa";label.textContent=siapa;
+  d.appendChild(label);
+  d.appendChild(document.createTextNode(teks));
+  $("tanyaChat").appendChild(d);
+  $("tanyaChat").scrollTop=$("tanyaChat").scrollHeight;
+  return d;
+}
+function jawabLokal(pertanyaan){
+  const q=" "+pertanyaan.toLowerCase()+" ";
+  let terbaik=null,skorTerbaik=0;
+  for(const b of BASIS_TANYA){
+    let skor=0;
+    for(const k of b.kata)if(q.includes(k))skor+=k.includes(" ")?2:1;
+    if(skor>skorTerbaik){skorTerbaik=skor;terbaik=b;}
+  }
+  return skorTerbaik>0?terbaik.jawab:null;
+}
+async function kirimPertanyaanKeDekM(pertanyaan,btn){
+  if(btn)btn.disabled=true;
+  try{
+    const d=await apiPost({action:"tanyaDekM",pertanyaan});
+    gelembungTanya("Dek M",d.pesan||"Pertanyaan terkirim ke Dek M. Jawabannya akan tampil di panel ini setelah dijawab Administrator.","dekm");
+    tanyaTerakhirBelumTerjawab="";
+  }catch(e){
+    gelembungTanya("Dek M","Maaf, pertanyaan belum bisa terkirim: "+e.message+" Bila belum login, masuk dulu dengan akun petugas ya.","dekm");
+    if(btn)btn.disabled=false;
+  }
+}
+function tanyaDekM(pertanyaan){
+  const q=String(pertanyaan||"").trim();
+  if(!q)return;
+  gelembungTanya("Saya",q,"saya");
+  const jawab=jawabLokal(q);
+  if(jawab){gelembungTanya("Dek M",jawab,"dekm");return;}
+  tanyaTerakhirBelumTerjawab=q;
+  const d=gelembungTanya("Dek M","Hmm, yang itu belum ada di catatan Dek M. Mau Dek M teruskan pertanyaannya? Nanti dijawab Administrator dan jawabannya tampil di panel ini.","dekm");
+  const btn=document.createElement("button");
+  btn.type="button";btn.textContent="Kirim pertanyaan ke Dek M";
+  btn.onclick=()=>kirimPertanyaanKeDekM(tanyaTerakhirBelumTerjawab,btn);
+  d.appendChild(document.createElement("br"));
+  d.appendChild(btn);
+  $("tanyaChat").scrollTop=$("tanyaChat").scrollHeight;
+}
+async function muatPertanyaanSaya(){
+  try{
+    const d=await apiPost({action:"pertanyaanSaya"});
+    const list=d.pertanyaan||[];
+    if(!list.length){
+      gelembungTanya("Dek M","Belum ada pertanyaan terkirim dari akun ini. Silakan tanya apa saja seputar aplikasi ya.","dekm");
+      return;
+    }
+    gelembungTanya("Dek M","Ini pertanyaan yang pernah Anda kirim beserta jawabannya:","dekm");
+    for(const t of list.slice().reverse()){
+      gelembungTanya("Saya",t.pertanyaan,"saya");
+      gelembungTanya("Dek M",t.status==="terjawab"&&t.jawaban
+        ?t.jawaban
+        :"Pertanyaan ini masih menunggu jawaban Administrator ya.","dekm");
+    }
+  }catch(e){
+    gelembungTanya("Dek M","Maaf, daftar pertanyaan belum bisa dimuat: "+e.message,"dekm");
+  }
+}
+function bukaPanelTanya(){
+  $("panelTanya").hidden=false;
+  if(!$("tanyaChat").children.length){
+    gelembungTanya("Dek M","Halo, Dek M di sini. Tanya apa saja seputar aplikasi Piket Online ya, misalnya cara memasukkan berita ke laporan, jam bebas, lupa kata sandi, atau arsip PDF.","dekm");
+  }
+  $("tanyaInput").focus();
+}
+TANYA_CEPAT.forEach(q=>{
+  const b=document.createElement("button");
+  b.type="button";b.textContent=q;
+  b.onclick=()=>tanyaDekM(q);
+  $("tanyaCepat").appendChild(b);
+});
+$("btnTanyaFloat").onclick=()=>$("panelTanya").hidden?bukaPanelTanya():$("panelTanya").hidden=true;
+const btnTanyaBar=$("btnTanyaDekM");
+if(btnTanyaBar)btnTanyaBar.onclick=bukaPanelTanya;
+$("btnTutupTanya").onclick=()=>$("panelTanya").hidden=true;
+$("btnKirimTanya").onclick=()=>{tanyaDekM($("tanyaInput").value);$("tanyaInput").value="";};
+$("tanyaInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){$("btnKirimTanya").click();}
+});
+$("btnPertanyaanSaya").onclick=muatPertanyaanSaya;
+
 </script>
 </body>
 </html>

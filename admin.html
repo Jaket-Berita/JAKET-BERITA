@@ -52,7 +52,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div class="headtext">
   <h1>🧥 JAKET-BERITA <span>— Kelola Akun</span></h1>
   <div class="sub"><strong>Kementerian Pertahanan Republik Indonesia</strong> • Biro Informasi Pertahanan</div>
-  <div class="sub">Halaman khusus Administrator untuk membuat, mengubah, mereset kata sandi, dan menonaktifkan akun petugas Piket Online.</div>
+  <div class="sub">Halaman khusus Administrator untuk membuat, mengubah, mereset kata sandi, dan menonaktifkan akun petugas Piket Online, serta menjawab pertanyaan ke Dek M.</div>
   <div class="userbar" id="userBar" hidden>
     <span class="userinfo" id="userInfo"></span>
     <a class="btnlink secondary" href="index.html">Kembali ke aplikasi utama</a>
@@ -115,6 +115,16 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div id="admInfo" class="small" style="margin-top:10px">Daftar akun belum dimuat.</div>
   <div id="admList"></div>
 </section>
+
+<section id="pertanyaanSection" hidden>
+  <h2>Pertanyaan ke Dek M <small>— pertanyaan petugas dari panel Tanya Dek M, jawab di sini</small></h2>
+  <div class="row">
+    <button id="btnMuatPertanyaan" type="button" class="secondary">Muat daftar pertanyaan</button>
+  </div>
+  <p class="small">Pertanyaan yang belum terjawab tampil paling atas. Jawaban yang dikirim akan tampil kembali di panel Tanya Dek M milik petugas yang bertanya.</p>
+  <div id="tanyaInfo" class="small" style="margin-top:10px">Daftar pertanyaan belum dimuat.</div>
+  <div id="tanyaList"></div>
+</section>
 </main>
 <footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual</footer>
 <script>
@@ -141,7 +151,7 @@ async function apiPost(body){
 }
 let penggunaLogin=null;
 function sembunyikanSemua(){
-  ["loginSection","gantiSandiSection","petugasSection","adminSection"].forEach(id=>$(id).hidden=true);
+  ["loginSection","gantiSandiSection","petugasSection","adminSection","pertanyaanSection"].forEach(id=>$(id).hidden=true);
 }
 function tampilkanLogin(pesan){
   penggunaLogin=null;sembunyikanSemua();
@@ -154,7 +164,7 @@ function tampilkanPengguna(pengguna){
   $("userInfo").textContent=`Masuk sebagai ${pengguna.nama||pengguna.username} (${pengguna.username} \u2022 ${pengguna.peran})`;
   sembunyikanSemua();
   if(pengguna.wajib_ganti_sandi){$("gantiSandiSection").hidden=false;return;}
-  if(pengguna.peran==="administrator"){$("adminSection").hidden=false;muatPengguna();}
+  if(pengguna.peran==="administrator"){$("adminSection").hidden=false;$("pertanyaanSection").hidden=false;muatPengguna();muatPertanyaan();}
   else $("petugasSection").hidden=false;
 }
 function simpanSesiLogin(d){
@@ -291,6 +301,55 @@ $("btnKeluar").onclick=lakukanKeluar;
 $("btnGantiSandi").onclick=lakukanGantiSandi;
 $("btnBuatPengguna").onclick=buatPenggunaBaru;
 $("btnMuatPengguna").onclick=muatPengguna;
+
+// ===== Pertanyaan ke Dek M (Administrator) =====
+function renderPertanyaan(list){
+  const belum=list.filter(t=>t.status!=="terjawab").length;
+  $("tanyaInfo").textContent=list.length
+    ?`${list.length} pertanyaan, ${belum} belum terjawab.`
+    :"Belum ada pertanyaan dari petugas.";
+  $("tanyaList").innerHTML=list.length?list.map(t=>`
+  <div class="item"><div class="grow">
+    <span class="badge">${t.status==="terjawab"?"terjawab":"baru"}</span>
+    <strong>${esc(t.nama||t.username)}</strong> (${esc(t.username)})
+    <div class="meta">${esc(t.dibuat_pada_wib?fmtWaktuDb(t.dibuat_pada_wib):"")}</div>
+    <p style="margin:8px 0;white-space:pre-wrap">${esc(t.pertanyaan)}</p>
+    ${t.status==="terjawab"&&t.jawaban
+      ?`<div class="meta">Jawaban ${esc(t.dijawab_oleh||"Administrator")}${t.dijawab_pada_wib?" • "+esc(fmtWaktuDb(t.dijawab_pada_wib)):""}:</div>
+        <p style="margin:4px 0 8px;white-space:pre-wrap">${esc(t.jawaban)}</p>`
+      :""}
+    <label>${t.status==="terjawab"?"Perbarui jawaban":"Jawaban Dek M"}
+      <textarea data-tanya-jawaban="${esc(t.id)}" maxlength="2000" placeholder="Tulis jawaban untuk petugas…"></textarea></label>
+    <div class="row" style="margin-top:8px">
+      <button type="button" data-tanya-kirim="${esc(t.id)}">Kirim jawaban</button>
+    </div>
+  </div></div>`).join(""):'<div class="empty">Belum ada pertanyaan.</div>';
+  document.querySelectorAll("[data-tanya-kirim]").forEach(b=>b.onclick=()=>jawabPertanyaan(b.dataset.tanyaKirim,b));
+}
+async function muatPertanyaan(){
+  try{
+    $("tanyaInfo").textContent="Memuat daftar pertanyaan…";
+    const d=await apiPost({action:"daftarPertanyaan"});
+    renderPertanyaan(d.pertanyaan||[]);
+  }catch(e){$("tanyaInfo").textContent="Gagal memuat pertanyaan: "+e.message;}
+}
+async function jawabPertanyaan(id,btn){
+  const kotak=document.querySelector(`[data-tanya-jawaban="${CSS.escape(id)}"]`);
+  const jawaban=kotak?kotak.value.trim():"";
+  if(!jawaban){$("tanyaInfo").textContent="Tulis jawabannya dulu ya.";return;}
+  if(btn)btn.disabled=true;
+  try{
+    const d=await apiPost({action:"jawabPertanyaan",id,jawaban});
+    notice(d.pesan||"Jawaban terkirim.");
+    await muatPertanyaan();
+  }catch(e){
+    $("tanyaInfo").textContent="Gagal mengirim jawaban: "+e.message;
+    notice("Gagal mengirim jawaban: "+e.message);
+    if(btn)btn.disabled=false;
+  }
+}
+$("btnMuatPertanyaan").onclick=muatPertanyaan;
+
 
 (async function initAdmin(){
   if(!localStorage.getItem("piketSesi")){tampilkanLogin();return;}

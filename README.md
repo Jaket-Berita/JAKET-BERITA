@@ -101,3 +101,23 @@ Aplikasi sekarang memakai akun petugas:
    sesi dan token reset juga hanya disimpan hash-nya (tab **Sesi**).
 7. Token API lama tetap diterima sebagai jalan masuk cadangan di
    bagian 2, tetapi petugas sehari-hari cukup login dengan akunnya.
+
+## Tanya Dek M
+
+Di halaman utama ada tombol melayang **💬 Tanya Dek M** (juga di bilah
+pengguna) yang membuka panel chat bantuan seputar aplikasi:
+
+1. Klik pertanyaan cepat atau ketik pertanyaan, misalnya cara
+   memasukkan berita ke laporan, membuat judul berita dan kelompok
+   isu (contoh kelompok "Kemhan - TNI", judul "Menhan ke Wamena"),
+   jam bebas, lupa kata sandi, arsip PDF, atau kelola akun. Dek M
+   menjawab langsung dari basis pengetahuan aplikasi.
+2. Judul berita dan kelompok isu tiap berita di bagian **4. Berita
+   online** bisa diedit langsung pada kolomnya; perubahan tersimpan
+   otomatis di browser dan dipakai saat **Buat laporan** serta
+   kandidat berita menonjol.
+3. Bila pertanyaan belum terjawab, klik **Kirim pertanyaan ke Dek M**.
+   Pertanyaan tersimpan di tab **Pertanyaan** database dan dijawab
+   Administrator dari bagian **Pertanyaan ke Dek M** di `admin.html`;
+   jawabannya tampil kembali di panel lewat tombol **Pertanyaan saya**.
+   Mengirim dan melihat pertanyaan wajib login dengan akun petugas.
