@@ -69,6 +69,11 @@ buka bagian **2. Database Berita (Google Spreadsheet)**:
    Kelompok isu/status/tanda menonjol per berita tetap bisa diatur
    dan disimpan dengan tombol **Simpan kelompok/status**, atau klik
    **Masukkan tercentang ke laporan** untuk memasukkan apa adanya.
+   Di tiap berita juga ada kolom **Judul Berita tujuan** dengan tombol
+   **Masukkan ke Judul Berita ini**: ketik judul baru (misalnya
+   "Menhan ke…") atau pilih judul yang sudah ada, lalu klik tombol
+   itu untuk memasukkan berita tersebut saja. Berita yang judulnya
+   tidak diubah otomatis masuk kelompok **Berita Kemhan-TNI**.
 5. Setelah laporan terbentuk, **Simpan laporan ke database**
    menyimpannya sebagai draf di tab Laporan.
 

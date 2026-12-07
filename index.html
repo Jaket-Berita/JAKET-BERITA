@@ -692,16 +692,33 @@ function renderDb(){
       <div><a href="${esc(x.tautan)}" target="_blank" rel="noopener">${esc(x.judul||x.tautan)}</a></div>
       <div class="meta">${esc(fmtWaktuDb(x.waktu_terbit_wib))} • kata kunci: ${esc(x.kata_kunci||"-")} • skor ${esc(x.skor_relevansi??"-")}</div>
       <div class="dbcontrols">
-        <label>Kelompok isu<input data-db-isu="${esc(x.id)}" value="${esc(x.kelompok_isu||"Berita Kemhan-TNI")}"></label>
+        <label>Judul Berita tujuan<input data-db-isu="${esc(x.id)}" list="daftarJudulBerita" value="${esc(x.kelompok_isu||"Berita Kemhan-TNI")}" placeholder="Contoh: Menhan ke Wamena"></label>
+        <div class="meta">Ketik judul baru, misalnya "Menhan ke…", atau pilih judul yang sudah ada. Kalau tidak diubah, berita ini otomatis masuk kelompok Berita Kemhan-TNI.</div>
         <label>Status<select data-db-status="${esc(x.id)}">
           ${["baru","dipilih","ditolak"].map(st=>`<option value="${st}"${x.status===st?" selected":""}>${st}</option>`).join("")}
         </select></label>
         <label><input type="checkbox" data-db-menonjol="${esc(x.id)}" style="width:auto" ${x.menonjol?"checked":""}> Berita menonjol</label>
+        <button type="button" data-db-masukkan="${esc(x.id)}">Masukkan ke Judul Berita ini</button>
         <button type="button" class="secondary" data-db-simpan="${esc(x.id)}">Simpan kelompok/status</button>
       </div>
     </div>
   </div>`).join(""):'<div class="empty">Belum ada berita database yang tampil.</div>';
   document.querySelectorAll("[data-db-simpan]").forEach(b=>b.onclick=()=>simpanDbItem(b.dataset.dbSimpan));
+  document.querySelectorAll("[data-db-masukkan]").forEach(b=>b.onclick=()=>masukkanSatuKeJudul(b.dataset.dbMasukkan));
+}
+async function masukkanSatuKeJudul(id){
+  const item=dbItems.find(x=>x.id===id);if(!item)return;
+  const isu=document.querySelector(`[data-db-isu="${CSS.escape(id)}"]`);
+  const judul=(isu?isu.value.trim():"")||"Berita Kemhan-TNI";
+  if(isu)isu.value=judul;
+  const check=document.querySelector(`[data-db-check="${CSS.escape(id)}"]`);
+  if(check)check.checked=true;
+  try{
+    await simpanDbItem(id,"dipilih");
+    masukkanDbKeLaporan();
+    perbaruiDaftarJudul();
+    notice(`Berita "${item.judul||item.tautan}" dimasukkan ke Judul Berita "${judul}", ditandai dipilih, tersimpan ke database, dan masuk penyusun laporan.`);
+  }catch(e){notice("Gagal memasukkan ke Judul Berita: "+e.message);}
 }
 async function muatDb(){
   try{
