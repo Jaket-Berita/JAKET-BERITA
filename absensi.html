@@ -85,7 +85,8 @@ a.back{color:#ffd9a8;font-weight:800;text-decoration:none}
     <textarea id="outputWa" rows="18" readonly></textarea>
     <div class="row" style="margin-top:10px">
       <button type="button" id="buatOutput">Buat Laporan</button>
-      <button type="button" class="green" id="salinOutput">Salin ke WhatsApp</button>
+      <button type="button" class="green" id="salinOutput">Salin Laporan</button>
+      <button type="button" class="green" id="kirimWa">Kirim ke WhatsApp</button>
       <button type="button" class="secondary" id="simpanRiwayat">Simpan Riwayat</button>
     </div>
   </div>
@@ -212,6 +213,8 @@ $("buatOutput").onclick=()=>{$("outputWa").value=buatLaporan();};
 $("salinOutput").onclick=async()=>{$("outputWa").value=buatLaporan();
   try{await navigator.clipboard.writeText($("outputWa").value);notice("Laporan tersalin, siap ditempel ke WhatsApp.");}
   catch(e){$("outputWa").select();notice("Salin manual teks laporan yang terpilih ya.");}};
+$("kirimWa").onclick=()=>{$("outputWa").value=buatLaporan();
+  window.open("https://wa.me/?text="+encodeURIComponent($("outputWa").value),"_blank");};
 $("simpanRiwayat").onclick=()=>{
   const laporan=buatLaporan();
   state.riwayat.unshift({tanggal:state.tanggal,total:state.personel.length,

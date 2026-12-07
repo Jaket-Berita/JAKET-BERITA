@@ -301,6 +301,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div class="row">
     <button id="generate" type="button">Buat laporan</button>
     <button id="copy" type="button" class="green">Salin laporan</button>
+    <button id="kirimWa" type="button" class="green">Kirim ke WhatsApp</button>
     <button id="download" type="button" class="secondary">Unduh .txt</button>
     <button id="unduhPdf" type="button" class="secondary">Unduh PDF laporan</button>
     <button id="simpanDb" type="button" class="secondary">Simpan laporan ke database</button>
@@ -560,6 +561,8 @@ $("generate").onclick=()=>{generate();notice("Laporan dibuat. Periksa lagi sebel
 $("copy").onclick=async()=>{if(!$("preview").value)generate();
   try{await navigator.clipboard.writeText($("preview").value);notice("Laporan tersalin, siap ditempel ke WhatsApp.");}
   catch(e){$("preview").select();document.execCommand("copy");notice("Laporan tersalin.");}};
+$("kirimWa").onclick=()=>{if(!$("preview").value)generate();
+  window.open("https://wa.me/?text="+encodeURIComponent($("preview").value),"_blank");};
 $("download").onclick=()=>{if(!$("preview").value)generate();
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("preview").value],{type:"text/plain"}));
   a.download="laporan-piket-online.txt";a.click();URL.revokeObjectURL(a.href);};
