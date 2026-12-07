@@ -566,14 +566,31 @@ $("addEpaper").onclick=()=>{const url=$("epaperUrl").value.trim();if(!url)return
   state.epaper.push({url,title:$("epaperTitle").value.trim()});$("epaperUrl").value="";$("epaperTitle").value="";save();render();};
 $("addSocial").onclick=()=>{const url=$("socialUrl").value.trim();if(!url)return;
   state.sosial.push({platform:$("socialPlatform").value,url});$("socialUrl").value="";save();render();};
+
+function buatAnalisaSaran(judul){
+  const j=(judul||"").trim();if(!j)return;
+  const kata=j.toLowerCase().split(/[^a-z0-9]+/).filter(k=>k.length>4);
+  const cocok=t=>kata.some(k=>String(t||"").toLowerCase().includes(k));
+  const tvTerkait=state.tv.filter(x=>x.kind==="berita"&&cocok(x.title));
+  const stasiun=[...new Set(tvTerkait.map(x=>x.station))];
+  const onlineTerkait=state.links.filter(x=>cocok(x.judul)||cocok(x.isu));
+  const isuCount=groupBy(state.links,x=>x.isu).size;
+  const tokoh=/menhan|sjafrie/i.test(j)?"Menhan":/wamenhan/i.test(j)?"Wamenhan":/karo infohan/i.test(j)?"Karo Infohan":"Kemhan/TNI";
+  $("analisa").value=
+`Berita menonjol periode ini adalah "${j}" yang berkaitan dengan ${tokoh}. `+
+`Isu tersebut terpantau pada ${tvTerkait.length} berita TV${stasiun.length?` (${stasiun.join(", ")})`:""} dan ${onlineTerkait.length} berita online terpilih, dari total ${state.links.length} berita online dalam ${isuCount} kelompok isu serta ${state.tv.length} catatan berita TV/running text. `+
+`Pemberitaan menunjukkan perhatian media terhadap kegiatan dan kebijakan ${tokoh}, sehingga perkembangan isu ini berpotensi menjadi perhatian pimpinan dan publik pada periode berikutnya.`;
+  $("saran").value=
+`Melanjutkan pemantauan perkembangan isu "${j}" pada media elektronik, online, dan media sosial; `+
+`memverifikasi informasi lanjutan yang berkembang, terutama di media sosial; `+
+`serta menyiapkan bahan keterangan resmi ${tokoh} apabila diperlukan untuk mengantisipasi pertanyaan media dan pimpinan.`;
+}
 $("applyMenonjol").onclick=()=>{const v=$("menonjolCandidate").value;
   if(!v)return notice("Belum ada kandidat, tambahkan berita dulu ya.");
-  $("menonjol").value=v;notice("Judul menonjol terisi dari pilihan sistem, masih bisa diubah manual.");};
+  $("menonjol").value=v;buatAnalisaSaran(v);notice("Judul menonjol, analisa, dan saran terisi otomatis, masih bisa diubah manual.");};
 $("draft").onclick=()=>{
   const c=candidates();if(c.length&&!$("menonjol").value.trim())$("menonjol").value=c[0].value;
-  const isuCount=groupBy(state.links,x=>x.isu).size;
-  $("analisa").value=`Selama periode monitoring terdapat ${state.links.length} tautan berita online dalam ${isuCount} kelompok isu dan ${state.tv.length} catatan berita TV/running text. Pemberitaan terbanyak berkaitan dengan ${c.length?c[0].value:"berita Kemhan-TNI"}. Perlu dipantau perkembangan isu tersebut pada media nasional, media amatir, dan media sosial.`;
-  $("saran").value="Melanjutkan pemantauan isu menonjol, memverifikasi informasi yang berkembang di media sosial, dan menyiapkan bahan keterangan resmi apabila diperlukan.";
+  buatAnalisaSaran($("menonjol").value.trim()||(c.length?c[0].value:"Berita Kemhan-TNI"));
   notice("Draf berita menonjol, analisa, dan saran dibuat. Silakan disunting manual.");
 };
 $("generate").onclick=()=>{generate();notice("Laporan dibuat. Periksa lagi sebelum disalin ya.");};
