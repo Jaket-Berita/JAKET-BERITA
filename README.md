@@ -25,7 +25,9 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   **Menhan → Wamenhan → Karo Infohan**, lalu isu terbanyak; hasil
   pilihan tetap bisa diubah manual.
 - Draf analisa dan saran dari data berita, tetap bisa disunting.
-- Hasil laporan bisa disalin ke WhatsApp atau diunduh sebagai .txt.
+- Hasil laporan bisa disalin ke WhatsApp, diunduh sebagai .txt, atau
+  dibuka di jendela cetak rapi lewat **Unduh PDF laporan** untuk
+  disimpan sebagai PDF dari browser/HP.
 - Data tersimpan di browser (localStorage).
 
 ## Cara pakai di GitHub Pages
@@ -52,3 +54,20 @@ buka bagian **2. Database Berita (Google Spreadsheet)**:
    balik ke Sheet, lalu **Masukkan tercentang ke laporan**.
 5. Setelah laporan terbentuk, **Simpan laporan ke database**
    menyimpannya sebagai draf di tab Laporan.
+
+## Arsip PDF + clear bulanan otomatis
+
+Agar Spreadsheet tidak makin berat, Apps Script menjalankan arsip
+bulanan setiap **tanggal 1 sekitar pukul 01.00 WIB**:
+
+1. Berita dan laporan bulan sebelumnya diarsipkan menjadi **PDF**
+   (ringkasan, tabel berita, daftar laporan) dan **CSV** cadangan
+   berisi semua kolom Berita, disimpan di Google Drive folder
+   **Arsip Piket Online/YYYY-MM** dan dicatat di tab **Arsip**.
+2. Setelah PDF dan CSV berhasil dibuat, baris Berita bulan itu dan
+   yang lebih lama **dibersihkan** dari tab Berita. Berita 3 hari
+   terakhir tidak pernah ikut terhapus; sisanya ikut terarsip dan
+   ter-clear pada bulan berikutnya. Tab Laporan tidak dihapus.
+3. Di aplikasi, bagian **9. Arsip bulanan** menampilkan daftar arsip
+   beserta tautan unduh PDF/CSV, dan tombol **Buat arsip uji (tanpa
+   clear)** membuat PDF+CSV bulan berjalan tanpa menghapus data.

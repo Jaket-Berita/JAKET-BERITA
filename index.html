@@ -184,11 +184,23 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
     <button id="generate" type="button">Buat laporan</button>
     <button id="copy" type="button" class="green">Salin laporan</button>
     <button id="download" type="button" class="secondary">Unduh .txt</button>
+    <button id="unduhPdf" type="button" class="secondary">Unduh PDF laporan</button>
     <button id="simpanDb" type="button" class="secondary">Simpan laporan ke database</button>
     <button id="reset" type="button" class="danger">Reset semua data</button>
   </div>
   <div style="height:10px"></div>
   <textarea id="preview" readonly placeholder="Hasil laporan akan muncul di sini…"></textarea>
+</section>
+
+<section>
+  <h2>9. Arsip bulanan (PDF + CSV) <small>— database dibersihkan otomatis tiap tanggal 1</small></h2>
+  <p class="small">Setiap tanggal 1 sekitar pukul 01.00 WIB, sistem mengarsipkan berita dan laporan bulan sebelumnya menjadi PDF dan CSV di Google Drive (folder “Arsip Piket Online”), mencatatnya di tab Arsip, baru kemudian membersihkan baris Berita bulan itu dari Spreadsheet. Berita 3 hari terakhir tidak pernah ikut terhapus. Di sini petugas bisa melihat daftar arsip dan mengunduh PDF/CSV-nya, atau membuat arsip uji bulan berjalan tanpa menghapus data apa pun.</p>
+  <div class="row">
+    <button id="muatArsip" type="button">Muat daftar arsip</button>
+    <button id="buatArsipUji" type="button" class="secondary">Buat arsip uji (tanpa clear)</button>
+  </div>
+  <div id="arsipInfo" class="small" style="margin-top:10px">Belum dimuat. Isi token API di bagian 2 lalu klik “Muat daftar arsip”.</div>
+  <div id="arsipList"></div>
 </section>
 </main>
 <footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual</footer>
@@ -394,6 +406,37 @@ $("copy").onclick=async()=>{if(!$("preview").value)generate();
 $("download").onclick=()=>{if(!$("preview").value)generate();
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("preview").value],{type:"text/plain"}));
   a.download="laporan-piket-online.txt";a.click();URL.revokeObjectURL(a.href);};
+function judulPeriodeLaporan(){
+  const f=$("format").value,bebas=rentangBebas();
+  const judul={sore:"Laporan Monitoring Berita Media Online Kemhan - TNI",
+    whatsapp:"Laporan Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI",
+    pagi:"Laporan Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI"}[f];
+  const periode=bebas?`${fmtDateTimeLocal(bebas.mulai)} WIB s.d. ${fmtDateTimeLocal(bebas.selesai)} WIB`
+    :f==="sore"?`${fmtDate($("tglMulai").value)}, pukul 08.00 s.d. 18.00 WIB`
+    :f==="whatsapp"?`${fmtDate($("tglMulai").value)}, pukul 06.00 s.d. 21.00 WIB`
+    :`${fmtDate($("tglMulai").value)}, pukul 08.00 WIB s.d. ${fmtDate($("tglSelesai").value)}, pukul 06.00 WIB`;
+  return{judul,periode};
+}
+$("unduhPdf").onclick=()=>{
+  if(!$("preview").value)generate();
+  const{judul,periode}=judulPeriodeLaporan();
+  const w=window.open("","_blank");
+  if(!w)return notice("Jendela cetak diblokir browser. Izinkan pop-up untuk halaman ini lalu coba lagi ya.");
+  w.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<title>${esc(judul)}</title><style>
+@page{size:A4;margin:18mm}body{font-family:Georgia,"Times New Roman",serif;color:#111;line-height:1.55}
+h1{font-size:17px;text-align:center;margin:0 0 4px}.periode{text-align:center;color:#444;margin:0 0 18px}
+pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13px;margin:0}
+.petunjuk{background:#fff7e0;border:1px solid #d4a72c;border-radius:8px;padding:10px 12px;font-family:system-ui,sans-serif;font-size:13px;margin-bottom:16px}
+@media print{.petunjuk{display:none}}
+</style></head><body>
+<div class="petunjuk">Untuk menyimpan sebagai PDF: pada jendela cetak pilih tujuan <strong>Simpan sebagai PDF</strong> (di HP: Bagikan/Cetak lalu Simpan ke berkas).</div>
+<h1>${esc(judul)}</h1><p class="periode">${esc(periode)}</p>
+<pre>${esc($("preview").value)}</pre>
+</body></html>`);
+  w.document.close();w.focus();
+  setTimeout(()=>{try{w.print();}catch(e){}},350);
+};
 $("reset").onclick=()=>{if(!confirm("Reset semua data berita dan laporan?"))return;
   state={links:[],tv:[],epaper:[],sosial:[]};save();render();$("preview").value="";};
 $("sample").onclick=()=>{
@@ -565,6 +608,42 @@ $("simpanDb").onclick=async()=>{
       isi_laporan:$("preview").value,status_kirim:"draf"});
     notice("Laporan tersimpan ke database sebagai draf.");
   }catch(e){notice("Gagal menyimpan laporan: "+e.message);}
+};
+// ===== Arsip bulanan (PDF + CSV, clear otomatis tanggal 1) =====
+function tautanArsip(url,label){
+  return /^https?:\/\//i.test(url||"")
+    ?`<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`:"";
+}
+function renderArsip(list){
+  $("arsipInfo").textContent=list.length
+    ?`${list.length} arsip tercatat. Klik PDF/CSV untuk mengunduh dari Google Drive.`
+    :"Belum ada arsip tercatat. Arsip otomatis pertama dibuat tanggal 1 bulan depan, atau buat arsip uji sekarang.";
+  $("arsipList").innerHTML=list.length?list.map(a=>`
+  <div class="item"><div class="grow">
+    <span class="badge">${esc(a.status_clear||"-")}</span>
+    <strong>Arsip ${esc(a.bulan||"-")}</strong>
+    <div class="meta">Dibuat ${esc(fmtWaktuDb(a.dibuat_pada_wib))} • ${esc(a.jumlah_berita??0)} berita • ${esc(a.jumlah_laporan??0)} laporan</div>
+    <div>${tautanArsip(a.tautan_pdf,"Unduh PDF")} ${tautanArsip(a.tautan_csv,"Unduh CSV")}</div>
+    ${a.catatan?`<div class="meta">${esc(a.catatan)}</div>`:""}
+  </div></div>`).join(""):'<div class="empty">Belum ada arsip.</div>';
+}
+async function muatArsip(){
+  try{
+    $("arsipInfo").textContent="Memuat daftar arsip…";
+    const d=await apiGet({action:"arsip"});
+    renderArsip(d.arsip||[]);
+  }catch(e){$("arsipInfo").textContent="Gagal memuat arsip: "+e.message;notice("Gagal memuat arsip: "+e.message);}
+}
+$("muatArsip").onclick=muatArsip;
+$("buatArsipUji").onclick=async()=>{
+  const btn=$("buatArsipUji");btn.disabled=true;
+  try{
+    $("arsipInfo").textContent="Membuat arsip uji bulan berjalan (PDF + CSV)… bisa memakan waktu, jangan tutup halaman ini.";
+    const d=await apiPost({action:"arsipUji"});
+    notice(`Arsip uji ${d.bulan} jadi: ${d.jumlah_berita} berita, ${d.jumlah_laporan} laporan. Tidak ada data yang dihapus.`);
+    await muatArsip();
+  }catch(e){$("arsipInfo").textContent="Gagal membuat arsip uji: "+e.message;notice("Gagal membuat arsip uji: "+e.message);}
+  finally{btn.disabled=false;}
 };
 (function initDb(){
   const url=localStorage.getItem("piketDbUrl"),token=localStorage.getItem("piketDbToken");
