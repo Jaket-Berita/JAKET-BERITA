@@ -75,7 +75,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div class="userbar" id="userBar" hidden>
     <span class="userinfo" id="userInfo"></span>
     <a id="linkKelolaAkun" href="admin.html" hidden style="background:linear-gradient(180deg,#f2c14e,var(--gold) 55%,#b9821d);color:#1a1405;border-radius:9px;padding:8px 12px;font-weight:800;text-decoration:none">Kelola akun</a>
-    <a href="panduan.html" style="background:#efe2dc;color:#7a1220;border-radius:9px;padding:8px 12px;font-weight:800;text-decoration:none">📖 Petunjuk</a>
+    <button id="btnPetunjuk" type="button" class="secondary">📖 Petunjuk</button>
     <a href="absensi.html" style="background:linear-gradient(180deg,#2e9e63,#177245);color:#fff;border-radius:9px;padding:8px 12px;font-weight:800;text-decoration:none">📋 Absensi Apel Pagi</a>
     <button id="btnTanyaDekM" type="button">💬 Tanya Dek M</button>
     <button id="btnGantiSandiSaya" type="button" class="secondary">Ganti kata sandi</button>
@@ -330,6 +330,16 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div id="arsipInfo" class="small" style="margin-top:10px">Belum dimuat. Login lalu klik “Muat daftar arsip”.</div>
   <div id="arsipList"></div>
 </section>
+
+<div id="modalPetunjuk" hidden style="position:fixed;inset:0;z-index:1000;background:rgba(20,5,8,.72);padding:14px">
+  <div style="background:#fff;border-radius:16px;max-width:860px;margin:0 auto;height:100%;display:flex;flex-direction:column;overflow:hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(160deg,#9b1b2e,#7a1220);color:#fff">
+      <strong>📖 Petunjuk Penggunaan Aplikasi</strong>
+      <button id="tutupPetunjuk" type="button" class="secondary">Tutup ✕</button>
+    </div>
+    <iframe src="panduan.html" title="Petunjuk Penggunaan Aplikasi" style="border:0;flex:1;width:100%"></iframe>
+  </div>
+</div>
 </main>
 
 <button id="btnTanyaFloat" type="button">💬 Tanya Dek M</button>
@@ -632,6 +642,9 @@ $("buatInfografis").onclick=()=>{
   $("infografisWrap").scrollIntoView({behavior:"smooth"});
   notice("Infografis jadi. Tekan lama gambarnya untuk membagikan ke WhatsApp.");
 };
+$("btnPetunjuk").onclick=()=>{$("modalPetunjuk").hidden=false;};
+$("tutupPetunjuk").onclick=()=>{$("modalPetunjuk").hidden=true;};
+$("modalPetunjuk").addEventListener("click",e=>{if(e.target.id==="modalPetunjuk")e.target.hidden=true;});
 $("download").onclick=()=>{if(!$("preview").value)generate();
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("preview").value],{type:"text/plain"}));
   a.download="laporan-piket-online.txt";a.click();URL.revokeObjectURL(a.href);};
