@@ -516,10 +516,10 @@ Selamat malam,
 izin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI, ${perBebas||`hari ${mulai} pukul 06.00 WIB s.d. pukul 21.00 WIB`}, sbb:
 `;
     r+=tvBlock()+`
-*II. Media Online:*
+*II. Media Online*
 `+issueBlocks();
     r+=`
-*III. Epaper:*
+*III. E Paper*
 `+(state.epaper.length?state.epaper.map((x,i)=>`
 ${i+1}. ${x.url}
 - ${x.title}`).join("\n")+"\n":"\n-\n");
@@ -531,10 +531,10 @@ Selamat pagi,
 izin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI, ${perBebas||`hari ${mulai} pukul 08.00 WIB s.d. ${selesai} pukul 06.00 WIB`}, sbb:
 `;
     r+=tvBlock()+`
-*II. Media Online:*
+*II. Media Online*
 `+issueBlocks();
     r+=`
-*III. Epaper:*
+*III. E Paper*
 `+(state.epaper.length?state.epaper.map((x,i)=>`
 ${i+1}. ${x.url}
 - ${x.title}`).join("\n")+"\n":"\n-\n");
