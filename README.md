@@ -22,6 +22,12 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   sama persis**; tautan berbeda tidak dianggap sama, berlaku di
   tempel manual, memasukkan dari database, dan pengambilan RSS
   otomatis ke tab Berita.
+- Kategori Nasional/Amatir ditentukan dari domain media di tab
+  **SumberMedia** spreadsheet: media **Tier 1 dan Tier 2** masuk
+  **Nasional**, situs resmi `.go.id`/`.mil.id` juga Nasional, media
+  sosial masuk Media Sosial, dan domain lain yang tidak dikenal
+  masuk **Amatir**. Daftar yang sama dipakai aplikasi untuk tempel
+  tautan manual.
 - Berita yang tidak masuk isu khusus masuk kelompok gabungan
   **Berita Kemhan-TNI**.
 - Formulir Berita TV dan running text per stasiun dan jam tayang.
