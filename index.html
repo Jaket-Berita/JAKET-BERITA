@@ -97,6 +97,13 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
     <button id="linkLupa" type="button" class="secondary">Lupa kata sandi?</button>
   </div>
   <div id="loginInfo" class="small" style="margin-top:10px">Belum punya akun? Minta Administrator membuatkan akun petugas.</div>
+  <div style="height:14px"></div>
+  <div class="grid">
+    <div><label for="kodePerangkat">Kode perangkat (khusus Bang Best)</label><input id="kodePerangkat" autocomplete="off" placeholder="XXXXX-XXXXX" style="text-transform:uppercase"></div>
+  </div>
+  <div style="height:10px"></div>
+  <button id="btnKodePerangkat" type="button" class="secondary">Simpan perangkat ini, masuk tanpa login</button>
+  <div class="small" style="margin-top:8px">Kode sekali pakai dari Dek M. Setelah tersimpan, browser ini membuka aplikasi langsung tanpa login.</div>
   <div id="lupaBox" hidden>
     <div style="height:12px"></div>
     <div class="grid">
@@ -616,7 +623,7 @@ async function apiGet(params){
 async function apiPost(body){
   const{url,token,sesi}=apiConfig();
   if(!url)throw new Error("URL API kosong.");
-  const publik=["login","lupaSandi","resetSandi"].includes(body.action);
+  const publik=["login","lupaSandi","resetSandi","tukarKodePerangkat"].includes(body.action);
   if(!token&&!sesi&&!publik)throw new Error("Silakan login dulu.");
   const payload={...body};
   if(token&&!payload.token)payload.token=token;
@@ -918,6 +925,24 @@ function simpanSesiLogin(d){
   localStorage.setItem("piketSesi",d.sesi);
   localStorage.setItem("piketPengguna",JSON.stringify(d.pengguna));
 }
+async function masukKodePerangkat(kode){
+  kode=String(kode||"").trim();
+  if(!kode){$("loginInfo").textContent="Isi kode perangkatnya dulu ya.";return false;}
+  $("loginInfo").textContent="Menyimpan perangkat ini…";
+  try{
+    const d=await apiPost({action:"tukarKodePerangkat",kode});
+    simpanSesiLogin(d);
+    localStorage.removeItem("piketDbToken");
+    tampilkanApp(d.pengguna,false);
+    setTimeout(()=>muatDb(),400);
+    return true;
+  }catch(e){
+    tampilkanLogin("Kode perangkat gagal: "+e.message);
+    return false;
+  }
+}
+$("btnKodePerangkat").onclick=()=>masukKodePerangkat($("kodePerangkat").value);
+$("kodePerangkat").addEventListener("keydown",e=>{if(e.key==="Enter")masukKodePerangkat($("kodePerangkat").value);});
 async function lakukanLogin(){
   const username=$("loginUsername").value.trim().toLowerCase();
   const sandi=$("loginSandi").value;
@@ -1001,12 +1026,13 @@ $("btnResetSandi").onclick=lakukanResetSandi;
 $("btnBatalReset").onclick=()=>{tokenReset="";tampilkanLogin();};
 
 (async function initAuth(){
-  let tokenDariTautan="",resetDariTautan="";
+  let tokenDariTautan="",resetDariTautan="",perangkatDariTautan="";
   try{
     const h=new URLSearchParams(location.hash.replace(/^#/,""));
     tokenDariTautan=h.get("token")||"";
     resetDariTautan=h.get("reset")||"";
-    if(tokenDariTautan||resetDariTautan){
+    perangkatDariTautan=h.get("perangkat")||"";
+    if(tokenDariTautan||resetDariTautan||perangkatDariTautan){
       if(tokenDariTautan)localStorage.setItem("piketDbToken",tokenDariTautan);
       history.replaceState(null,"",location.pathname+location.search);
     }
@@ -1016,6 +1042,10 @@ $("btnBatalReset").onclick=()=>{tokenReset="";tampilkanLogin();};
   if(url)$("apiUrl").value=url;
   if(token)$("apiToken").value=token;
   if(resetDariTautan){tampilkanReset(resetDariTautan);return;}
+  if(perangkatDariTautan){
+    tampilkanLogin("Menyimpan perangkat ini…");
+    if(await masukKodePerangkat(perangkatDariTautan))return;
+  }
   if(localStorage.getItem("piketSesi")){
     try{
       const d=await apiPost({action:"profil"});
