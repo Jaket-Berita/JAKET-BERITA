@@ -577,9 +577,7 @@ function buatAnalisaSaran(judul){
   const isuCount=groupBy(state.links,x=>x.isu).size;
   const tokoh=/menhan|sjafrie/i.test(j)?"Menhan":/wamenhan/i.test(j)?"Wamenhan":/karo infohan/i.test(j)?"Karo Infohan":"Kemhan/TNI";
   $("analisa").value=
-`Berita menonjol periode ini adalah "${j}" yang berkaitan dengan ${tokoh}. `+
-`Isu tersebut terpantau pada ${tvTerkait.length} berita TV${stasiun.length?` (${stasiun.join(", ")})`:""} dan ${onlineTerkait.length} berita online terpilih, dari total ${state.links.length} berita online dalam ${isuCount} kelompok isu serta ${state.tv.length} catatan berita TV/running text. `+
-`Pemberitaan menunjukkan perhatian media terhadap kegiatan dan kebijakan ${tokoh}, sehingga perkembangan isu ini berpotensi menjadi perhatian pimpinan dan publik pada periode berikutnya.`;
+`Pemberitaan menonjol periode ini adalah "${j}" terkait ${tokoh}, terpantau pada ${tvTerkait.length} berita TV${stasiun.length?` (${stasiun.join(", ")})`:""} dan ${onlineTerkait.length} berita online. Isu ini menunjukkan perhatian media terhadap ${tokoh} dan perlu terus dipantau perkembangannya.`;
   $("saran").value=
 `Melanjutkan pemantauan perkembangan isu "${j}" pada media elektronik, online, dan media sosial; `+
 `memverifikasi informasi lanjutan yang berkembang, terutama di media sosial; `+
