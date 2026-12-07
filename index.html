@@ -451,14 +451,14 @@ function todayWIB(offset=0){const d=new Date(Date.now()+offset*864e5);return new
 function groupBy(arr,key){const m=new Map();arr.forEach(x=>{const k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x);});return m;}
 function onlineBlock(items){
   let out="";
-  [["nasional","A. Media Online Nasional:"],["amatir","B. Media Online Amatir:"]].forEach(([kat,label])=>{
-    const sub=items.filter(x=>x.kategori===kat);if(!sub.length)return;
+  [["nasional","*A. Media Online Nasional*"],["amatir","*B. Media Online Amatir*"]].forEach(([kat,label])=>{
+    const sub=items.filter(x=>x.kategori===kat);if(!sub.length){out+=`\n${label}\n\n- Nihil\n`;return;}
     out+=`\n${label}\n`;let n=0;
-    groupBy(sub,x=>x.media).forEach((list,media)=>{n++;out+=`\n${n}. ${media}:\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});
+    groupBy(sub,x=>x.media).forEach((list,media)=>{n++;out+=`\n${n}. ${media}\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});
   });
   const sos=items.filter(x=>x.kategori==="sosial");
-  if(sos.length){out+=`\nC. Media Sosial:\n`;let n=0;
-    groupBy(sos,x=>x.media).forEach((list,media)=>{n++;out+=`\n${n}. ${media}:\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});}
+  if(sos.length){out+=`\n*C. Media Sosial*\n`;let n=0;
+    groupBy(sos,x=>x.media).forEach((list,media)=>{n++;out+=`\n${n}. ${media}\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});}
   return out;
 }
 function issueBlocks(){
@@ -468,19 +468,19 @@ function issueBlocks(){
   return out;
 }
 function tvBlock(){
-  let out="\n*I. Media Elektronik:*\n\nA. Berita TV:\n";
+  let out="\n*I. Media Elektronik*\n\n*A. Berita TV :*\n";
   const berita=state.tv.filter(x=>x.kind==="berita");
-  if(berita.length){let n=0;groupBy(berita,x=>x.station).forEach((list,st)=>{n++;out+=`\n${n}. ${st}:\n`+
+  if(berita.length){let n=0;groupBy(berita,x=>x.station).forEach((list,st)=>{n++;out+=`\n*${n}. ${st}*\n`+
     list.sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`- Pukul ${x.time.replace(":",".")} WIB: ${x.title}`).join("\n")+"\n";});}
   else out+="\n-\n";
-  out+="\nB. Running text:\n";
+  out+="\n*B. Running Text :*\n";
   const run=state.tv.filter(x=>x.kind==="running");
-  if(run.length){let n=0;groupBy(run,x=>x.station).forEach((list,st)=>{n++;out+=`\n${n}. ${st}:\n`+
+  if(run.length){let n=0;groupBy(run,x=>x.station).forEach((list,st)=>{n++;out+=`\n*${n}. ${st}*\n`+
     list.sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`- Pukul ${x.time.replace(":",".")} WIB: ${x.title}`).join("\n")+"\n";});}
   else out+="\n-\n";
-  out+=`\nC. Berita menonjol:\n${$("menonjol").value.trim()||"-"}\n`;
-  out+=`\nD. Analisa:\n${$("analisa").value.trim()||"-"}\n`;
-  out+=`\nE. Saran:\n${$("saran").value.trim()||"-"}\n\n=======================\n`;
+  out+=`\n*C. Berita menonjol :*\n${$("menonjol").value.trim()||"-"}\n`;
+  out+=`\n*D. Analisa berita :*\n${$("analisa").value.trim()||"-"}\n`;
+  out+=`\n*E. Saran :*\n${$("saran").value.trim()||"-"}\n`;
   return out;
 }
 function socialBlock(){
@@ -492,7 +492,7 @@ function socialBlock(){
 }
 function footer(){
   const petugas=[$("petugas1").value,$("petugas2").value,$("petugas3").value].map(s=>s.trim()).filter(Boolean);
-  return `\nDemikian dilaporkan, mmp.\n\nPawas :\n${$("pawas").value.trim()||"<nama Pawas>"}\n\nPiket monitoring:\n`+
+  return `\nDemikian dilaporkan, mmp.\n\nPawas:\n${$("pawas").value.trim()||"<nama Pawas>"}\n\nPiket Monitoring:\n`+
     (petugas.length?petugas.map((p,i)=>`${i+1}.  ${p}`).join("\n"):"1.  <nama petugas piket>")+"\n";
 }
 function generate(){
@@ -577,11 +577,19 @@ function buatAnalisaSaran(judul){
   const isuCount=groupBy(state.links,x=>x.isu).size;
   const tokoh=/menhan|sjafrie/i.test(j)?"Menhan":/wamenhan/i.test(j)?"Wamenhan":/karo infohan/i.test(j)?"Karo Infohan":"Kemhan/TNI";
   $("analisa").value=
-`Pemberitaan menonjol periode ini adalah "${j}" terkait ${tokoh}, terpantau pada ${tvTerkait.length} berita TV${stasiun.length?` (${stasiun.join(", ")})`:""} dan ${onlineTerkait.length} berita online. Isu ini menunjukkan perhatian media terhadap ${tokoh} dan perlu terus dipantau perkembangannya.`;
+`1. *Konteks Pemberitaan:* Berita menonjol periode ini adalah "${j}" yang berkaitan dengan ${tokoh}. Isu tersebut terpantau pada ${tvTerkait.length} berita TV${stasiun.length?` (${stasiun.join(", ")})`:""} dan ${onlineTerkait.length} berita online terpilih, menunjukkan perhatian media elektronik dan online terhadap kegiatan serta kebijakan ${tokoh}.
+`+
+`2. *Perhatian Publik:* Pemberitaan yang berulang di sejumlah stasiun TV dan media online berpotensi membentuk persepsi publik terhadap ${tokoh}. Perkembangan isu ini perlu dicermati karena dapat menjadi perhatian pimpinan, DPR, pengamat, dan masyarakat.
+`+
+`3. *Potensi Tanggapan:* Di media sosial dan media amatir, isu ini berpotensi berkembang dengan beragam sudut pandang, termasuk tanggapan kritis. Verifikasi informasi dan kesiapan bahan keterangan resmi menjadi penting agar pemberitaan tetap berimbang.`;
   $("saran").value=
-`Melanjutkan pemantauan perkembangan isu "${j}" pada media elektronik, online, dan media sosial; `+
-`memverifikasi informasi lanjutan yang berkembang, terutama di media sosial; `+
-`serta menyiapkan bahan keterangan resmi ${tokoh} apabila diperlukan untuk mengantisipasi pertanyaan media dan pimpinan.`;
+`1. Melanjutkan pemantauan perkembangan isu "${j}" pada media elektronik, online, dan media sosial.
+`+
+`2. Memverifikasi informasi lanjutan yang berkembang, terutama di media sosial dan media amatir.
+`+
+`3. Menyiapkan bahan keterangan resmi ${tokoh} apabila diperlukan untuk mengantisipasi pertanyaan media dan pimpinan.
+`+
+`4. Mengoordinasikan perkembangan pemberitaan kepada pimpinan secara berkala.`;
 }
 $("applyMenonjol").onclick=()=>{const v=$("menonjolCandidate").value;
   if(!v)return notice("Belum ada kandidat, tambahkan berita dulu ya.");
