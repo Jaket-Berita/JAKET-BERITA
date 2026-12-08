@@ -296,7 +296,7 @@ function buatLaporanHubmitra(){
     ["E. SPRI:",["SPRI"]],["F. BP:",["BP"]],["G. IZIN:",["IZIN"]],
     ["H. DIK:",["DIK"]],["I. KUM:",["KUM"]]];
   const jam=new Date().toLocaleString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",hour12:false});
-  const salam=Number(jam)<11?"Selamat Pagi":Number(jam)<15?"Selamat Siang":Number(jam)<19?"Selamat Sore":"Selamat Malam";
+  const salam=Number(jam)<11?"Selamat Pagi":Number(jam)<15?"Selamat Siang":Number(jam)<18?"Selamat Sore":"Selamat Malam";
   const hadirHub=isi.filter(p=>["HADIR","DD","WFH"].includes(p.ket)).length;
   const hitungHub=k=>isi.filter(p=>p.ket===k).length;
   const L=[`*${salam}*`,
