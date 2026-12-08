@@ -492,7 +492,18 @@ function namaGrupBerita(x){
   try{
     const host=new URL(x.url).hostname;
     const utama=domainUtama(host);
-    if(utama.split(".")[0].includes("detik"))return "Detik";
+    const labelUtama=utama.split(".")[0];
+    const KELUARGA_MEDIA=[["antara","ANTARA News"],["detik","Detik"],["kompas","Kompas"],
+      ["tribun","Tribun"],["tempo","Tempo"],["liputan6","Liputan6"],["sindo","Sindo News"],
+      ["okezone","Okezone"],["merdeka","Merdeka"],["viva","Viva"],["suara","Suara"],
+      ["jpnn","JPNN"],["cnn","CNN Indonesia"],["cnbc","CNBC Indonesia"],
+      ["republika","Republika"],["kumparan","Kumparan"],["beritasatu","BeritaSatu"],
+      ["mediaindonesia","Media Indonesia"],["pikiranrakyat","Pikiran Rakyat"],
+      ["jawapos","Jawa Pos"],["bisnis","Bisnis Indonesia"],["kontan","Kontan"],
+      ["tvone","tvOne News"],["metrotv","Metro TV"],["inews","iNews"],
+      ["rcti","RCTI+"],["sctv","SCTV"],["garuda","Garuda TV"],["tvri","TVRI"],
+      ["rri","RRI"],["kemhan","Kemhan"],["polri","Polri"]];
+    for(const [kunci,nama] of KELUARGA_MEDIA){if(labelUtama.includes(kunci))return nama;}
     for(const k in MEDIA_NAME){if(utama===k||host===k||host.endsWith("."+k))return MEDIA_NAME[k];}
     const label=utama.split(".")[0];
     if(label)return label.charAt(0).toUpperCase()+label.slice(1);
