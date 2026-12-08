@@ -179,7 +179,7 @@ function render(){
       <div><div class="nama">${esc(p.nama)}</div><div class="bagian">${esc(p.bagian||"Tanpa Bagian")}${p.posisi?" · "+esc(p.posisi):""}</div></div>
       <button type="button" class="secondary" data-edit="${p.i}" style="flex:none">✏️ Edit</button>
       <button type="button" class="secondary" data-hapus="${p.i}" style="flex:none">🗑️ Hapus</button>
-      <input data-catatan="${p.i}" value="${esc(p.catatan||"")}" placeholder="Teks opsional, contoh: Pusdatin Kemhan" style="flex:1 1 150px" aria-label="Teks keterangan opsional">
+      <input data-catatan="${p.i}" value="${esc(p.catatan||"")}" placeholder="Teks opsional, contoh: Rapat di Pusdatin Kemhan" style="flex:1 1 150px" aria-label="Teks keterangan opsional">
       <select data-kondisi="${p.i}" style="width:auto;flex:none" aria-label="Kondisi kesehatan">${["sehat","sakit","izin"].map(k=>`<option value="${k}"${(p.kondisi||"sehat")===k?" selected":""}>(${k})</option>`).join("")}</select>
       <select data-ket="${p.i}" style="width:auto;flex:none" aria-label="Keterangan">${Object.entries(KET_LABEL).map(([k,v])=>`<option value="${k}"${p.ket===k?" selected":""}>${v}</option>`).join("")}</select>
     </div>`).join(""):'<p class="meta">Belum ada personel. Tambahkan atau impor daftar personel di bawah.</p>';
@@ -316,7 +316,9 @@ function buatLaporanHubmitra(){
     if(!anggota.length)return;
     L.push(`*${String.fromCharCode(65+huruf++)}. ${label.replace(/^[A-Z]\.\s*/,"")}*`);
     anggota.forEach(p=>{n++;
-      const kurung=p.catatan||(p.ket==="SAKIT"?"":(p.kondisi||"sehat"));
+      const kurung=p.catatan
+        ?p.catatan+"/"+(p.kondisi||"sehat")
+        :(p.ket==="SAKIT"?"":(p.kondisi||"sehat"));
       L.push(`${n}. ${p.nama}${kurung?" ("+kurung+")":""}`);});
     L.push("");
   });
