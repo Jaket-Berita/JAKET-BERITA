@@ -313,6 +313,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   </div>
   <div style="height:10px"></div>
   <textarea id="preview" readonly placeholder="Hasil laporan akan muncul di sini…"></textarea>
+  <div class="grid" style="margin-top:10px"><div><label for="laporanDbTanggal">Laporan tersimpan per tanggal (kosongkan = semua tanggal)</label><input type="date" id="laporanDbTanggal"></div></div>
   <div id="laporanDbInfo" class="small" style="margin-top:10px"></div>
   <div id="laporanDbList"></div>
   <div id="infografisWrap" hidden style="margin-top:12px">
@@ -494,6 +495,14 @@ function socialBlock(){
     state.sosial.filter(x=>x.platform===p).forEach(x=>out+=`- ${x.url}\n`);});
   return out;
 }
+function socialBlockGabungan(){
+  const platforms=["Instagram","Facebook","Twitter (X)","Youtube","TikTok"];
+  let out="\n*Media Sosial*\n";
+  platforms.forEach((p,i)=>{out+=`\n*${i+1}. ${p}*\n`;
+    const list=state.sosial.filter(x=>x.platform===p);
+    out+=list.length?list.map(x=>`- ${x.url}`).join("\n")+"\n":"- Nihil\n";});
+  return out;
+}
 function footer(){
   const petugas=[$("petugas1").value,$("petugas2").value,$("petugas3").value].map(s=>s.trim()).filter(Boolean);
   return `\nDemikian dilaporkan, mmp.\n\nPawas:\n${$("pawas").value.trim()||"<nama Pawas>"}\n\nPiket Monitoring:\n`+
@@ -521,7 +530,7 @@ izin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (e-pa
 `;
     r+=tvBlock()+`
 *II. Media Online*
-`+issueBlocks();
+`+issueBlocks()+socialBlockGabungan();
     r+=`
 *III. E Paper*
 `+(state.epaper.length?state.epaper.map((x,i)=>`
@@ -536,7 +545,7 @@ izin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (e-pa
 `;
     r+=tvBlock()+`
 *II. Media Online*
-`+issueBlocks();
+`+issueBlocks()+socialBlockGabungan();
     r+=`
 *III. E Paper*
 `+(state.epaper.length?state.epaper.map((x,i)=>`
@@ -1095,11 +1104,17 @@ async function muatLaporanDb(){
   try{
     $("laporanDbInfo").textContent="Memuat laporan tersimpan dari database…";
     const d=await apiGet({action:"laporan"});
-    laporanDbItems=d.laporan||[];
+    const tgl=$("laporanDbTanggal").value;
+    laporanDbItems=(d.laporan||[]).filter(x=>!tgl||String(x.dibuat_pada_wib).slice(0,10)===tgl);
     $("laporanDbInfo").textContent=laporanDbItems.length
       ?`Ada ${laporanDbItems.length} laporan tersimpan di database (terbaru di atas). Klik Lihat untuk membuka isinya.`
       :"Belum ada laporan tersimpan di database. Buat laporan lalu klik Simpan laporan ke database (format Online tersimpan otomatis saat dibuat).";
-    $("laporanDbList").innerHTML=laporanDbItems.map((x,i)=>`
+    let tglTerakhir="";
+    $("laporanDbList").innerHTML=laporanDbItems.map((x,i)=>{
+      const tgl=String(x.dibuat_pada_wib).slice(0,10);
+      const kepala=tgl!==tglTerakhir?`<h3 style="margin:14px 0 4px">${esc(fmtDate(tgl))}</h3>`:"";
+      tglTerakhir=tgl;
+      return kepala+`
     <div class="dbitem"><div>
       <span class="badge">${esc(x.jenis_laporan||"Laporan")}</span>
       <span class="badge">${esc(x.status_kirim||"draf")}</span>
@@ -1109,7 +1124,7 @@ async function muatLaporanDb(){
         <button type="button" data-laporan-lihat="${i}">Lihat isi laporan</button>
         <button type="button" class="secondary" data-laporan-salin="${i}">Salin isi laporan</button>
       </div>
-    </div></div>`).join("");
+    </div></div>`;}).join("");
     document.querySelectorAll("[data-laporan-lihat]").forEach(b=>b.onclick=()=>{
       $("preview").value=laporanDbItems[+b.dataset.laporanLihat].isi_laporan||"";
       $("preview").scrollIntoView({behavior:"smooth"});notice("Isi laporan tersimpan ditampilkan di atas.");
@@ -1121,6 +1136,7 @@ async function muatLaporanDb(){
   }catch(e){$("laporanDbInfo").textContent="Gagal memuat laporan tersimpan: "+e.message;}
 }
 $("muatLaporanDb").onclick=muatLaporanDb;
+$("laporanDbTanggal").onchange=muatLaporanDb;
 
 // ===== Arsip bulanan (PDF + CSV, clear otomatis tanggal 1) =====
 function tautanArsip(url,label){
