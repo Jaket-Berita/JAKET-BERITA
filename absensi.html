@@ -115,7 +115,30 @@ const SEED=[{"nama": "PNS Destri Hendita Malau", "bagian": "A. Bag. Opini", "ket
 const KET_LABEL={HADIR:"Hadir",DD:"Dinas Dalam",DL:"Dinas Luar",DIK:"DIK",IZIN:"Izin",CUTI:"Cuti",BP:"BP",SPRI:"SPRI",KUM:"Kum",SAKIT:"Sakit",WFH:"WFH"};
 let state=JSON.parse(localStorage.getItem(KUNCI)||"null")||{satuan:"BIRO INFOHAN SETJEN KEMHAN",tanggal:new Date().toISOString().slice(0,10),pawas:"Penata III/c Dyah Ayu Setyorini, S Ikom., M. Si",jenis:"Apel Pagi",personel:SEED,pawasAwal:"",riwayat:[]};
 let filterBagian="",filterStatus="";
-function simpan(){localStorage.setItem(KUNCI,JSON.stringify(state));}
+const API_ABSENSI="https://script.google.com/macros/s/AKfycbx6PUUi7Vz32ZEmIN2xOkB_r2gPhbRo9sYDkV_ptoDl219UFGr9gZYY3GouWmyJUJdu/exec";
+let timerDb=null;
+function authDb(){return{sesi:localStorage.getItem("piketSesi")||"",token:localStorage.getItem("piketDbToken")||""};}
+function simpan(){
+  localStorage.setItem(KUNCI,JSON.stringify(state));
+  const a=authDb();if(!a.sesi&&!a.token)return;
+  clearTimeout(timerDb);
+  timerDb=setTimeout(async()=>{
+    try{await fetch(API_ABSENSI,{method:"POST",headers:{"Content-Type":"text/plain"},
+      body:JSON.stringify({action:"simpanAbsensi",...a,absensi:state})});}catch(e){}
+  },1200);
+}
+async function muatDariDb(){
+  const a=authDb();if(!a.sesi&&!a.token)return;
+  try{
+    const q=new URLSearchParams({action:"absensi",...a});
+    const d=await(await fetch(API_ABSENSI+"?"+q)).json();
+    if(d.ok&&d.absensi&&d.absensi.personel){
+      state=d.absensi;
+      localStorage.setItem(KUNCI,JSON.stringify(state));
+      render();notice("Absensi dimuat dari database, sama di semua perangkat.");
+    }else if(d.ok){simpan();}
+  }catch(e){}
+}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function notice(t){const n=$("notice");n.textContent=t;n.style.display="block";clearTimeout(n._t);n._t=setTimeout(()=>n.style.display="none",3500);}
 function tanggalIndo(iso){if(!iso)return"-";return new Date(iso+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
@@ -249,7 +272,7 @@ $("simpanRiwayat").onclick=()=>{
   state.riwayat.unshift({tanggal:state.tanggal,total:state.personel.length,
     hadir:state.personel.filter(p=>p.ket==="HADIR").length,laporan});
   simpan();render();notice("Riwayat apel tersimpan.");};
-render();
+render();muatDariDb();
 </script>
 </body>
 </html>
