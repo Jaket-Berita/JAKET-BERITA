@@ -288,7 +288,11 @@ function buatLaporanHubmitra(){
     ["B. DL",["DL"]],["C. CUTI:",["CUTI"]],["D. SAKIT",["SAKIT"]],
     ["E. SPRI:",["SPRI"]],["F. BP:",["BP"]],["G. IZIN:",["IZIN"]],
     ["H. DIK:",["DIK"]],["I. KUM:",["KUM"]]];
-  const L=["*LAPORAN KEKUATAN & KONDISI KESEHATAN PERSONEL BAGIAN HUBMITRA BIRO INFORMASI PERTAHANAN SETJEN KEMHAN:*","",
+  const jam=new Date().toLocaleString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",hour12:false});
+  const salam=Number(jam)<11?"Selamat Pagi":Number(jam)<15?"Selamat Siang":Number(jam)<19?"Selamat Sore":"Selamat Malam";
+  const L=[`*${salam}*`,
+    `Mohon izin Kabag, Kasubbag, & Bpk/Ibu Bag. Hubmitra, berikut disampaikan *Format Absen Online* hari *${tanggalIndo(state.tanggal)}*.`,"",
+    "*LAPORAN KEKUATAN & KONDISI KESEHATAN PERSONEL BAGIAN HUBMITRA BIRO INFORMASI PERTAHANAN SETJEN KEMHAN:*","",
     `I. Hari, Tgl: ${tanggalIndo(state.tanggal)}`,
     `II. Jumlah Personel: ${isi.length} Orang.`,"III. Keterangan:",""];
   let n=0;
@@ -301,6 +305,7 @@ function buatLaporanHubmitra(){
       L.push(`${n}. ${p.nama}${kurung?" ("+kurung+")":""}`);});
     L.push("");
   });
+  L.push("Terima Kasih.","*Salam Sehat*");
   return L.join("\n").trim();
 }
 $("buatHubmitra").onclick=()=>{$("outputWa").value=buatLaporanHubmitra();};
