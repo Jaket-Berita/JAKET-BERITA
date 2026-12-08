@@ -291,10 +291,10 @@ function buatLaporanHubmitra(){
   const isi=[...state.personel]
     .filter(p=>(p.bagian||"")===$("bagianLaporan").value)
     .sort((a,b)=>(Number(a.urutan)||999)-(Number(b.urutan)||999));
-  const grup=[["A. Kerja di Kantor (WFO):",["HADIR","DD","WFH"]],
-    ["B. DL",["DL"]],["C. CUTI:",["CUTI"]],["D. SAKIT",["SAKIT"]],
-    ["E. SPRI:",["SPRI"]],["F. BP:",["BP"]],["G. IZIN:",["IZIN"]],
-    ["H. DIK:",["DIK"]],["I. KUM:",["KUM"]]];
+  const grup=[["A. Kerja di Kantor (WFO):",["HADIR","DD"]],
+    ["B. WFH:",["WFH"]],["C. IZIN:",["IZIN"]],["D. DL",["DL"]],
+    ["E. BP:",["BP"]],["F. DIK:",["DIK"]],["G. CUTI:",["CUTI"]],
+    ["H. SAKIT",["SAKIT"]],["I. SPRI:",["SPRI"]],["J. KUM:",["KUM"]]];
   const jam=new Date().toLocaleString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",hour12:false});
   const salam=Number(jam)<11?"Selamat Pagi":Number(jam)<15?"Selamat Siang":Number(jam)<18?"Selamat Sore":"Selamat Malam";
   const hadirHub=isi.filter(p=>["HADIR","DD","WFH"].includes(p.ket)).length;
@@ -325,10 +325,10 @@ function buatLaporanHubmitra(){
     `* Kurang :    ${isi.length-hadirHub} orang`,
     `* Hadir    :  ${hadirHub} orang`,"",
     "Keterangan :",
-    `- DL        :    ${hitungHub("DL")} orang`,
-    `- CUTI    :     ${hitungHub("CUTI")} orang`,
-    `- Sakit   :      ${hitungHub("SAKIT")} orang`,
-    `* BP       :     ${hitungHub("BP")} orang`,"",
+    ...[["DL","DL"],["CUTI","CUTI"],["Sakit","SAKIT"],["BP","BP"],
+        ["IZIN","IZIN"],["DIK","DIK"],["SPRI","SPRI"],["WFH","WFH"]]
+      .filter(([,k])=>hitungHub(k)>0)
+      .map(([label,k])=>`- ${label} : ${hitungHub(k)} orang`),"" ,
     "Demikian,","UMP.");
   return L.join("\n").trim();
 }
