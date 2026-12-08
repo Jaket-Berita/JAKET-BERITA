@@ -307,11 +307,11 @@ function buatLaporanHubmitra(){
     `*LAPORAN KEKUATAN & KONDISI KESEHATAN PERSONEL BAGIAN ${namaBagian.toUpperCase()} BIRO INFORMASI PERTAHANAN SETJEN KEMHAN:*`,"",
     `I. Hari, Tgl: ${tanggalIndo(state.tanggal)}`,
     `II. Jumlah Personel: ${isi.length} Orang.`,"III. Keterangan:",""];
-  let n=0;
+  let n=0,huruf=0;
   grup.forEach(([label,kets])=>{
     const anggota=isi.filter(p=>kets.includes(p.ket));
     if(!anggota.length)return;
-    L.push(`*${label}*`);
+    L.push(`*${String.fromCharCode(65+huruf++)}. ${label.replace(/^[A-Z]\.\s*/,"")}*`);
     anggota.forEach(p=>{n++;
       const kurung=p.catatan||(p.ket==="SAKIT"?"":(p.kondisi||"sehat"));
       L.push(`${n}. ${p.nama}${kurung?" ("+kurung+")":""}`);});
