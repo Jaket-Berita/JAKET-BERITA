@@ -136,9 +136,12 @@ function render(){
     (!filterBagian||(p.bagian||"Tanpa Bagian")===filterBagian)&&
     (!filterStatus||(filterStatus==="hadir")===!!p.ket==="HADIR")&&
     (!q||(p.nama+" "+(p.bagian||"")).toLowerCase().includes(q)));
+  const nomorPerBagian={};
+  tampil.forEach(p=>{const b=p.bagian||"Tanpa Bagian";
+    nomorPerBagian[b]=(nomorPerBagian[b]||0)+1;p.nomorBagian=nomorPerBagian[b];});
   $("daftar").innerHTML=tampil.length?tampil.map(p=>`
     <div class="person" data-toggle="${p.i}" role="button" tabindex="0">
-      <div class="num">${p.urutan||p.i+1}</div>
+      <div class="num">${p.nomorBagian}</div>
       <div><div class="nama">${esc(p.nama)}</div><div class="bagian">${esc(p.bagian||"Tanpa Bagian")}${p.posisi?" · "+esc(p.posisi):""}</div></div>
       <button type="button" class="secondary" data-edit="${p.i}" style="flex:none">✏️ Edit</button>
       <select data-ket="${p.i}" style="width:auto;flex:none" aria-label="Keterangan">${Object.entries(KET_LABEL).map(([k,v])=>`<option value="${k}"${p.ket===k?" selected":""}>${v}</option>`).join("")}</select>
