@@ -92,7 +92,8 @@ a.back{color:#f0b27a;font-weight:800;text-decoration:none}
     <textarea id="outputWa" rows="18" readonly></textarea>
     <div class="row" style="margin-top:10px">
       <button type="button" id="buatOutput">Buat Laporan</button>
-      <button type="button" id="buatHubmitra">Laporan Hubmitra (Kesehatan)</button>
+      <select id="bagianLaporan" style="width:auto" aria-label="Bagian laporan kesehatan"></select>
+      <button type="button" id="buatHubmitra">Laporan per Bagian (Kesehatan)</button>
       <button type="button" class="green" id="salinOutput">Salin Laporan</button>
       <button type="button" class="green" id="kirimWa">Kirim ke WhatsApp</button>
       <button type="button" class="secondary" id="simpanRiwayat">Simpan Riwayat</button>
@@ -156,6 +157,10 @@ function render(){
   $("persen").textContent="Kehadiran "+persen+"%";$("barHadir").style.width=persen+"%";
   const bagian=[...new Set(state.personel.map(p=>p.bagian||"Tanpa Bagian"))].sort();
   $("daftarBagian").innerHTML=bagian.map(b=>`<option value="${esc(b)}">`).join("");
+  const pilihBagian=$("bagianLaporan"),nilaiBagian=pilihBagian.value;
+  pilihBagian.innerHTML=bagian.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join("");
+  if(bagian.includes(nilaiBagian))pilihBagian.value=nilaiBagian;
+  else if(bagian.some(b=>b.includes("Hubmitra")))pilihBagian.value=bagian.find(b=>b.includes("Hubmitra"));
   $("chipsBagian").innerHTML=`<button type="button" class="chip${filterBagian===""?" on":""}" data-bagian="">Semua (${total})</button>`+
     bagian.map(b=>{const isi=state.personel.filter(p=>(p.bagian||"Tanpa Bagian")===b);return `<button type="button" class="chip${filterBagian===b?" on":""}" data-bagian="${esc(b)}">${esc(b)} (${isi.filter(p=>p.ket==="HADIR").length}/${isi.length})</button>`;}).join("");
   document.querySelectorAll("[data-bagian]").forEach(c=>c.onclick=()=>{filterBagian=c.dataset.bagian;render();});
@@ -281,8 +286,10 @@ $("semuaHadir").onclick=()=>{state.personel.forEach(p=>p.ket="HADIR");simpan();r
 $("resetStatus").onclick=()=>{state.personel.forEach(p=>p.ket="DD");simpan();render();};
 $("buatOutput").onclick=()=>{$("outputWa").value=buatLaporan();};
 function buatLaporanHubmitra(){
+  const namaBagian=($("bagianLaporan").value||"A. Bag. Hubmitra")
+    .replace(/^[A-Z]\.\s*/,"").replace(/^Bag\.\s*/,"");
   const isi=[...state.personel]
-    .filter(p=>(p.bagian||"").includes("Hubmitra"))
+    .filter(p=>(p.bagian||"")===$("bagianLaporan").value)
     .sort((a,b)=>(Number(a.urutan)||999)-(Number(b.urutan)||999));
   const grup=[["A. Kerja di Kantor (WFO):",["HADIR","DD","WFH"]],
     ["B. DL",["DL"]],["C. CUTI:",["CUTI"]],["D. SAKIT",["SAKIT"]],
@@ -293,9 +300,9 @@ function buatLaporanHubmitra(){
   const hadirHub=isi.filter(p=>["HADIR","DD","WFH"].includes(p.ket)).length;
   const hitungHub=k=>isi.filter(p=>p.ket===k).length;
   const L=[`*${salam}*`,
-    `Mohon izin Kabag, Kasubbag, & Bpk/Ibu Bag. Hubmitra, berikut disampaikan *Format Absen Online* hari *${tanggalIndo(state.tanggal)}*.`,"",
+    `Mohon izin Kabag, Kasubbag, & Bpk/Ibu Bag. ${namaBagian}, berikut disampaikan *Format Absen Online* hari *${tanggalIndo(state.tanggal)}*.`,"",
     `${salam} Kabag & Kasubbag.`,
-    `Mohon izin melaporkan *Absen Online Bag. Hubmitra* pada hari *${tanggalIndo(state.tanggal)}* sbb:`,"",
+    `Mohon izin melaporkan *Absen Online Bag. ${namaBagian}* pada hari *${tanggalIndo(state.tanggal)}* sbb:`,"",
     `Jumlah Personel *${isi.length}* Orang`,
     `* Kurang :    ${isi.length-hadirHub} orang`,
     `* Hadir    :  ${hadirHub} orang`,"",
@@ -305,7 +312,7 @@ function buatLaporanHubmitra(){
     `- Sakit   :      ${hitungHub("SAKIT")} orang`,
     `* BP       :     ${hitungHub("BP")} orang`,"",
     "Demikian,","UMP.","",
-    "*LAPORAN KEKUATAN & KONDISI KESEHATAN PERSONEL BAGIAN HUBMITRA BIRO INFORMASI PERTAHANAN SETJEN KEMHAN:*","",
+    "*LAPORAN KEKUATAN & KONDISI KESEHATAN PERSONEL BAGIAN ${namaBagian.toUpperCase()} BIRO INFORMASI PERTAHANAN SETJEN KEMHAN:*","",
     `I. Hari, Tgl: ${tanggalIndo(state.tanggal)}`,
     `II. Jumlah Personel: ${isi.length} Orang.`,"III. Keterangan:",""];
   let n=0;
