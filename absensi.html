@@ -299,20 +299,12 @@ function buatLaporanHubmitra(){
   const salam=Number(jam)<11?"Selamat Pagi":Number(jam)<15?"Selamat Siang":Number(jam)<18?"Selamat Sore":"Selamat Malam";
   const hadirHub=isi.filter(p=>["HADIR","DD","WFH"].includes(p.ket)).length;
   const hitungHub=k=>isi.filter(p=>p.ket===k).length;
+  // Pertama: salam pembuka
   const L=[`*${salam}*`,
     `Mohon izin Kabag, Kasubbag, & Bpk/Ibu Bag. ${namaBagian}, berikut disampaikan *Format Absen Online* hari *${tanggalIndo(state.tanggal)}*.`,"",
-    `${salam} Kabag & Kasubbag.`,
-    `Mohon izin melaporkan *Absen Online Bag. ${namaBagian}* pada hari *${tanggalIndo(state.tanggal)}* sbb:`,"",
-    `Jumlah Personel *${isi.length}* Orang`,
-    `* Kurang :    ${isi.length-hadirHub} orang`,
-    `* Hadir    :  ${hadirHub} orang`,"",
-    "Keterangan :",
-    `- DL        :    ${hitungHub("DL")} orang`,
-    `- CUTI    :     ${hitungHub("CUTI")} orang`,
-    `- Sakit   :      ${hitungHub("SAKIT")} orang`,
-    `* BP       :     ${hitungHub("BP")} orang`,"",
-    "Demikian,","UMP.","",
-    "*LAPORAN KEKUATAN & KONDISI KESEHATAN PERSONEL BAGIAN ${namaBagian.toUpperCase()} BIRO INFORMASI PERTAHANAN SETJEN KEMHAN:*","",
+    "Terima Kasih.","*Salam Sehat*","","---","",
+    // Kedua: laporan kekuatan & kondisi kesehatan
+    `*LAPORAN KEKUATAN & KONDISI KESEHATAN PERSONEL BAGIAN ${namaBagian.toUpperCase()} BIRO INFORMASI PERTAHANAN SETJEN KEMHAN:*`,"",
     `I. Hari, Tgl: ${tanggalIndo(state.tanggal)}`,
     `II. Jumlah Personel: ${isi.length} Orang.`,"III. Keterangan:",""];
   let n=0;
@@ -325,7 +317,19 @@ function buatLaporanHubmitra(){
       L.push(`${n}. ${p.nama}${kurung?" ("+kurung+")":""}`);});
     L.push("");
   });
-  L.push("Terima Kasih.","*Salam Sehat*");
+  // Ketiga: ringkasan absen online
+  L.push("---","",
+    `${salam} Kabag & Kasubbag.`,
+    `Mohon izin melaporkan *Absen Online Bag. ${namaBagian}* pada hari *${tanggalIndo(state.tanggal)}* sbb:`,"",
+    `Jumlah Personel *${isi.length}* Orang`,
+    `* Kurang :    ${isi.length-hadirHub} orang`,
+    `* Hadir    :  ${hadirHub} orang`,"",
+    "Keterangan :",
+    `- DL        :    ${hitungHub("DL")} orang`,
+    `- CUTI    :     ${hitungHub("CUTI")} orang`,
+    `- Sakit   :      ${hitungHub("SAKIT")} orang`,
+    `* BP       :     ${hitungHub("BP")} orang`,"",
+    "Demikian,","UMP.");
   return L.join("\n").trim();
 }
 $("buatHubmitra").onclick=()=>{$("outputWa").value=buatLaporanHubmitra();};
