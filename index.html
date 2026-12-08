@@ -936,12 +936,16 @@ $("judulBeritaDb").addEventListener("keydown",e=>{if(e.key==="Enter")masukkanKeJ
 async function pendekkanTautan(items){
   const panjang=items.filter(x=>x.url&&x.url.includes("news.google.com"));
   if(!panjang.length)return;
-  for(let i=0;i<panjang.length;i+=10){
-    const grup=panjang.slice(i,i+10);
+  for(let putaran=0;putaran<3;putaran++){
+   const sisa=items.filter(x=>x.url&&x.url.includes("news.google.com"));
+   if(!sisa.length)break;
+   for(let i=0;i<sisa.length;i+=5){
+    const grup=sisa.slice(i,i+5);
     try{
       const d=await apiPost({action:"pendekkan",tautan:grup.map(x=>x.url)});
       (d.tautan||[]).forEach((u,j)=>{if(u&&!u.includes("news.google.com"))grup[j].url=u;});
     }catch(e){}
+   }
   }
 }
 async function masukkanDbKeLaporan(){
