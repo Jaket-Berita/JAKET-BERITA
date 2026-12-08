@@ -733,6 +733,12 @@ function rentangPreset(){
   return null;
 }
 function rentangAktif(){return rentangBebas()||rentangPreset();}
+function epochWibLocal(v){return new Date(v+":00Z").getTime()-7*3600*1000;}
+function dalamRentang(iso,r){
+  if(!r)return true;
+  const t=new Date(iso).getTime();
+  return !isNaN(t)&&t>=epochWibLocal(r.mulai)&&t<=epochWibLocal(r.selesai);
+}
 function fmtDateTimeLocal(v){
   if(!v)return"-";const d=new Date(v);
   return `${HARI[d.getDay()]}, ${String(d.getDate()).padStart(2,"0")} ${BULAN[d.getMonth()]} ${d.getFullYear()} pukul ${String(d.getHours()).padStart(2,"0")}.${String(d.getMinutes()).padStart(2,"0")}`;
@@ -859,9 +865,8 @@ async function muatDb(){
     const params={action:"berita"};
     const st=$("dbStatus").value;if(st)params.status=st;
     const bebas=rentangAktif();
-    if(bebas){params.dari=wibLocalToIsoUtc(bebas.mulai);params.sampai=wibLocalToIsoUtc(bebas.selesai);}
     const d=await apiGet(params);
-    dbItems=d.berita||[];renderDb();
+    dbItems=(d.berita||[]).filter(x=>dalamRentang(x.waktu_terbit_wib,bebas));renderDb();
     notice(`${dbItems.length} berita dimuat dari database.`);
   }catch(e){$("dbInfo").textContent="Gagal memuat: "+e.message;notice("Gagal memuat database: "+e.message);}
 }
@@ -963,12 +968,8 @@ async function muatTvDb(){
     $("tvDbInfo").textContent="Memuat berita TV dari database…";
     const params={action:"tv"};
     const bebas=rentangAktif();
-    if(bebas){
-      params.dari=bebas.mulai.replace("T"," ")+":00";
-      params.sampai=bebas.selesai.replace("T"," ")+":00";
-    }
     const d=await apiGet(params);
-    tvDbItems=d.tv||[];renderTvDb();
+    tvDbItems=(d.tv||[]).filter(x=>dalamRentang(x.jam_tayang_wib,bebas));renderTvDb();
     notice(`${tvDbItems.length} item TV dimuat dari database.`);
   }catch(e){$("tvDbInfo").textContent="Gagal memuat TV: "+e.message;notice("Gagal memuat database TV: "+e.message);}
 }
@@ -1027,12 +1028,11 @@ async function otomatisGabung(){
     // itu pilihan pengguna (tombol Muat berita TV di bagian 5).
     // Format Pagi 08.00-06.00: laporan TV otomatis ditambahkan.
     const [dBerita,dTv]=await Promise.all([
-      apiGet({action:"berita",status:"dipilih",
-        dari:wibLocalToIsoUtc(r.mulai),sampai:wibLocalToIsoUtc(r.selesai)}),
-      f==="pagi"?apiGet({action:"tv",
-        dari:r.mulai.replace("T"," ")+":00",sampai:r.selesai.replace("T"," ")+":00"})
-        :Promise.resolve({tv:[]})
+      apiGet({action:"berita",status:"dipilih"}),
+      f==="pagi"?apiGet({action:"tv"}):Promise.resolve({tv:[]})
     ]);
+    dBerita.berita=(dBerita.berita||[]).filter(x=>dalamRentang(x.waktu_terbit_wib,r));
+    dTv.tv=(dTv.tv||[]).filter(x=>dalamRentang(x.jam_tayang_wib,r));
     let addB=0,addT=0;
     (dBerita.berita||[]).forEach(x=>{
       const item={id:uid(),url:x.tautan,media:x.media||mediaName(x.tautan),
@@ -1050,7 +1050,8 @@ async function otomatisGabung(){
     });
     save();render();generate();
     notice(f==="online"
-      ?`Otomatis termuat: ${addB} berita online tersimpan masuk laporan. Berita TV tidak ditambahkan otomatis, itu pilihan Bang Best lewat tombol Muat berita TV di bagian 5.`
+      ?(addB?`Otomatis termuat: ${addB} berita online tersimpan masuk laporan. Berita TV tidak ditambahkan otomatis, itu pilihan pengguna lewat tombol Muat berita TV di bagian 5.`
+        :"Belum ada berita online berstatus dipilih pada rentang ini, jadi laporan masih kosong. Centang berita di bagian 2 Database Berita, lalu klik Masukkan tercentang ke laporan.")
       :`Otomatis tergabung: ${addB} berita online tersimpan + ${addT} item TV masuk laporan. Periksa lagi sebelum dikirim ya.`);
   }catch(e){notice("Gagal memuat otomatis: "+e.message);}
 }
