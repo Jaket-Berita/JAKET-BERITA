@@ -493,7 +493,8 @@ function namaGrupBerita(x){
     const host=new URL(x.url).hostname;
     const utama=domainUtama(host);
     const labelUtama=utama.split(".")[0];
-    const KELUARGA_MEDIA=[["antara","ANTARA News"],["detik","Detik"],["kompas","Kompas"],
+    if(["detik.com","detiknews.com","detiknetwork.com"].includes(utama))return "Detik";
+    const KELUARGA_MEDIA=[["antara","ANTARA News"],["kompas","Kompas"],
       ["tribun","Tribun"],["tempo","Tempo"],["liputan6","Liputan6"],["sindo","Sindo News"],
       ["okezone","Okezone"],["merdeka","Merdeka"],["viva","Viva"],["suara","Suara"],
       ["jpnn","JPNN"],["cnn","CNN Indonesia"],["cnbc","CNBC Indonesia"],
