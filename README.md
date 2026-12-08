@@ -11,7 +11,7 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
 - Empat format laporan:
   - Sore 08.00–18.00 khusus media online ke Karo Infohan.
   - WhatsApp 06.00–21.00 gabungan elektronik/online/e-paper.
-  - Online 08.00–21.00 gabungan berita online tersimpan + berita TV (ke Kabag Opini, lengkap elektronik/online/e-paper). Memilih format ini otomatis memuat berita online berstatus dipilih + item TV rentang itu, dan laporan tersimpan otomatis ke database saat tombol Buat laporan diklik. Format Pagi 08.00–06.00 esoknya otomatis menambahkan laporan TV dari database ke berita online tersimpan yang sama.
+  - Online 08.00–21.00 gabungan berita online tersimpan + berita TV (ke Kabag Opini, lengkap elektronik/online/e-paper). Memilih format ini otomatis memuat berita online berstatus dipilih rentang itu saja (berita TV tidak ditambahkan otomatis, itu pilihan pengguna lewat bagian 5), dan laporan tersimpan otomatis ke database saat tombol Buat laporan diklik. Format Pagi 08.00–06.00 esoknya otomatis menambahkan laporan TV dari database ke berita online tersimpan yang sama.
   - Pagi gabungan 08.00–06.00 esoknya ke Kabag Opini.
 - Nama Pawas dan petugas piket **diinput manual**, tidak diisi dari
   contoh.

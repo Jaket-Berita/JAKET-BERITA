@@ -168,7 +168,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
     <div><label for="bebasMulai">Jam bebas mulai (bila pimpinan minta jam tertentu)</label><input type="datetime-local" id="bebasMulai"></div>
     <div><label for="bebasSelesai">Jam bebas selesai</label><input type="datetime-local" id="bebasSelesai"></div>
   </div>
-  <p class="small">Bila jam bebas mulai dan selesai diisi, filter database dan periode pada kepala laporan mengikuti rentang itu. Kosongkan untuk kembali ke preset format laporan di atas. Format <b>Online 08.00–21.00</b> otomatis memuat berita online tersimpan (status dipilih) + berita TV dan laporannya tersimpan otomatis ke database saat dibuat; format <b>Pagi 08.00–06.00 esoknya</b> otomatis menambahkan laporan TV dari database.</p>
+  <p class="small">Bila jam bebas mulai dan selesai diisi, filter database dan periode pada kepala laporan mengikuti rentang itu. Kosongkan untuk kembali ke preset format laporan di atas. Format <b>Online 08.00–21.00</b> otomatis memuat berita online tersimpan (status dipilih) saja, berita TV tidak ditambahkan otomatis melainkan pilihan pengguna lewat bagian 5, dan laporannya tersimpan otomatis ke database saat dibuat; format <b>Pagi 08.00–06.00 esoknya</b> otomatis menambahkan laporan TV dari database.</p>
   <button id="kosongkanRentang" type="button" class="secondary">Kosongkan jam bebas</button>
 </section>
 
@@ -1020,14 +1020,18 @@ async function otomatisGabung(){
   if(f!=="online"&&f!=="pagi")return;
   try{
     notice(f==="online"
-      ?"Memuat otomatis berita online tersimpan + berita TV pukul 08.00-21.00…"
+      ?"Memuat otomatis berita online tersimpan pukul 08.00-21.00 (berita TV pilihan pengguna)…"
       :"Memuat otomatis berita online tersimpan + laporan TV pukul 08.00-06.00 esoknya…");
     const r=rentangAktif();
+    // Format Online 08.00-21.00: berita TV TIDAK ditambahkan otomatis,
+    // itu pilihan pengguna (tombol Muat berita TV di bagian 5).
+    // Format Pagi 08.00-06.00: laporan TV otomatis ditambahkan.
     const [dBerita,dTv]=await Promise.all([
       apiGet({action:"berita",status:"dipilih",
         dari:wibLocalToIsoUtc(r.mulai),sampai:wibLocalToIsoUtc(r.selesai)}),
-      apiGet({action:"tv",
+      f==="pagi"?apiGet({action:"tv",
         dari:r.mulai.replace("T"," ")+":00",sampai:r.selesai.replace("T"," ")+":00"})
+        :Promise.resolve({tv:[]})
     ]);
     let addB=0,addT=0;
     (dBerita.berita||[]).forEach(x=>{
@@ -1045,7 +1049,9 @@ async function otomatisGabung(){
       state.tv.push(entry);addT++;
     });
     save();render();generate();
-    notice(`Otomatis tergabung: ${addB} berita online tersimpan + ${addT} item TV masuk laporan. Periksa lagi sebelum dikirim ya.`);
+    notice(f==="online"
+      ?`Otomatis termuat: ${addB} berita online tersimpan masuk laporan. Berita TV tidak ditambahkan otomatis, itu pilihan Bang Best lewat tombol Muat berita TV di bagian 5.`
+      :`Otomatis tergabung: ${addB} berita online tersimpan + ${addT} item TV masuk laporan. Periksa lagi sebelum dikirim ya.`);
   }catch(e){notice("Gagal memuat otomatis: "+e.message);}
 }
 $("format").addEventListener("change",otomatisGabung);
