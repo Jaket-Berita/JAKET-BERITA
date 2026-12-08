@@ -308,10 +308,13 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
     <button id="unduhPdf" type="button" class="secondary">Unduh PDF laporan</button>
     <button id="buatInfografis" type="button">Buat Infografis</button>
     <button id="simpanDb" type="button" class="secondary">Simpan laporan ke database</button>
+    <button id="muatLaporanDb" type="button" class="secondary">Lihat laporan tersimpan di database</button>
     <button id="reset" type="button" class="danger">Reset semua data</button>
   </div>
   <div style="height:10px"></div>
   <textarea id="preview" readonly placeholder="Hasil laporan akan muncul di sini…"></textarea>
+  <div id="laporanDbInfo" class="small" style="margin-top:10px"></div>
+  <div id="laporanDbList"></div>
   <div id="infografisWrap" hidden style="margin-top:12px">
     <img id="infografisImg" alt="Infografis berita terpilih" style="width:100%;border-radius:14px">
     <div class="row" style="margin-top:10px">
@@ -1087,6 +1090,38 @@ async function simpanLaporanDb(){
   }catch(e){notice("Gagal menyimpan laporan: "+e.message);}
 }
 $("simpanDb").onclick=simpanLaporanDb;
+let laporanDbItems=[];
+async function muatLaporanDb(){
+  try{
+    $("laporanDbInfo").textContent="Memuat laporan tersimpan dari database…";
+    const d=await apiGet({action:"laporan"});
+    laporanDbItems=d.laporan||[];
+    $("laporanDbInfo").textContent=laporanDbItems.length
+      ?`Ada ${laporanDbItems.length} laporan tersimpan di database (terbaru di atas). Klik Lihat untuk membuka isinya.`
+      :"Belum ada laporan tersimpan di database. Buat laporan lalu klik Simpan laporan ke database (format Online tersimpan otomatis saat dibuat).";
+    $("laporanDbList").innerHTML=laporanDbItems.map((x,i)=>`
+    <div class="dbitem"><div>
+      <span class="badge">${esc(x.jenis_laporan||"Laporan")}</span>
+      <span class="badge">${esc(x.status_kirim||"draf")}</span>
+      <div>${esc(x.tujuan||"")} • ${esc(String(x.jumlah_berita||0))} berita</div>
+      <div class="meta">Dibuat ${esc(fmtWaktuDb(x.dibuat_pada_wib))} • periode ${esc(x.periode_mulai_wib||"")} s.d. ${esc(x.periode_selesai_wib||"")}${x.petugas_piket?" • petugas: "+esc(x.petugas_piket):""}</div>
+      <div class="dbcontrols">
+        <button type="button" data-laporan-lihat="${i}">Lihat isi laporan</button>
+        <button type="button" class="secondary" data-laporan-salin="${i}">Salin isi laporan</button>
+      </div>
+    </div></div>`).join("");
+    document.querySelectorAll("[data-laporan-lihat]").forEach(b=>b.onclick=()=>{
+      $("preview").value=laporanDbItems[+b.dataset.laporanLihat].isi_laporan||"";
+      $("preview").scrollIntoView({behavior:"smooth"});notice("Isi laporan tersimpan ditampilkan di atas.");
+    });
+    document.querySelectorAll("[data-laporan-salin]").forEach(b=>b.onclick=async()=>{
+      await navigator.clipboard.writeText(laporanDbItems[+b.dataset.laporanSalin].isi_laporan||"");
+      notice("Isi laporan tersimpan disalin.");
+    });
+  }catch(e){$("laporanDbInfo").textContent="Gagal memuat laporan tersimpan: "+e.message;}
+}
+$("muatLaporanDb").onclick=muatLaporanDb;
+
 // ===== Arsip bulanan (PDF + CSV, clear otomatis tanggal 1) =====
 function tautanArsip(url,label){
   return /^https?:\/\//i.test(url||"")
