@@ -480,16 +480,34 @@ function namaMediaRapi(m){
   if(t==="20detik"||t==="20 detik")return "Detik";
   return m;
 }
+function domainUtama(host){
+  const h=String(host||"").toLowerCase().replace(/^www\./,"");
+  const bagian=h.split(".").filter(Boolean);
+  if(bagian.length<=2)return h;
+  const akhiranDua=["co.id","go.id","mil.id","ac.id","or.id","sch.id","web.id","my.id","biz.id","net.id","desa.id","ponpes.id"];
+  if(akhiranDua.includes(bagian.slice(-2).join(".")))return bagian.slice(-3).join(".");
+  return bagian.slice(-2).join(".");
+}
+function namaGrupBerita(x){
+  try{
+    const host=new URL(x.url).hostname;
+    const utama=domainUtama(host);
+    for(const k in MEDIA_NAME){if(utama===k||host===k||host.endsWith("."+k))return MEDIA_NAME[k];}
+    const label=utama.split(".")[0];
+    if(label)return label.charAt(0).toUpperCase()+label.slice(1);
+  }catch(e){}
+  return namaMediaRapi(x.media);
+}
 function onlineBlock(items){
   let out="";
   [["nasional","*A. Media Online Nasional*"],["amatir","*B. Media Online Amatir*"]].forEach(([kat,label])=>{
     const sub=items.filter(x=>x.kategori===kat);if(!sub.length){out+=`\n${label}\n\n- Nihil\n`;return;}
     out+=`\n${label}\n`;let n=0;
-    groupBy(sub,x=>namaMediaRapi(x.media)).forEach((list,media)=>{n++;out+=`\n${n}. ${media}\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});
+    groupBy(sub,x=>namaGrupBerita(x)).forEach((list,media)=>{n++;out+=`\n${n}. ${media}\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});
   });
   const sos=items.filter(x=>x.kategori==="sosial");
   if(sos.length){out+=`\n*C. Media Sosial*\n`;let n=0;
-    groupBy(sos,x=>namaMediaRapi(x.media)).forEach((list,media)=>{n++;out+=`\n${n}. ${media}\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});}
+    groupBy(sos,x=>namaGrupBerita(x)).forEach((list,media)=>{n++;out+=`\n${n}. ${media}\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});}
   return out;
 }
 function issueBlocks(){
