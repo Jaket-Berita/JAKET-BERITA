@@ -494,18 +494,29 @@ function namaGrupBerita(x){
     const host=new URL(x.url).hostname;
     const utama=domainUtama(host);
     const labelUtama=utama.split(".")[0];
-    if(["detik.com","detiknews.com","detiknetwork.com"].includes(utama))return "Detik";
-    const KELUARGA_MEDIA=[["antara","ANTARA News"],["kompas","Kompas"],
-      ["tribun","Tribun"],["tempo","Tempo"],["liputan6","Liputan6"],["sindo","Sindo News"],
-      ["okezone","Okezone"],["merdeka","Merdeka"],["viva","Viva"],["suara","Suara"],
-      ["jpnn","JPNN"],["cnn","CNN Indonesia"],["cnbc","CNBC Indonesia"],
-      ["republika","Republika"],["kumparan","Kumparan"],["beritasatu","BeritaSatu"],
-      ["mediaindonesia","Media Indonesia"],["pikiranrakyat","Pikiran Rakyat"],
-      ["jawapos","Jawa Pos"],["bisnis","Bisnis Indonesia"],["kontan","Kontan"],
-      ["tvone","tvOne News"],["metrotv","Metro TV"],["inews","iNews"],
-      ["rcti","RCTI+"],["sctv","SCTV"],["garuda","Garuda TV"],["tvri","TVRI"],
-      ["rri","RRI"],["kemhan","Kemhan"],["polri","Polri"]];
-    for(const [kunci,nama] of KELUARGA_MEDIA){if(labelUtama.includes(kunci))return nama;}
+    const KELUARGA_MEDIA={
+      "detik.com":"Detik","detiknews.com":"Detik","detiknetwork.com":"Detik",
+      "antaranews.com":"ANTARA News","antarafoto.com":"ANTARA News",
+      "kompas.com":"Kompas","kompas.id":"Kompas",
+      "tribunnews.com":"Tribun","tribunjateng.com":"Tribun","tribun-timur.com":"Tribun",
+      "tribunpekanbaru.com":"Tribun","tribunpontianak.co.id":"Tribun","tribunsumsel.com":"Tribun",
+      "tribunmedan.com":"Tribun","tribunlampung.co.id":"Tribun","tribunbatam.id":"Tribun",
+      "tribunkaltim.co":"Tribun","tribunbali.com":"Tribun","tribunmakassar.com":"Tribun",
+      "tribunjogja.com":"Tribun","tribunmanado.co.id":"Tribun","tribunsolo.com":"Tribun",
+      "tribunjabar.id":"Tribun",
+      "tempo.co":"Tempo","liputan6.com":"Liputan6","sindonews.com":"Sindo News",
+      "okezone.com":"Okezone","merdeka.com":"Merdeka","viva.co.id":"Viva",
+      "suara.com":"Suara","jpnn.com":"JPNN","cnnindonesia.com":"CNN Indonesia",
+      "cnbcindonesia.com":"CNBC Indonesia","republika.co.id":"Republika",
+      "kumparan.com":"Kumparan","beritasatu.com":"BeritaSatu",
+      "mediaindonesia.com":"Media Indonesia","pikiran-rakyat.com":"Pikiran Rakyat",
+      "jawapos.com":"Jawa Pos","bisnis.com":"Bisnis Indonesia","kontan.co.id":"Kontan",
+      "tvonenews.com":"tvOne News","metrotvnews.com":"Metro TV","inews.id":"iNews",
+      "rctiplus.com":"RCTI+","sctv.co.id":"SCTV","garuda.tv":"Garuda TV",
+      "tvri.go.id":"TVRI","tvrinews.com":"TVRI","rri.co.id":"RRI",
+      "kemhan.go.id":"Kemhan","polri.go.id":"Polri"
+    };
+    if(KELUARGA_MEDIA[utama])return KELUARGA_MEDIA[utama];
     for(const k in MEDIA_NAME){if(utama===k||host===k||host.endsWith("."+k))return MEDIA_NAME[k];}
     const label=utama.split(".")[0];
     if(label)return label.charAt(0).toUpperCase()+label.slice(1);
