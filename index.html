@@ -462,16 +462,21 @@ const BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus",
 function fmtDate(v){if(!v)return"-";const d=new Date(v+"T00:00:00");return `${HARI[d.getDay()]}, ${String(d.getDate()).padStart(2,"0")} ${BULAN[d.getMonth()]} ${d.getFullYear()}`;}
 function todayWIB(offset=0){const d=new Date(Date.now()+offset*864e5);return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta"}).format(d);}
 function groupBy(arr,key){const m=new Map();arr.forEach(x=>{const k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x);});return m;}
+function namaMediaRapi(m){
+  const t=String(m||"").trim().toLowerCase();
+  if(t.startsWith("antara"))return "ANTARA News";
+  return m;
+}
 function onlineBlock(items){
   let out="";
   [["nasional","*A. Media Online Nasional*"],["amatir","*B. Media Online Amatir*"]].forEach(([kat,label])=>{
     const sub=items.filter(x=>x.kategori===kat);if(!sub.length){out+=`\n${label}\n\n- Nihil\n`;return;}
     out+=`\n${label}\n`;let n=0;
-    groupBy(sub,x=>x.media).forEach((list,media)=>{n++;out+=`\n${n}. ${media}\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});
+    groupBy(sub,x=>namaMediaRapi(x.media)).forEach((list,media)=>{n++;out+=`\n${n}. ${media}\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});
   });
   const sos=items.filter(x=>x.kategori==="sosial");
   if(sos.length){out+=`\n*C. Media Sosial*\n`;let n=0;
-    groupBy(sos,x=>x.media).forEach((list,media)=>{n++;out+=`\n${n}. ${media}\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});}
+    groupBy(sos,x=>namaMediaRapi(x.media)).forEach((list,media)=>{n++;out+=`\n${n}. ${media}\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});}
   return out;
 }
 function issueBlocks(){
