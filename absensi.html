@@ -138,11 +138,20 @@ function render(){
   $("daftar").innerHTML=tampil.length?tampil.map(p=>`
     <div class="person" data-toggle="${p.i}" role="button" tabindex="0">
       <div class="num">${p.i+1}</div>
-      <div><div class="nama">${esc(p.nama)}</div><div class="bagian">${esc(p.bagian||"Tanpa Bagian")}</div></div>
+      <div><div class="nama">${esc(p.nama)}</div><div class="bagian">${esc(p.bagian||"Tanpa Bagian")}${p.posisi?" · "+esc(p.posisi):""}</div></div>
+      <button type="button" class="secondary" data-edit="${p.i}" style="flex:none">✏️ Edit</button>
       <select data-ket="${p.i}" style="width:auto;flex:none" aria-label="Keterangan">${Object.entries(KET_LABEL).map(([k,v])=>`<option value="${k}"${p.ket===k?" selected":""}>${v}</option>`).join("")}</select>
     </div>`).join(""):'<p class="meta">Belum ada personel. Tambahkan atau impor daftar personel di bawah.</p>';
   document.querySelectorAll("[data-ket]").forEach(sel=>{sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{
     state.personel[+sel.dataset.ket].ket=sel.value;simpan();render();};});
+  document.querySelectorAll("[data-edit]").forEach(b=>{b.onclick=e=>{e.stopPropagation();
+    const p=state.personel[+b.dataset.edit];
+    const nama=prompt("Edit nama personel:",p.nama);if(nama===null)return;
+    const bagian=prompt("Edit bagian/posisi (contoh: A. Bag. Opini):",p.bagian||"");if(bagian===null)return;
+    const posisi=prompt("Edit posisi/jabatan (boleh kosong):",p.posisi||"");if(posisi===null)return;
+    if(nama.trim())p.nama=nama.trim();
+    if(bagian.trim())p.bagian=bagian.trim();
+    p.posisi=posisi.trim();simpan();render();};});
   document.querySelectorAll("[data-toggle]").forEach(el=>el.onclick=()=>{
     const p=state.personel[+el.dataset.toggle];p.ket=p.ket==="HADIR"?"DD":"HADIR";simpan();render();});
   $("riwayatList").innerHTML=state.riwayat.length?state.riwayat.map((r,i)=>`
