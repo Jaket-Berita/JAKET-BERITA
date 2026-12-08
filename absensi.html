@@ -89,8 +89,6 @@ a.back{color:#f0b27a;font-weight:800;text-decoration:none}
 <section id="tabOutput" class="hidden">
   <div class="card">
     <h3 style="margin-top:0">Output WA</h3>
-    <label for="keteranganTambahan">Teks keterangan tambahan (opsional, boleh kosong)</label>
-    <textarea id="keteranganTambahan" rows="3" placeholder="Contoh: Personel yang sakit sudah diarahkan berobat."></textarea>
     <textarea id="outputWa" rows="18" readonly></textarea>
     <div class="row" style="margin-top:10px">
       <button type="button" id="buatOutput">Buat Laporan</button>
@@ -181,9 +179,12 @@ function render(){
       <div><div class="nama">${esc(p.nama)}</div><div class="bagian">${esc(p.bagian||"Tanpa Bagian")}${p.posisi?" · "+esc(p.posisi):""}</div></div>
       <button type="button" class="secondary" data-edit="${p.i}" style="flex:none">✏️ Edit</button>
       <button type="button" class="secondary" data-hapus="${p.i}" style="flex:none">🗑️ Hapus</button>
+      <input data-catatan="${p.i}" value="${esc(p.catatan||"")}" placeholder="Teks opsional, contoh: Pusdatin Kemhan" style="flex:1 1 150px" aria-label="Teks keterangan opsional">
       <select data-kondisi="${p.i}" style="width:auto;flex:none" aria-label="Kondisi kesehatan">${["sehat","sakit","izin"].map(k=>`<option value="${k}"${(p.kondisi||"sehat")===k?" selected":""}>(${k})</option>`).join("")}</select>
       <select data-ket="${p.i}" style="width:auto;flex:none" aria-label="Keterangan">${Object.entries(KET_LABEL).map(([k,v])=>`<option value="${k}"${p.ket===k?" selected":""}>${v}</option>`).join("")}</select>
     </div>`).join(""):'<p class="meta">Belum ada personel. Tambahkan atau impor daftar personel di bawah.</p>';
+  document.querySelectorAll("[data-catatan]").forEach(inp=>{inp.onclick=e=>e.stopPropagation();
+    inp.onchange=()=>{state.personel[+inp.dataset.catatan].catatan=inp.value.trim();simpan();};});
   document.querySelectorAll("[data-kondisi]").forEach(sel=>{sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{
     state.personel[+sel.dataset.kondisi].kondisi=sel.value;simpan();render();};});
   document.querySelectorAll("[data-ket]").forEach(sel=>{sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{
@@ -331,8 +332,6 @@ function buatLaporanHubmitra(){
         ["IZIN","IZIN"],["DIK","DIK"],["SPRI","SPRI"],["WFH","WFH"]]
       .filter(([,k])=>hitungHub(k)>0)
       .map(([label,k])=>`- ${label} : ${hitungHub(k)} orang`),"" ,
-    ...($("keteranganTambahan").value.trim()
-      ?["Keterangan tambahan:",$("keteranganTambahan").value.trim(),""]:[]),
     "Demikian,","UMP.");
   return L.join("\n").trim();
 }
