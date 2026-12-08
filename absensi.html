@@ -290,8 +290,21 @@ function buatLaporanHubmitra(){
     ["H. DIK:",["DIK"]],["I. KUM:",["KUM"]]];
   const jam=new Date().toLocaleString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",hour12:false});
   const salam=Number(jam)<11?"Selamat Pagi":Number(jam)<15?"Selamat Siang":Number(jam)<19?"Selamat Sore":"Selamat Malam";
+  const hadirHub=isi.filter(p=>["HADIR","DD","WFH"].includes(p.ket)).length;
+  const hitungHub=k=>isi.filter(p=>p.ket===k).length;
   const L=[`*${salam}*`,
     `Mohon izin Kabag, Kasubbag, & Bpk/Ibu Bag. Hubmitra, berikut disampaikan *Format Absen Online* hari *${tanggalIndo(state.tanggal)}*.`,"",
+    `${salam} Kabag & Kasubbag.`,
+    `Mohon izin melaporkan *Absen Online Bag. Hubmitra* pada hari *${tanggalIndo(state.tanggal)}* sbb:`,"",
+    `Jumlah Personel *${isi.length}* Orang`,
+    `* Kurang :    ${isi.length-hadirHub} orang`,
+    `* Hadir    :  ${hadirHub} orang`,"",
+    "Keterangan :",
+    `- DL        :    ${hitungHub("DL")} orang`,
+    `- CUTI    :     ${hitungHub("CUTI")} orang`,
+    `- Sakit   :      ${hitungHub("SAKIT")} orang`,
+    `* BP       :     ${hitungHub("BP")} orang`,"",
+    "Demikian,","UMP.","",
     "*LAPORAN KEKUATAN & KONDISI KESEHATAN PERSONEL BAGIAN HUBMITRA BIRO INFORMASI PERTAHANAN SETJEN KEMHAN:*","",
     `I. Hari, Tgl: ${tanggalIndo(state.tanggal)}`,
     `II. Jumlah Personel: ${isi.length} Orang.`,"III. Keterangan:",""];
