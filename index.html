@@ -492,6 +492,7 @@ function namaGrupBerita(x){
   try{
     const host=new URL(x.url).hostname;
     const utama=domainUtama(host);
+    if(utama.split(".")[0].includes("detik"))return "Detik";
     for(const k in MEDIA_NAME){if(utama===k||host===k||host.endsWith("."+k))return MEDIA_NAME[k];}
     const label=utama.split(".")[0];
     if(label)return label.charAt(0).toUpperCase()+label.slice(1);
