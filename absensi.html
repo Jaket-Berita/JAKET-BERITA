@@ -131,13 +131,14 @@ function render(){
     bagian.map(b=>{const isi=state.personel.filter(p=>(p.bagian||"Tanpa Bagian")===b);return `<button type="button" class="chip${filterBagian===b?" on":""}" data-bagian="${esc(b)}">${esc(b)} (${isi.filter(p=>p.ket==="HADIR").length}/${isi.length})</button>`;}).join("");
   document.querySelectorAll("[data-bagian]").forEach(c=>c.onclick=()=>{filterBagian=c.dataset.bagian;render();});
   const q=$("cari").value.trim().toLowerCase();
-  const tampil=state.personel.map((p,i)=>({...p,i})).filter(p=>
+  const tampil=state.personel.map((p,i)=>({...p,i}))
+    .sort((a,b)=>(Number(a.urutan)||a.i+1)-(Number(b.urutan)||b.i+1)).filter(p=>
     (!filterBagian||(p.bagian||"Tanpa Bagian")===filterBagian)&&
     (!filterStatus||(filterStatus==="hadir")===!!p.ket==="HADIR")&&
     (!q||(p.nama+" "+(p.bagian||"")).toLowerCase().includes(q)));
   $("daftar").innerHTML=tampil.length?tampil.map(p=>`
     <div class="person" data-toggle="${p.i}" role="button" tabindex="0">
-      <div class="num">${p.i+1}</div>
+      <div class="num">${p.urutan||p.i+1}</div>
       <div><div class="nama">${esc(p.nama)}</div><div class="bagian">${esc(p.bagian||"Tanpa Bagian")}${p.posisi?" · "+esc(p.posisi):""}</div></div>
       <button type="button" class="secondary" data-edit="${p.i}" style="flex:none">✏️ Edit</button>
       <select data-ket="${p.i}" style="width:auto;flex:none" aria-label="Keterangan">${Object.entries(KET_LABEL).map(([k,v])=>`<option value="${k}"${p.ket===k?" selected":""}>${v}</option>`).join("")}</select>
@@ -149,9 +150,12 @@ function render(){
     const nama=prompt("Edit nama personel:",p.nama);if(nama===null)return;
     const bagian=prompt("Edit bagian/posisi (contoh: A. Bag. Opini):",p.bagian||"");if(bagian===null)return;
     const posisi=prompt("Edit posisi/jabatan (boleh kosong):",p.posisi||"");if(posisi===null)return;
+    const urutan=prompt("Edit nomor urut di absensi (contoh: 1 untuk paling atas):",p.urutan||(+b.dataset.edit+1));if(urutan===null)return;
     if(nama.trim())p.nama=nama.trim();
     if(bagian.trim())p.bagian=bagian.trim();
-    p.posisi=posisi.trim();simpan();render();};});
+    p.posisi=posisi.trim();
+    const n=parseInt(urutan,10);if(n>0)p.urutan=n;
+    simpan();render();};});
   document.querySelectorAll("[data-toggle]").forEach(el=>el.onclick=()=>{
     const p=state.personel[+el.dataset.toggle];p.ket=p.ket==="HADIR"?"DD":"HADIR";simpan();render();});
   $("riwayatList").innerHTML=state.riwayat.length?state.riwayat.map((r,i)=>`
