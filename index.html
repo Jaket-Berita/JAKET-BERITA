@@ -1149,6 +1149,10 @@ function tampilkanApp(pengguna,viaToken){
     ?"Masuk dengan token API (cadangan)"
     :`Masuk sebagai ${penggunaLogin.nama||penggunaLogin.username} (${penggunaLogin.username} • ${penggunaLogin.peran})`;
   $("btnGantiSandiSaya").hidden=modeToken;
+  if(window.__formatDariTautan){
+    const f=window.__formatDariTautan;window.__formatDariTautan="";
+    if(f==="online"||f==="pagi")setTimeout(()=>otomatisGabung(),600);
+  }
 }
 function tampilkanGanti(wajib){
   sembunyikanSemuaBagian();
@@ -1274,6 +1278,12 @@ $("btnBatalReset").onclick=()=>{tokenReset="";tampilkanLogin();};
   let tokenDariTautan="",resetDariTautan="",perangkatDariTautan="";
   try{
     const h=new URLSearchParams(location.hash.replace(/^#/,""));
+    const q=new URLSearchParams(location.search);
+    const formatDariTautan=q.get("format")||h.get("format")||"";
+    if(["sore","whatsapp","online","pagi"].includes(formatDariTautan)){
+      $("format").value=formatDariTautan;
+      window.__formatDariTautan=formatDariTautan;
+    }
     tokenDariTautan=h.get("token")||"";
     resetDariTautan=h.get("reset")||"";
     perangkatDariTautan=h.get("perangkat")||"";
