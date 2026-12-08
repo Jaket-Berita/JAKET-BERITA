@@ -156,6 +156,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
       <select id="format">
         <option value="sore">Laporan sore media online 08.00–18.00 (Karo Infohan)</option>
         <option value="whatsapp" selected>Laporan WhatsApp 06.00–21.00 (gabungan)</option>
+        <option value="online">Laporan Online 08.00–21.00 (gabungan berita online + TV)</option>
         <option value="pagi">Laporan pagi gabungan 08.00–06.00 esoknya (Kabag Opini)</option>
       </select></div>
     <div><label for="tglMulai">Tanggal mulai</label><input type="date" id="tglMulai"></div>
@@ -508,12 +509,12 @@ Selamat sore,
 mohon izin melaporkan hasil Monitoring Berita Media Online Kemhan - TNI, ${perBebas||`hari ${mulai}, pukul 08.00 s.d 18.00 WIB`}, sbb :
 `;
     r+=issueBlocks()+socialBlock();
-  }else if(f==="whatsapp"){
+  }else if(f==="whatsapp"||f==="online"){
     r=`Kepada Yth.
 Kabag Opini Biro Infohan Setjen Kemhan
 
 Selamat malam,
-izin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI, ${perBebas||`hari ${mulai} pukul 06.00 WIB s.d. pukul 21.00 WIB`}, sbb:
+izin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI, ${perBebas||`hari ${mulai} pukul ${f==="online"?"08.00":"06.00"} WIB s.d. pukul 21.00 WIB`}, sbb:
 `;
     r+=tvBlock()+`
 *II. Media Online*
@@ -675,10 +676,12 @@ function judulPeriodeLaporan(){
   const f=$("format").value,bebas=rentangBebas();
   const judul={sore:"Laporan Monitoring Berita Media Online Kemhan - TNI",
     whatsapp:"Laporan Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI",
+    online:"Laporan Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI",
     pagi:"Laporan Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI"}[f];
   const periode=bebas?`${fmtDateTimeLocal(bebas.mulai)} WIB s.d. ${fmtDateTimeLocal(bebas.selesai)} WIB`
     :f==="sore"?`${fmtDate($("tglMulai").value)}, pukul 08.00 s.d. 18.00 WIB`
     :f==="whatsapp"?`${fmtDate($("tglMulai").value)}, pukul 06.00 s.d. 21.00 WIB`
+    :f==="online"?`${fmtDate($("tglMulai").value)}, pukul 08.00 s.d. 21.00 WIB`
     :`${fmtDate($("tglMulai").value)}, pukul 08.00 WIB s.d. ${fmtDate($("tglSelesai").value)}, pukul 06.00 WIB`;
   return{judul,periode};
 }
@@ -1014,7 +1017,7 @@ $("simpanDb").onclick=async()=>{
   try{
     if(!$("preview").value)generate();
     const f=$("format").value,bebas=rentangBebas();
-    const jenis={sore:"Laporan sore media online 08.00-18.00",whatsapp:"Laporan WhatsApp 06.00-21.00",pagi:"Laporan pagi gabungan 08.00-06.00"}[f];
+    const jenis={sore:"Laporan sore media online 08.00-18.00",whatsapp:"Laporan WhatsApp 06.00-21.00",online:"Laporan Online 08.00-21.00 gabungan berita online + TV",pagi:"Laporan pagi gabungan 08.00-06.00"}[f];
     await apiPost({action:"simpanLaporan",jenis_laporan:jenis,
       periode_mulai_wib:bebas?bebas.mulai.replace("T"," ")+":00":$("tglMulai").value,
       periode_selesai_wib:bebas?bebas.selesai.replace("T"," ")+":00":$("tglSelesai").value,
@@ -1277,9 +1280,9 @@ const BASIS_TANYA=[
  {kata:["judul berita","buat judul","membuat judul","mengubah judul","edit judul","ganti judul","kelompok isu","nama isu","kemhan - tni","menhan ke wamena"],
   jawab:"Judul dan kelompok isu bisa dibuat/diubah langsung di aplikasi:\n1. Masukkan beritanya dulu, dari Database Berita (centang lalu \u201cMasukkan tercentang ke laporan\u201d) atau tempel tautan di bagian 4.\n2. Di daftar berita bagian 4, tiap berita ada kolom \u201cJudul berita\u201d dan \u201cKelompok isu\u201d. Tinggal ketik judulnya, misalnya kelompok isunya \u201cKemhan - TNI\u201d dan judulnya \u201cMenhan ke Wamena\u201d.\n3. Perubahan tersimpan otomatis dan langsung dipakai saat klik \u201cBuat laporan\u201d: berita dikelompokkan menurut kelompok isunya, dan judulnya ikut jadi kandidat Berita menonjol di bagian 7.\nTips membuat judul: singkat, sebut siapa dan kegiatannya, misalnya \u201cMenhan ke Wamena\u201d, \u201cWamenhan Terima Dubes Jerman\u201d, atau \u201cPanglima TNI Pimpin Sertijab\u201d."},
  {kata:["jam bebas","jam tertentu","periode bebas","tanggal dan jam","pimpinan minta"],
-  jawab:"Selain preset, jamnya bisa dipilih bebas kok. Di bagian 1 Data laporan ada kolom tanggal dan jam mulai serta selesai. Isi keduanya, maka filter berita di Database Berita dan periode pada kepala laporan mengikuti rentang itu. Bila dikosongkan lagi (ada tombol kosongkan), laporan kembali ke preset: sore 08.00\u201318.00, WhatsApp 06.00\u201321.00, atau pagi 08.00\u201306.00 esoknya."},
+  jawab:"Selain preset, jamnya bisa dipilih bebas kok. Di bagian 1 Data laporan ada kolom tanggal dan jam mulai serta selesai. Isi keduanya, maka filter berita di Database Berita dan periode pada kepala laporan mengikuti rentang itu. Bila dikosongkan lagi (ada tombol kosongkan), laporan kembali ke preset: sore 08.00\u201318.00, WhatsApp 06.00\u201321.00, Online 08.00\u201321.00 gabungan berita online + TV, atau pagi 08.00\u201306.00 esoknya."},
  {kata:["preset","format laporan","laporan sore","laporan pagi","laporan whatsapp"],
-  jawab:"Ada tiga format laporan di bagian 1:\n\u2022 Sore 08.00\u201318.00 khusus Media Online ke Karo Infohan.\n\u2022 WhatsApp 06.00\u201321.00.\n\u2022 Pagi gabungan 08.00\u201306.00 esoknya ke Kabag Opini, lengkap TV, online, dan e-paper.\nDi luar itu bisa pakai jam bebas sesuai permintaan pimpinan."},
+  jawab:"Ada empat format laporan di bagian 1:\n\u2022 Sore 08.00\u201318.00 khusus Media Online ke Karo Infohan.\n\u2022 WhatsApp 06.00\u201321.00 gabungan.\n\u2022 Online 08.00\u201321.00 gabungan berita online tersimpan + berita TV ke Kabag Opini.\n\u2022 Pagi gabungan 08.00\u201306.00 esoknya ke Kabag Opini, lengkap TV, online, dan e-paper.\nDi luar itu bisa pakai jam bebas sesuai permintaan pimpinan."},
  {kata:["lupa kata sandi","lupa password","reset kata sandi","reset password","kata sandi lupa"],
   jawab:"Klik \u201cLupa kata sandi?\u201d di layar login, isi username atau email akunnya, lalu kirim. Tautan reset akan masuk ke email dan berlaku 1 jam; klik tautan itu untuk membuat kata sandi baru. Cek juga folder spam ya. Bila emailnya tidak bisa diakses, hubungi Administrator untuk meresetkan."},
  {kata:["login","masuk aplikasi","tidak bisa masuk","gagal masuk","akun petugas"],

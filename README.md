@@ -8,9 +8,10 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
 ## Fitur
 
 - Jam WIB berjalan dan jadwal piket 06.00–08.00 esok harinya.
-- Tiga format laporan:
+- Empat format laporan:
   - Sore 08.00–18.00 khusus media online ke Karo Infohan.
   - WhatsApp 06.00–21.00 gabungan elektronik/online/e-paper.
+  - Online 08.00–21.00 gabungan berita online tersimpan + berita TV (ke Kabag Opini, lengkap elektronik/online/e-paper).
   - Pagi gabungan 08.00–06.00 esoknya ke Kabag Opini.
 - Nama Pawas dan petugas piket **diinput manual**, tidak diisi dari
   contoh.
