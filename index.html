@@ -196,6 +196,7 @@ a{color:#fff}a:visited{color:#fff}
     <button id="muatDb" type="button">Muat berita dari database</button>
     <button id="pilihSemuaDb" type="button" class="secondary">Centang semua yang tampil</button>
     <button id="masukkanDb" type="button" class="green">Masukkan tercentang ke laporan</button>
+    <button id="tampilkanDbLagi" type="button" class="secondary">Tampilkan lagi berita tersembunyi</button>
   </div>
   <div style="height:12px"></div>
   <div class="grid">
@@ -789,6 +790,7 @@ $("chips").innerHTML=KEYWORDS.map(k=>`<a class="chip" target="_blank" rel="noope
   `<a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("Kemhan TNI berita hari ini")}">▶️ Youtube Kemhan/TNI</a>`;
 // ===== Database Berita (Google Spreadsheet via Apps Script) =====
 let dbItems=[];
+let dbHidden=new Set(JSON.parse(localStorage.getItem("jaketDbHidden")||"[]"));
 function rentangBebas(){
   const a=$("bebasMulai").value,b=$("bebasSelesai").value;
   return (a&&b)?{mulai:a,selesai:b}:null;
@@ -863,8 +865,9 @@ function kategoriDbKeApp(k){
 }
 function dbTampil(){
   const q=$("dbCari").value.trim().toLowerCase();
-  if(!q)return dbItems;
-  return dbItems.filter(x=>[x.judul,x.media,x.kata_kunci,x.kelompok_isu,x.domain]
+  const dasar=dbItems.filter(x=>!dbHidden.has(x.id));
+  if(!q)return dasar;
+  return dasar.filter(x=>[x.judul,x.media,x.kata_kunci,x.kelompok_isu,x.domain]
     .join(" ").toLowerCase().includes(q));
 }
 function perbaruiDaftarJudul(){
@@ -879,7 +882,7 @@ function renderDb(){
   perbaruiDaftarJudul();
   const list=dbTampil();
   $("dbInfo").textContent=dbItems.length?
-    `Menampilkan ${list.length} dari ${dbItems.length} berita database. Centang berita, lalu masukkan ke Judul Berita tujuan, atau atur kelompok isu/status/menonjol per berita.`:
+    `Menampilkan ${list.length} dari ${dbItems.length} berita database${dbHidden.size?` (${dbHidden.size} tersembunyi karena sudah masuk laporan)`:""}. Centang berita, lalu masukkan ke Judul Berita tujuan; berita yang masuk laporan otomatis tersembunyi dan tersusun sesuai Judul Berita yang dipilih.`:
     "Tidak ada berita database yang cocok dengan filter.";
   $("dbList").innerHTML=list.length?list.map(x=>`
   <div class="dbitem">
@@ -981,6 +984,7 @@ async function masukkanKeJudulBerita(){
   }catch(e){notice("Gagal memasukkan ke Judul Berita: "+e.message);}
 }
 $("masukkanKeJudul").onclick=masukkanKeJudulBerita;
+$("tampilkanDbLagi").onclick=()=>{dbHidden.clear();localStorage.removeItem("jaketDbHidden");renderDb();notice("Semua berita database ditampilkan lagi.");};
 $("judulBeritaDb").addEventListener("keydown",e=>{if(e.key==="Enter")masukkanKeJudulBerita();});
 async function pendekkanTautan(items){
   const panjang=items.filter(x=>x.url&&x.url.includes("news.google.com"));
@@ -1014,8 +1018,10 @@ async function masukkanDbKeLaporan(){
   const menonjol=dipilih.filter(x=>x.menonjol)
     .sort((a,b)=>priorityScore(b.judul)-priorityScore(a.judul))[0];
   if(menonjol)$("menonjol").value=menonjol.judul;
-  save();render();generate();
-  notice(`${added} berita database masuk ke penyusun laporan${dup?`, ${dup} duplikat (judul, media, dan tautan sama) dilewati`:""}.`);
+  dipilih.forEach(x=>dbHidden.add(x.id));
+  localStorage.setItem("jaketDbHidden",JSON.stringify([...dbHidden]));
+  save();render();generate();renderDb();
+  notice(`${added} berita masuk laporan dan otomatis tersembunyi dari daftar, tersusun sesuai Judul Berita yang dipilih${dup?`; ${dup} duplikat dilewati`:""}.`);
 }
 
 // ===== Database TV (hasil pengambilan terjadwal Vidio + YouTube) =====
