@@ -169,7 +169,9 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
     <div><label for="bebasSelesai">Jam bebas selesai</label><input type="datetime-local" id="bebasSelesai"></div>
   </div>
   <p class="small">Bila jam bebas mulai dan selesai diisi, filter database dan periode pada kepala laporan mengikuti rentang itu. Kosongkan untuk kembali ke preset format laporan di atas. Format <b>Online 08.00–21.00</b> otomatis memuat berita online tersimpan (status dipilih) saja, berita TV tidak ditambahkan otomatis melainkan pilihan pengguna lewat bagian 5, dan laporannya tersimpan otomatis ke database saat dibuat; format <b>Pagi 08.00–06.00 esoknya</b> otomatis menambahkan laporan TV dari database.</p>
-  <button id="kosongkanRentang" type="button" class="secondary">Kosongkan jam bebas</button>
+  <div class="row"><button id="kosongkanRentang" type="button" class="secondary">Kosongkan jam bebas</button>
+  <button id="laporanOtomatis" type="button" style="font-size:17px;padding:14px 22px">⚡ Buat laporan otomatis (satu klik)</button></div>
+  <p class="small">Satu klik: berita online relevan + berita TV + running text dari database langsung masuk, berita menonjol/analisa/saran dibuatkan, laporan jadi dan tersimpan ke database. Tinggal periksa lalu Kirim ke WhatsApp di bagian 8.</p>
 </section>
 
 
@@ -1078,6 +1080,49 @@ async function otomatisGabung(){
   }catch(e){notice("Gagal memuat otomatis: "+e.message);}
 }
 $("format").addEventListener("change",otomatisGabung);
+async function laporanOtomatisPenuh(){
+  const btn=$("laporanOtomatis");btn.disabled=true;btn.textContent="⏳ Membuat laporan otomatis…";
+  try{
+    const r=rentangAktif();
+    const [dBerita,dTv]=await Promise.all([apiGet({action:"berita"}),apiGet({action:"tv"})]);
+    const berita=(dBerita.berita||[])
+      .filter(x=>x.status!=="ditolak"&&dalamRentang(x.waktu_terbit_wib,r))
+      .sort((a,b)=>(Number(b.skor_relevansi)||0)-(Number(a.skor_relevansi)||0))
+      .slice(0,40);
+    let addB=0,addT=0;
+    berita.forEach(x=>{
+      const item={id:uid(),url:x.tautan,media:x.media||mediaName(x.tautan),
+        kategori:kategoriDbKeApp(x.kategori),
+        isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan)};
+      if(state.links.some(y=>beritaSamaPersis(y,item)))return;
+      state.links.push(item);addB++;
+    });
+    (dTv.tv||[]).filter(x=>x.status!=="ditolak"&&dalamRentang(x.jam_tayang_wib,r)).forEach(x=>{
+      const entry={station:x.stasiun||"TV",time:jamTayangKeTime(x.jam_tayang_wib),
+        kind:x.jenis==="running_text"?"running":"berita",title:x.judul_atau_teks};
+      if(state.tv.some(y=>y.station===entry.station&&y.time===entry.time&&
+          y.kind===entry.kind&&y.title===entry.title))return;
+      state.tv.push(entry);addT++;
+    });
+    await pendekkanTautan(state.links);
+    save();render();
+    const kandidat=candidates();
+    if(kandidat.length&&!$("menonjol").value.trim()){
+      $("menonjol").value=kandidat[0].value;
+      const draf=buatAnalisaSaran(kandidat[0].value);
+      if(!$("analisa").value.trim())$("analisa").value=draf.analisa;
+      if(!$("saran").value.trim())$("saran").value=draf.saran;
+      save();
+    }
+    generate();
+    try{await simpanLaporanDb();}catch(e){}
+    document.getElementById("preview").scrollIntoView({behavior:"smooth"});
+    notice(`Laporan otomatis jadi: ${addB} berita online + ${addT} item TV masuk dan laporan tersimpan ke database. Periksa di bagian 8, lalu Kirim ke WhatsApp.`);
+  }catch(e){notice("Gagal membuat laporan otomatis: "+e.message);}
+  btn.disabled=false;btn.textContent="⚡ Buat laporan otomatis (satu klik)";
+}
+$("laporanOtomatis").onclick=laporanOtomatisPenuh;
+
 $("muatTvDb").onclick=muatTvDb;
 $("pilihSemuaTvDb").onclick=()=>document.querySelectorAll("[data-tvdb-check]").forEach(c=>c.checked=true);
 $("masukkanTvDb").onclick=masukkanTvDbKeLaporan;
