@@ -172,6 +172,7 @@ function render(){
       <div class="num">${p.nomorBagian}</div>
       <div><div class="nama">${esc(p.nama)}</div><div class="bagian">${esc(p.bagian||"Tanpa Bagian")}${p.posisi?" · "+esc(p.posisi):""}</div></div>
       <button type="button" class="secondary" data-edit="${p.i}" style="flex:none">✏️ Edit</button>
+      <button type="button" class="secondary" data-hapus="${p.i}" style="flex:none">🗑️ Hapus</button>
       <select data-ket="${p.i}" style="width:auto;flex:none" aria-label="Keterangan">${Object.entries(KET_LABEL).map(([k,v])=>`<option value="${k}"${p.ket===k?" selected":""}>${v}</option>`).join("")}</select>
     </div>`).join(""):'<p class="meta">Belum ada personel. Tambahkan atau impor daftar personel di bawah.</p>';
   document.querySelectorAll("[data-ket]").forEach(sel=>{sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{
@@ -187,6 +188,11 @@ function render(){
     p.posisi=posisi.trim();
     const n=parseInt(urutan,10);if(n>0)p.urutan=n;
     simpan();render();};});
+  document.querySelectorAll("[data-hapus]").forEach(b=>{b.onclick=e=>{e.stopPropagation();
+    const p=state.personel[+b.dataset.hapus];
+    if(!confirm("Hapus personel "+p.nama+" dari absensi?"))return;
+    state.personel.splice(+b.dataset.hapus,1);simpan();render();
+    notice(p.nama+" dihapus dari absensi.");};});
   document.querySelectorAll("[data-toggle]").forEach(el=>el.onclick=()=>{
     const p=state.personel[+el.dataset.toggle];p.ket=p.ket==="HADIR"?"DD":"HADIR";simpan();render();});
   $("riwayatList").innerHTML=state.riwayat.length?state.riwayat.map((r,i)=>`
