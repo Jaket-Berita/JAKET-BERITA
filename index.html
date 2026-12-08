@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jaket-Berita — Piket Online</title>
 <style>
-:root{--bg:#3d0a14;--panel:#641624;--panel2:#7a1c2c;--line:#b04a5a;--text:#fff8f5;--muted:#f3cdc2;--gold:#d4a72c;--green:#2fbf71;--red:#e5534b;--blue:#3b82f6}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#57101d,#7d1626 55%,#3d0a14);color:var(--text)}
-header{padding:22px 18px 14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-bottom:3px solid var(--gold);background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%),radial-gradient(900px 340px at 18% 0%,#d63a4f,transparent 65%),linear-gradient(180deg,#a32438,#641624)}
+:root{--bg:#f3e2df;--panel:#fff8f5;--panel2:#f6e3de;--line:#d9a7ad;--text:#4a1f28;--muted:#7d4a54;--gold:#c99a3c;--green:#2fbf71;--red:#e5534b;--blue:#3b82f6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#f7e8e5,#c98a94 55%,#f3e2df);color:var(--text)}
+header{padding:22px 18px 14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-bottom:3px solid var(--gold);background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%),radial-gradient(900px 340px at 18% 0%,#e3b3ba,transparent 65%),linear-gradient(180deg,#d9a7ad,#fff8f5)}
 h1{margin:0;font-size:30px;letter-spacing:.5px}h1 span{color:var(--gold)}
 .sub{color:var(--muted);margin-top:6px;max-width:900px;line-height:1.5}
 .logo{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(0,0,0,.55))}
 .headtext{flex:1;min-width:260px}
-.clock{margin-top:10px;font-weight:700;color:#ffe08a}
+.clock{margin-top:10px;font-weight:700;color:#8a5a12}
 main{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:16px}
 section{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 42%),var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14);border:1px solid var(--line);border-radius:14px;padding:16px}
 h2{margin:0 0 12px;font-size:19px}h2 small{color:var(--muted);font-weight:400;font-size:13px}
@@ -20,13 +20,13 @@ h2{margin:0 0 12px;font-size:19px}h2 small{color:var(--muted);font-weight:400;fo
 label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
 input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px;font:inherit}
 textarea{min-height:96px;resize:vertical}textarea#preview{min-height:420px;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.55}
-button{background:linear-gradient(180deg,#f2c14e,var(--gold) 55%,#b9821d);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.3);color:#1a1405;border:0;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}
-button.secondary{background:linear-gradient(180deg,#c62b42,#7d1626);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.3);color:var(--text)}button.green{background:var(--green);color:#04150b}button.danger{background:var(--red);color:#fff}
+button{background:linear-gradient(180deg,#e5c878,var(--gold) 55%,#b98a34);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.3);color:#1a1405;border:0;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}
+button.secondary{background:linear-gradient(180deg,#cf8f9a,#c98a94);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.3);color:var(--text)}button.green{background:var(--green);color:#04150b}button.danger{background:var(--red);color:#fff}
 button:hover{filter:brightness(1.08)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1}.row button{flex:0 0 auto}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:linear-gradient(180deg,#c62b42,#7d1626);color:var(--text);text-decoration:none;padding:8px 11px;border-radius:999px;font-size:13px;border:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:linear-gradient(180deg,#cf8f9a,#c98a94);color:var(--text);text-decoration:none;padding:8px 11px;border-radius:999px;font-size:13px;border:1px solid var(--line)}
 .item{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
-.item .grow{flex:1;min-width:0}.item a{color:#ffd0c7;word-break:break-all}.meta{color:var(--muted);font-size:12px;margin-top:3px}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#93303f;font-size:11px;margin-right:5px}.badge.nasional{background:#14532d}.badge.amatir{background:#713f12}.badge.sosial{background:#4c1d95}
+.item .grow{flex:1;min-width:0}.item a{color:#8a2f42;word-break:break-all}.meta{color:var(--muted);font-size:12px;margin-top:3px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#e8c3c8;font-size:11px;margin-right:5px}.badge.nasional{background:#bfe3cf;color:#14532d}.badge.amatir{background:#f3dfae;color:#713f12}.badge.sosial{background:#ddd0f5;color:#4c1d95}
 .empty{color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:12px;margin-top:8px}
 .notice{position:fixed;left:14px;right:14px;bottom:16px;z-index:999;background:#172a1c;border:1px solid #37b26d;color:#d8ffe4;border-radius:12px;padding:13px 15px;display:none;box-shadow:0 8px 28px rgba(0,0,0,.45);font-weight:700}
 
@@ -38,24 +38,24 @@ button:hover{filter:brightness(1.08)}.row{display:flex;gap:10px;flex-wrap:wrap;a
 footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 [hidden]{display:none!important}
 .userbar{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.userbar .userinfo{font-weight:700;color:#ffe08a}
+.userbar .userinfo{font-weight:700;color:#8a5a12}
 .userbar button{padding:8px 12px}
 
 /* ===== Tanya Dek M ===== */
 #btnTanyaFloat{position:fixed;right:16px;bottom:16px;z-index:60;border-radius:999px;padding:13px 18px;font-size:15px}
 #panelTanya{position:fixed;right:16px;bottom:76px;z-index:61;width:min(400px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 110px));display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 42%),var(--panel);border:1px solid var(--gold);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.55);overflow:hidden}
 #panelTanya[hidden]{display:none!important}
-.tanya-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(180deg,#a32438,#641624);border-bottom:2px solid var(--gold)}
+.tanya-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(180deg,#d9a7ad,#fff8f5);border-bottom:2px solid var(--gold)}
 .tanya-head strong{flex:1;font-size:16px}
 .tanya-head button{padding:6px 11px}
 #tanyaChat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:180px}
 .gelembung{max-width:88%;padding:10px 12px;border-radius:14px;line-height:1.5;font-size:14px;white-space:pre-wrap;word-break:break-word}
 .gelembung.dekm{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px}
-.gelembung.saya{align-self:flex-end;background:linear-gradient(180deg,#f2c14e,var(--gold));color:#1a1405;border-bottom-right-radius:4px;font-weight:600}
+.gelembung.saya{align-self:flex-end;background:linear-gradient(180deg,#e5c878,var(--gold));color:#1a1405;border-bottom-right-radius:4px;font-weight:600}
 .gelembung .siapa{display:block;font-size:11px;font-weight:800;opacity:.75;margin-bottom:3px}
 .gelembung button{margin-top:8px;padding:8px 12px}
 .tanya-cepat{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 10px}
-.tanya-cepat button{background:linear-gradient(180deg,#c62b42,#7d1626);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;box-shadow:none}
+.tanya-cepat button{background:linear-gradient(180deg,#cf8f9a,#c98a94);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;box-shadow:none}
 .tanya-kirim{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:rgba(0,0,0,.18)}
 .tanya-kirim input{flex:1}
 .tanya-kirim button{flex:0 0 auto}
@@ -74,7 +74,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   <div class="sub">Jadwal piket: pukul 06.00 sampai 08.00 esok harinya.</div>
   <div class="userbar" id="userBar" hidden>
     <span class="userinfo" id="userInfo"></span>
-    <a id="linkKelolaAkun" href="admin.html" hidden style="background:linear-gradient(180deg,#f2c14e,var(--gold) 55%,#b9821d);color:#1a1405;border-radius:9px;padding:8px 12px;font-weight:800;text-decoration:none">Kelola akun</a>
+    <a id="linkKelolaAkun" href="admin.html" hidden style="background:linear-gradient(180deg,#e5c878,var(--gold) 55%,#b98a34);color:#1a1405;border-radius:9px;padding:8px 12px;font-weight:800;text-decoration:none">Kelola akun</a>
     <button id="btnPetunjuk" type="button" class="secondary">📖 Petunjuk</button>
     <a href="absensi.html" style="background:linear-gradient(180deg,#2e9e63,#177245);color:#fff;border-radius:9px;padding:8px 12px;font-weight:800;text-decoration:none">📋 Absensi Apel Pagi</a>
     <button id="btnTanyaDekM" type="button">💬 Tanya Dek M</button>
@@ -334,7 +334,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 
 <div id="modalPetunjuk" hidden style="position:fixed;inset:0;z-index:1000;background:rgba(20,5,8,.72);padding:14px">
   <div style="background:#fff;border-radius:16px;max-width:860px;margin:0 auto;height:100%;display:flex;flex-direction:column;overflow:hidden">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(160deg,#9b1b2e,#7a1220);color:#fff">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(160deg,#cf8f9a,#c98a94);color:#fff">
       <strong>📖 Petunjuk Penggunaan Aplikasi</strong>
       <button id="tutupPetunjuk" type="button" class="secondary">Tutup ✕</button>
     </div>
@@ -626,14 +626,14 @@ $("buatInfografis").onclick=()=>{
   const c=document.createElement("canvas");c.width=1080;c.height=1350;
   const x=c.getContext("2d");
   const grad=x.createLinearGradient(0,0,0,1350);
-  grad.addColorStop(0,"#9b1b2e");grad.addColorStop(1,"#5d0d18");
+  grad.addColorStop(0,"#cf8f9a");grad.addColorStop(1,"#5d0d18");
   x.fillStyle=grad;x.fillRect(0,0,1080,1350);
-  x.fillStyle="#d9a441";x.fillRect(0,0,1080,14);x.fillRect(0,1336,1080,14);
+  x.fillStyle="#d9b36a";x.fillRect(0,0,1080,14);x.fillRect(0,1336,1080,14);
   x.fillStyle="#fff";x.font="800 54px system-ui,sans-serif";
   x.fillText("🧥 JAKET-BERITA",60,105);
-  x.font="700 34px system-ui,sans-serif";x.fillStyle="#ffd9a8";
+  x.font="700 34px system-ui,sans-serif";x.fillStyle="#8a5a12";
   x.fillText("Monitoring Berita Kemhan/TNI",60,155);
-  x.font="400 30px system-ui,sans-serif";x.fillStyle="#ffe9e4";
+  x.font="400 30px system-ui,sans-serif";x.fillStyle="#fff3f0";
   x.fillText(new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),60,205);
   const kat={nasional:0,amatir:0,sosial:0};
   state.links.forEach(l=>{if(kat[l.kategori]!==undefined)kat[l.kategori]++;});
@@ -642,25 +642,25 @@ $("buatInfografis").onclick=()=>{
     const bx=60+i*245;
     x.fillStyle="rgba(255,255,255,.14)";x.beginPath();x.roundRect(bx,245,225,150,22);x.fill();
     x.fillStyle="#fff";x.font="800 64px system-ui,sans-serif";x.fillText(String(s[0]),bx+24,330);
-    x.font="600 26px system-ui,sans-serif";x.fillStyle="#ffd9a8";x.fillText(s[1],bx+24,372);
+    x.font="600 26px system-ui,sans-serif";x.fillStyle="#8a5a12";x.fillText(s[1],bx+24,372);
   });
   let y=465;
-  x.fillStyle="#d9a441";x.font="800 36px system-ui,sans-serif";
+  x.fillStyle="#d9b36a";x.font="800 36px system-ui,sans-serif";
   x.fillText("BERITA MENONJOL",60,y);y+=18;
   x.fillStyle="#fff";x.font="700 40px system-ui,sans-serif";
   y=bungkusTeks(x,$("menonjol").value.trim()||state.links[0].judul,60,y+48,960,52,3)+28;
   const groups=groupBy(state.links,l=>l.isu||"Berita Kemhan-TNI");
-  x.fillStyle="#d9a441";x.font="800 36px system-ui,sans-serif";
+  x.fillStyle="#d9b36a";x.font="800 36px system-ui,sans-serif";
   x.fillText("ISU UTAMA",60,y);y+=52;
   Object.entries(groups).slice(0,4).forEach(([isu,isi])=>{
     if(y>1180)return;
     x.fillStyle="#fff";x.font="800 34px system-ui,sans-serif";
     y=bungkusTeks(x,`${isu} (${isi.length} berita)`,60,y,960,44,2);
-    x.font="400 29px system-ui,sans-serif";x.fillStyle="#ffe9e4";
+    x.font="400 29px system-ui,sans-serif";x.fillStyle="#fff3f0";
     isi.slice(0,2).forEach(l=>{if(y<1210)y=bungkusTeks(x,`• ${l.media}: ${l.judul}`,84,y,920,38,2);});
     y+=16;
   });
-  x.fillStyle="#ffd9a8";x.font="600 27px system-ui,sans-serif";
+  x.fillStyle="#8a5a12";x.font="600 27px system-ui,sans-serif";
   x.fillText("Biro Infohan Setjen Kemhan • Piket Online",60,1295);
   const url=c.toDataURL("image/png");
   $("infografisImg").src=url;$("unduhInfografis").href=url;
@@ -697,7 +697,7 @@ $("unduhPdf").onclick=()=>{
 @page{size:A4;margin:18mm}body{font-family:Georgia,"Times New Roman",serif;color:#111;line-height:1.55}
 h1{font-size:17px;text-align:center;margin:0 0 4px}.periode{text-align:center;color:#444;margin:0 0 18px}
 pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13px;margin:0}
-.petunjuk{background:#fff7e0;border:1px solid #d4a72c;border-radius:8px;padding:10px 12px;font-family:system-ui,sans-serif;font-size:13px;margin-bottom:16px}
+.petunjuk{background:#fff7e0;border:1px solid #c99a3c;border-radius:8px;padding:10px 12px;font-family:system-ui,sans-serif;font-size:13px;margin-bottom:16px}
 @media print{.petunjuk{display:none}}
 </style></head><body>
 <div class="petunjuk">Untuk menyimpan sebagai PDF: pada jendela cetak pilih tujuan <strong>Simpan sebagai PDF</strong> (di HP: Bagikan/Cetak lalu Simpan ke berkas).</div>

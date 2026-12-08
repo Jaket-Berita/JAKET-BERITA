@@ -5,31 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Absensi Apel Pagi — Jaket-Berita</title>
 <style>
-:root{--maroon:#7a1220;--maroon2:#9b1b2e;--gold:#d9a441;--bg:#f7f2ee;--card:#fff;--ink:#241114;--muted:#7a6568;--green:#177245;--red:#b3261e}
+:root{--maroon:#c98a94;--maroon2:#cf8f9a;--gold:#d9b36a;--bg:#f7f2ee;--card:#fff;--ink:#241114;--muted:#7a6568;--green:#177245;--red:#b3261e}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:linear-gradient(160deg,var(--maroon2),var(--maroon));color:#fff;padding:18px 16px 22px}
 header h1{margin:0;font-size:1.45rem}header p{margin:4px 0 0;opacity:.88}
 main{max-width:860px;margin:0 auto;padding:14px 14px 90px}
-.card{background:var(--card);border:1px solid #ead9d5;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 10px rgba(90,10,20,.06)}
+.card{background:var(--card);border:1px solid #5b323c;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 10px rgba(90,10,20,.06)}
 .satuan{display:inline-block;background:rgba(217,164,65,.2);border:1px solid var(--gold);color:#7a5510;border-radius:10px;padding:6px 10px;font-weight:800;letter-spacing:.04em}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .stat{border-radius:14px;padding:12px;color:#fff}.stat b{font-size:1.7rem;display:block}
 .stat.total{background:#5b4a4d}.stat.hadir{background:var(--green)}.stat.tidak{background:var(--red)}
 .bar{height:10px;border-radius:99px;background:#e8c9c4;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:#37b26d;width:0}
-label{display:block;font-weight:700;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #d8c3bd;border-radius:11px;font:inherit;background:#fff}
+label{display:block;font-weight:700;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #8a5a63;border-radius:11px;font:inherit;background:#fff}
 button{font:inherit;font-weight:800;border:0;border-radius:11px;padding:11px 14px;background:linear-gradient(180deg,var(--maroon2),var(--maroon));color:#fff;cursor:pointer}
 button.secondary{background:#efe2dc;color:var(--maroon)}button.green{background:var(--green)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.chip{white-space:nowrap;background:#fff;color:var(--ink);border:1px solid #d8c3bd}.chip.on{background:#f6dfae;color:#5c4300}
-.person{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #ead9d5;border-radius:14px;padding:11px;margin:8px 0;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.chip{white-space:nowrap;background:#fff;color:var(--ink);border:1px solid #8a5a63}.chip.on{background:#f6dfae;color:#5c4300}
+.person{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #5b323c;border-radius:14px;padding:11px;margin:8px 0;cursor:pointer}
 .num{width:34px;height:34px;border-radius:50%;background:#e6f3ec;display:grid;place-items:center;font-weight:800;flex:none}
 .person .nama{font-weight:700}.person .bagian{color:var(--muted);font-size:.9rem}
 .badge{margin-left:auto;flex:none;border-radius:99px;padding:6px 11px;font-weight:800}.badge.hadir{background:#dff2e6;color:var(--green)}.badge.tidak{background:#f9e0de;color:var(--red)}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ead9d5;display:flex}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #5b323c;display:flex}
 nav button{flex:1;background:none;color:var(--muted);border-radius:0;padding:13px 4px}nav button.on{color:var(--maroon)}
 .hidden{display:none}.meta{color:var(--muted);font-size:.92rem}
 #notice{position:fixed;left:14px;right:14px;bottom:70px;background:#2b1418;color:#fff;border-radius:12px;padding:12px;display:none;z-index:5}
-a.back{color:#ffd9a8;font-weight:800;text-decoration:none}
+a.back{color:#8a5a12;font-weight:800;text-decoration:none}
 </style>
 </head>
 <body>
@@ -146,7 +146,7 @@ function render(){
   document.querySelectorAll("[data-toggle]").forEach(el=>el.onclick=()=>{
     const p=state.personel[+el.dataset.toggle];p.ket=p.ket==="HADIR"?"DD":"HADIR";simpan();render();});
   $("riwayatList").innerHTML=state.riwayat.length?state.riwayat.map((r,i)=>`
-    <div style="border-top:1px solid #ead9d5;padding:10px 0"><strong>${esc(tanggalIndo(r.tanggal))}</strong>
+    <div style="border-top:1px solid #5b323c;padding:10px 0"><strong>${esc(tanggalIndo(r.tanggal))}</strong>
     <div class="meta">Total ${r.total} · Hadir ${r.hadir} · Tidak hadir ${r.total-r.hadir}</div>
     <button type="button" class="secondary" data-riwayat="${i}">Lihat Laporan</button></div>`).join(""):"Belum ada riwayat tersimpan.";
   document.querySelectorAll("[data-riwayat]").forEach(b=>b.onclick=()=>{
