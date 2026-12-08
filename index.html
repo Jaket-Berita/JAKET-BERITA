@@ -395,7 +395,7 @@ function renderList(el,items,html){el.innerHTML=items.length?items.map(html).joi
 function render(){
   renderList($("linkList"),state.links,(x,i)=>`<div class="item"><div class="grow">
     <span class="badge ${x.kategori}">${x.kategori}</span>
-    <strong>${esc(x.media)}</strong><div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div>
+    <strong>${esc(x.media)}</strong><div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.judul||x.url)}</a></div><div class="meta">${esc(x.url.length>60?x.url.slice(0,57)+"…":x.url)}</div>
     <div class="dbcontrols">
       <label>Judul berita<input data-link-judul="${i}" value="${esc(x.judul||"")}" placeholder="Contoh: Menhan ke Wamena"></label>
       <label>Kelompok isu<input data-link-isu="${i}" value="${esc(x.isu||"Berita Kemhan-TNI")}" placeholder="Contoh: Kemhan - TNI"></label>
@@ -612,7 +612,7 @@ $("draft").onclick=()=>{
   buatAnalisaSaran($("menonjol").value.trim()||(c.length?c[0].value:"Berita Kemhan-TNI"));
   notice("Draf berita menonjol, analisa, dan saran dibuat. Silakan disunting manual.");
 };
-$("generate").onclick=async()=>{generate();
+$("generate").onclick=async()=>{await pendekkanTautan(state.links);save();render();generate();
   if($("format").value==="online"){notice("Laporan Online dibuat, menyimpan otomatis ke database…");await simpanLaporanDb();}
   else notice("Laporan dibuat. Periksa lagi sebelum disalin ya.");};
 $("copy").onclick=async()=>{if(!$("preview").value)generate();
@@ -924,7 +924,15 @@ async function masukkanKeJudulBerita(){
 }
 $("masukkanKeJudul").onclick=masukkanKeJudulBerita;
 $("judulBeritaDb").addEventListener("keydown",e=>{if(e.key==="Enter")masukkanKeJudulBerita();});
-function masukkanDbKeLaporan(){
+async function pendekkanTautan(items){
+  const panjang=items.filter(x=>x.url&&x.url.length>60);
+  if(!panjang.length)return;
+  try{
+    const d=await apiPost({action:"pendekkan",tautan:panjang.map(x=>x.url)});
+    (d.tautan||[]).forEach((u,i)=>{if(u)panjang[i].url=u;});
+  }catch(e){}
+}
+async function masukkanDbKeLaporan(){
   const ids=new Set(dbCheckedIds());
   const dipilih=dbItems.filter(x=>ids.has(x.id));
   if(!dipilih.length)return notice("Centang dulu berita database yang mau dimasukkan ya.");
@@ -937,6 +945,7 @@ function masukkanDbKeLaporan(){
     state.links.push(item);
     added++;
   });
+  await pendekkanTautan(state.links);
   const menonjol=dipilih.filter(x=>x.menonjol)
     .sort((a,b)=>priorityScore(b.judul)-priorityScore(a.judul))[0];
   if(menonjol)$("menonjol").value=menonjol.judul;
@@ -1060,6 +1069,7 @@ async function otomatisGabung(){
           y.kind===entry.kind&&y.title===entry.title))return;
       state.tv.push(entry);addT++;
     });
+    await pendekkanTautan(state.links);
     save();render();generate();
     notice(f==="online"
       ?(addB?`Otomatis termuat: ${addB} berita online tersimpan masuk laporan. Berita TV tidak ditambahkan otomatis, itu pilihan pengguna lewat tombol Muat berita TV di bagian 5.`
