@@ -927,12 +927,15 @@ async function masukkanKeJudulBerita(){
 $("masukkanKeJudul").onclick=masukkanKeJudulBerita;
 $("judulBeritaDb").addEventListener("keydown",e=>{if(e.key==="Enter")masukkanKeJudulBerita();});
 async function pendekkanTautan(items){
-  const panjang=items.filter(x=>x.url&&x.url.length>60);
+  const panjang=items.filter(x=>x.url&&x.url.includes("news.google.com"));
   if(!panjang.length)return;
-  try{
-    const d=await apiPost({action:"pendekkan",tautan:panjang.map(x=>x.url)});
-    (d.tautan||[]).forEach((u,i)=>{if(u)panjang[i].url=u;});
-  }catch(e){}
+  for(let i=0;i<panjang.length;i+=10){
+    const grup=panjang.slice(i,i+10);
+    try{
+      const d=await apiPost({action:"pendekkan",tautan:grup.map(x=>x.url)});
+      (d.tautan||[]).forEach((u,j)=>{if(u&&!u.includes("news.google.com"))grup[j].url=u;});
+    }catch(e){}
+  }
 }
 async function masukkanDbKeLaporan(){
   const ids=new Set(dbCheckedIds());
