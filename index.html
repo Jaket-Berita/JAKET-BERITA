@@ -170,8 +170,14 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
   </div>
   <p class="small">Bila jam bebas mulai dan selesai diisi, filter database dan periode pada kepala laporan mengikuti rentang itu. Kosongkan untuk kembali ke preset format laporan di atas. Format <b>Online 08.00–21.00</b> otomatis memuat berita online tersimpan (status dipilih) saja, berita TV tidak ditambahkan otomatis melainkan pilihan pengguna lewat bagian 5, dan laporannya tersimpan otomatis ke database saat dibuat; format <b>Pagi 08.00–06.00 esoknya</b> otomatis menambahkan laporan TV dari database.</p>
   <div class="row"><button id="kosongkanRentang" type="button" class="secondary">Kosongkan jam bebas</button>
-  <button id="laporanOtomatis" type="button" style="font-size:17px;padding:14px 22px">⚡ Buat laporan otomatis (satu klik)</button></div>
-  <p class="small">Satu klik: berita online relevan + berita TV + running text dari database langsung masuk, berita menonjol/analisa/saran dibuatkan, laporan jadi dan tersimpan ke database. Tinggal periksa lalu Kirim ke WhatsApp di bagian 8.</p>
+</div>
+  <p class="small" style="margin:12px 0 6px"><b>⚡ Laporan otomatis (satu klik)</b> — pilih jenisnya:</p>
+  <div class="row">
+    <button type="button" class="laporanOtomatisBtn" data-format-otomatis="sore" style="font-size:16px;padding:14px 18px">1. Laporan 08.00 s.d. 18.00</button>
+    <button type="button" class="laporanOtomatisBtn" data-format-otomatis="online" style="font-size:16px;padding:14px 18px">2. Laporan 08.00 s.d. 21.00</button>
+    <button type="button" class="laporanOtomatisBtn" data-format-otomatis="pagi" style="font-size:16px;padding:14px 18px">3. Laporan Gabungan + TV</button>
+  </div>
+  <p class="small">Satu klik: berita online relevan + berita TV + running text dari database langsung masuk urut tanggal, tautan asli media, berita menonjol/analisa/saran dibuatkan, laporan jadi dan tersimpan ke database. Tinggal periksa lalu Kirim ke WhatsApp di bagian 8.</p>
 </section>
 
 
@@ -1084,8 +1090,10 @@ async function otomatisGabung(){
   }catch(e){notice("Gagal memuat otomatis: "+e.message);}
 }
 $("format").addEventListener("change",otomatisGabung);
-async function laporanOtomatisPenuh(){
-  const btn=$("laporanOtomatis");btn.disabled=true;btn.textContent="⏳ Membuat laporan otomatis…";
+async function laporanOtomatisPenuh(formatPilihan,btn){
+  if(formatPilihan)$("format").value=formatPilihan;
+  const teksAsli=btn?btn.textContent:"";
+  if(btn){btn.disabled=true;btn.textContent="⏳ Membuat laporan otomatis…";}
   try{
     const r=rentangAktif();
     const [dBerita,dTv]=await Promise.all([apiGet({action:"berita"}),apiGet({action:"tv"})]);
@@ -1123,9 +1131,10 @@ async function laporanOtomatisPenuh(){
     document.getElementById("preview").scrollIntoView({behavior:"smooth"});
     notice(`Laporan otomatis jadi: ${addB} berita online + ${addT} item TV masuk dan laporan tersimpan ke database. Periksa di bagian 8, lalu Kirim ke WhatsApp.`);
   }catch(e){notice("Gagal membuat laporan otomatis: "+e.message);}
-  btn.disabled=false;btn.textContent="⚡ Buat laporan otomatis (satu klik)";
+  if(btn){btn.disabled=false;btn.textContent=teksAsli;}
 }
-$("laporanOtomatis").onclick=laporanOtomatisPenuh;
+document.querySelectorAll(".laporanOtomatisBtn").forEach(b=>
+  b.onclick=()=>laporanOtomatisPenuh(b.dataset.formatOtomatis,b));
 
 $("muatTvDb").onclick=muatTvDb;
 $("pilihSemuaTvDb").onclick=()=>document.querySelectorAll("[data-tvdb-check]").forEach(c=>c.checked=true);
