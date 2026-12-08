@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jaket-Berita — Kelola Akun</title>
 <style>
-:root{--bg:#0d1b1e;--panel:#162e33;--panel2:#1d3a40;--line:#3d6a72;--text:#f2ede4;--muted:#b8c4c2;--gold:#e09a4e;--green:#2fbf71;--red:#e5534b;--blue:#3b82f6}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#12262a,#2a4d54 55%,#0d1b1e);color:var(--text)}
-header{padding:22px 18px 14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-bottom:3px solid var(--gold);background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%),radial-gradient(900px 340px at 18% 0%,#4a7d87,transparent 65%),linear-gradient(180deg,#3d6a72,#162e33)}
+:root{--bg:#f3efe7;--panel:#fffdf8;--panel2:#f8f4ec;--line:#c7d8d0;--text:#2f3a36;--muted:#66756f;--gold:#d9a05b;--green:#3aa96c;--red:#d95f57;--blue:#5b8fd6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#f7f3ec,#dcebe3 55%,#f3efe7);color:var(--text)}
+header{padding:22px 18px 14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-bottom:3px solid var(--gold);background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%),radial-gradient(900px 340px at 18% 0%,#aecfc2,transparent 65%),linear-gradient(180deg,#c7d8d0,#fffdf8)}
 h1{margin:0;font-size:30px;letter-spacing:.5px}h1 span{color:var(--gold)}
 .sub{color:var(--muted);margin-top:6px;max-width:900px;line-height:1.5}
 .logo{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(0,0,0,.55))}
 .headtext{flex:1;min-width:260px}
-.clock{margin-top:10px;font-weight:700;color:#f0b27a}
+.clock{margin-top:10px;font-weight:700;color:#a96324}
 main{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:16px}
 section{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,0) 42%),var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14);border:1px solid var(--line);border-radius:14px;padding:16px}
 h2{margin:0 0 12px;font-size:19px}h2 small{color:var(--muted);font-weight:400;font-size:13px}
@@ -20,15 +20,15 @@ h2{margin:0 0 12px;font-size:19px}h2 small{color:var(--muted);font-weight:400;fo
 label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
 input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px;font:inherit}
 textarea{min-height:96px;resize:vertical}textarea#preview{min-height:420px;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.55}
-button{background:linear-gradient(180deg,#f2c184,var(--gold) 55%,#c47f3a);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.3);color:#1a1405;border:0;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}
-button.secondary{background:linear-gradient(180deg,#2f5a63,#2a4d54);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.3);color:var(--text)}button.green{background:var(--green);color:#04150b}button.danger{background:var(--red);color:#fff}
+button{background:linear-gradient(180deg,#f3d3a7,var(--gold) 55%,#c98a45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.3);color:#1a1405;border:0;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}
+button.secondary{background:linear-gradient(180deg,#cfe3da,#dcebe3);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.3);color:var(--text)}button.green{background:var(--green);color:#04150b}button.danger{background:var(--red);color:#fff}
 button:hover{filter:brightness(1.08)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1}.row button{flex:0 0 auto}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:linear-gradient(180deg,#2f5a63,#2a4d54);color:var(--text);text-decoration:none;padding:8px 11px;border-radius:999px;font-size:13px;border:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:linear-gradient(180deg,#cfe3da,#dcebe3);color:var(--text);text-decoration:none;padding:8px 11px;border-radius:999px;font-size:13px;border:1px solid var(--line)}
 .item{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
-.item .grow{flex:1;min-width:0}.item a{color:#f0b27a;word-break:break-all}.meta{color:var(--muted);font-size:12px;margin-top:3px}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#2a4d54;font-size:11px;margin-right:5px}.badge.nasional{background:#1e4d3a;color:#a8d8bc}.badge.amatir{background:#5a4318;color:#f0d29a}.badge.sosial{background:#3a2d5e;color:#c9b8f0}
+.item .grow{flex:1;min-width:0}.item a{color:#a96324;word-break:break-all}.meta{color:var(--muted);font-size:12px;margin-top:3px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#dcebe3;font-size:11px;margin-right:5px}.badge.nasional{background:#dcefe2;color:#256644}.badge.amatir{background:#f7ead0;color:#8a5a14}.badge.sosial{background:#e8e2f5;color:#5b4a8a}
 .empty{color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:12px;margin-top:8px}
-.notice{background:#172a1c;border:1px solid #27633c;color:#b9f4cd;border-radius:10px;padding:10px 12px;display:none}
+.notice{background:#e7f5ec;border:1px solid #27633c;color:#b9f4cd;border-radius:10px;padding:10px 12px;display:none}
 
 .dbitem{display:grid;grid-template-columns:auto 1fr;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 .dbitem input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--gold)}
@@ -38,13 +38,13 @@ button:hover{filter:brightness(1.08)}.row{display:flex;gap:10px;flex-wrap:wrap;a
 footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 [hidden]{display:none!important}
 .userbar{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.userbar .userinfo{font-weight:700;color:#f0b27a}
+.userbar .userinfo{font-weight:700;color:#a96324}
 .userbar button{padding:8px 12px}
 @media(max-width:640px){h1{font-size:24px}.row>*{flex:1 1 100%}.row button{flex:1}}
 
-.userbar a.btnlink{background:linear-gradient(180deg,#f2c184,var(--gold) 55%,#c47f3a);color:#1a1405;border-radius:9px;padding:8px 12px;font-weight:800;text-decoration:none}
-.userbar a.btnlink.secondary{background:linear-gradient(180deg,#2f5a63,#2a4d54);color:var(--text)}
-a{color:#fff}a:visited{color:#fff}
+.userbar a.btnlink{background:linear-gradient(180deg,#f3d3a7,var(--gold) 55%,#c98a45);color:#1a1405;border-radius:9px;padding:8px 12px;font-weight:800;text-decoration:none}
+.userbar a.btnlink.secondary{background:linear-gradient(180deg,#cfe3da,#dcebe3);color:var(--text)}
+a{color:#25665a}a:visited{color:#25665a}
 </style>
 </head>
 <body>
@@ -73,7 +73,7 @@ a{color:#fff}a:visited{color:#fff}
   <div style="height:10px"></div>
   <div class="row">
     <button id="btnLogin" type="button">Masuk</button>
-    <a class="btnlink secondary" href="index.html" style="background:linear-gradient(180deg,#2f5a63,#2a4d54);color:var(--text);border-radius:9px;padding:10px 14px;font-weight:800;text-decoration:none">Kembali ke aplikasi utama</a>
+    <a class="btnlink secondary" href="index.html" style="background:linear-gradient(180deg,#cfe3da,#dcebe3);color:var(--text);border-radius:9px;padding:10px 14px;font-weight:800;text-decoration:none">Kembali ke aplikasi utama</a>
   </div>
   <div id="loginInfo" class="small" style="margin-top:10px">Halaman ini khusus Administrator. Lupa kata sandi? Gunakan tautan reset di halaman utama.</div>
 </section>
@@ -94,7 +94,7 @@ a{color:#fff}a:visited{color:#fff}
 <section id="petugasSection" hidden>
   <h2>Khusus Administrator</h2>
   <p class="small">Akun Anda berperan petugas, jadi halaman kelola akun tidak bisa dibuka dan data akun tidak ditampilkan. Silakan kembali ke aplikasi utama untuk memakai Piket Online.</p>
-  <a href="index.html" style="display:inline-block;background:linear-gradient(180deg,#f2c184,var(--gold) 55%,#c47f3a);color:#1a1405;border-radius:9px;padding:10px 14px;font-weight:800;text-decoration:none">Kembali ke aplikasi utama</a>
+  <a href="index.html" style="display:inline-block;background:linear-gradient(180deg,#f3d3a7,var(--gold) 55%,#c98a45);color:#1a1405;border-radius:9px;padding:10px 14px;font-weight:800;text-decoration:none">Kembali ke aplikasi utama</a>
 </section>
 
 <section id="adminSection" hidden>
