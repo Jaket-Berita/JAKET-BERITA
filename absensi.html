@@ -296,8 +296,9 @@ function buatLaporanHubmitra(){
     .sort((a,b)=>(Number(a.urutan)||999)-(Number(b.urutan)||999));
   const grup=[["A. Kerja di Kantor (WFO):",["HADIR","DD"]],
     ["B. WFH:",["WFH"]],["C. IZIN:",["IZIN"]],["D. DL",["DL"]],
-    ["E. BP:",["BP"]],["F. DIK:",["DIK"]],["G. CUTI:",["CUTI"]],
-    ["H. SAKIT",["SAKIT"]],["I. SPRI:",["SPRI"]],["J. KUM:",["KUM"]]];
+    ["E. DIK:",["DIK"]],["F. CUTI:",["CUTI"]],
+    ["G. SAKIT",["SAKIT"]],["H. SPRI:",["SPRI"]],["I. KUM:",["KUM"]],
+    ["J. BP:",["BP"]]];
   const jam=new Date().toLocaleString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",hour12:false});
   const salam=Number(jam)<11?"Selamat Pagi":Number(jam)<15?"Selamat Siang":Number(jam)<18?"Selamat Sore":"Selamat Malam";
   const hadirHub=isi.filter(p=>["HADIR","DD","WFH"].includes(p.ket)).length;
