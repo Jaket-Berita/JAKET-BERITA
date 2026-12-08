@@ -397,7 +397,7 @@ function renderList(el,items,html){el.innerHTML=items.length?items.map(html).joi
 function render(){
   renderList($("linkList"),state.links,(x,i)=>`<div class="item"><div class="grow">
     <span class="badge ${x.kategori}">${x.kategori}</span>
-    <strong>${esc(x.media)}</strong><div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.judul||x.url)}</a></div><div class="meta">${esc(x.url.length>60?x.url.slice(0,57)+"…":x.url)}</div>
+    <strong>${esc(x.media)}</strong><div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.judul||x.url)}</a></div><div class="meta">${x.tgl?esc(new Date(x.tgl).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}))+" WIB · ":""}${esc(x.url.length>60?x.url.slice(0,57)+"…":x.url)}</div>
     <div class="dbcontrols">
       <label>Judul berita<input data-link-judul="${i}" value="${esc(x.judul||"")}" placeholder="Contoh: Menhan ke Wamena"></label>
       <label>Kelompok isu<input data-link-isu="${i}" value="${esc(x.isu||"Berita Kemhan-TNI")}" placeholder="Contoh: Kemhan - TNI"></label>
@@ -469,7 +469,8 @@ function onlineBlock(items){
   return out;
 }
 function issueBlocks(){
-  let out="";const groups=groupBy(state.links,x=>x.isu);
+  let out="";const terurut=[...state.links].sort((a,b)=>String(a.tgl||"").localeCompare(String(b.tgl||"")));
+  const groups=groupBy(terurut,x=>x.isu);
   const ordered=[...groups.keys()].sort((a,b)=>a==="Berita Kemhan-TNI"?1:b==="Berita Kemhan-TNI"?-1:groups.get(b).length-groups.get(a).length);
   ordered.forEach(isu=>{out+=`\n*${isu}*\n`+onlineBlock(groups.get(isu));});
   return out;
@@ -945,7 +946,7 @@ async function masukkanDbKeLaporan(){
   dipilih.forEach(x=>{
     const item={id:uid(),url:x.tautan,media:x.media||mediaName(x.tautan),
       kategori:kategoriDbKeApp(x.kategori),
-      isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan)};
+      isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan),tgl:x.waktu_terbit_wib||""};
     if(state.links.some(y=>beritaSamaPersis(y,item))){dup++;return;}
     state.links.push(item);
     added++;
@@ -1063,7 +1064,7 @@ async function otomatisGabung(){
     (dBerita.berita||[]).forEach(x=>{
       const item={id:uid(),url:x.tautan,media:x.media||mediaName(x.tautan),
         kategori:kategoriDbKeApp(x.kategori),
-        isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan)};
+        isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan),tgl:x.waktu_terbit_wib||""};
       if(state.links.some(y=>beritaSamaPersis(y,item)))return;
       state.links.push(item);addB++;
     });
@@ -1096,7 +1097,7 @@ async function laporanOtomatisPenuh(){
     berita.forEach(x=>{
       const item={id:uid(),url:x.tautan,media:x.media||mediaName(x.tautan),
         kategori:kategoriDbKeApp(x.kategori),
-        isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan)};
+        isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan),tgl:x.waktu_terbit_wib||""};
       if(state.links.some(y=>beritaSamaPersis(y,item)))return;
       state.links.push(item);addB++;
     });
