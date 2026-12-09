@@ -546,12 +546,12 @@ function tvBlock(){
   let out="\n*I. Media Elektronik*\n\n*A. Berita TV :*\n";
   const berita=state.tv.filter(x=>x.kind==="berita");
   if(berita.length){let n=0;groupBy(berita,x=>x.station).forEach((list,st)=>{n++;out+=`\n*${n}. ${st}*\n`+
-    list.sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`- Pukul ${x.time.replace(":",".")} WIB: ${x.title}`).join("\n")+"\n";});}
+    list.sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`- Pukul ${x.time.replace(":",".")} WIB: ${x.title}${x.url&&/youtu/.test(x.url)?"\n  "+x.url:""}`).join("\n")+"\n";});}
   else out+="\n-\n";
   out+="\n*B. Running Text :*\n";
   const run=state.tv.filter(x=>x.kind==="running");
   if(run.length){let n=0;groupBy(run,x=>x.station).forEach((list,st)=>{n++;out+=`\n*${n}. ${st}*\n`+
-    list.sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`- Pukul ${x.time.replace(":",".")} WIB: ${x.title}`).join("\n")+"\n";});}
+    list.sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`- Pukul ${x.time.replace(":",".")} WIB: ${x.title}${x.url&&/youtu/.test(x.url)?"\n  "+x.url:""}`).join("\n")+"\n";});}
   else out+="\n-\n";
   out+=`\n*C. Berita menonjol :*\n${$("menonjol").value.trim()||"-"}\n`;
   out+=`\n*D. Analisa berita :*\n${$("analisa").value.trim()||"-"}\n`;
@@ -1104,7 +1104,7 @@ function masukkanTvDbKeLaporan(){
   let added=0,dup=0;
   dipilih.forEach(x=>{
     const entry={station:x.stasiun||"TV",time:jamTayangKeTime(x.jam_tayang_wib),
-      kind:x.jenis==="running_text"?"running":"berita",title:x.judul_atau_teks};
+      kind:x.jenis==="running_text"?"running":"berita",title:x.judul_atau_teks,url:x.tautan||x.url||""};
     if(state.tv.some(y=>y.station===entry.station&&y.time===entry.time&&
         y.kind===entry.kind&&y.title===entry.title)){dup++;return;}
     state.tv.push(entry);added++;
@@ -1146,7 +1146,7 @@ async function otomatisGabung(){
     });
     (dTv.tv||[]).filter(x=>x.status!=="ditolak").forEach(x=>{
       const entry={station:x.stasiun||"TV",time:jamTayangKeTime(x.jam_tayang_wib),
-        kind:x.jenis==="running_text"?"running":"berita",title:x.judul_atau_teks};
+        kind:x.jenis==="running_text"?"running":"berita",title:x.judul_atau_teks,url:x.tautan||x.url||""};
       if(state.tv.some(y=>y.station===entry.station&&y.time===entry.time&&
           y.kind===entry.kind&&y.title===entry.title))return;
       state.tv.push(entry);addT++;
@@ -1181,7 +1181,7 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
     });
     (dTv.tv||[]).filter(x=>x.status!=="ditolak"&&dalamRentang(x.jam_tayang_wib,r)).forEach(x=>{
       const entry={station:x.stasiun||"TV",time:jamTayangKeTime(x.jam_tayang_wib),
-        kind:x.jenis==="running_text"?"running":"berita",title:x.judul_atau_teks};
+        kind:x.jenis==="running_text"?"running":"berita",title:x.judul_atau_teks,url:x.tautan||x.url||""};
       if(state.tv.some(y=>y.station===entry.station&&y.time===entry.time&&
           y.kind===entry.kind&&y.title===entry.title))return;
       state.tv.push(entry);addT++;
