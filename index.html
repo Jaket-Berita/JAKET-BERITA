@@ -424,14 +424,14 @@ function render(){
     <button type="button" class="danger" data-del-link="${i}">Hapus</button></div>`);
   renderList($("tvList"),state.tv,(x,i)=>`<div class="item"><div class="grow"><strong>${esc(x.station)}</strong>
     <span class="badge">${x.kind==="running"?"Running text":"Berita TV"}</span>
-    <div>Pukul ${esc(x.time.replace(":","."))} WIB: ${esc(x.title)}</div></div>
+    <div>Pukul ${esc(x.time.replace(":","."))} WIB: ${esc(x.title)}</div>${x.screenshot?`<img src="${x.screenshot}" style="max-width:100%;border-radius:12px;margin-top:8px">`:""}<label class="small">📸 Screenshot TV<input type="file" accept="image/*" data-tv-shot="${i}"></label></div>
     <button type="button" class="danger" data-del-tv="${i}">Hapus</button></div>`);
   renderList($("epaperList"),state.epaper,(x,i)=>`<div class="item"><div class="grow"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a>
     <div class="meta">${esc(x.title)}</div></div><button type="button" class="danger" data-del-epaper="${i}">Hapus</button></div>`);
   renderList($("socialList"),state.sosial,(x,i)=>`<div class="item"><div class="grow"><strong>${esc(x.platform)}</strong>
     <div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div></div>
     <button type="button" class="danger" data-del-social="${i}">Hapus</button></div>`);
-  document.querySelectorAll("[data-del-link]").forEach(b=>b.onclick=()=>{state.links.splice(+b.dataset.delLink,1);save();render();});
+  document.querySelectorAll("[data-tv-shot]").forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{state.tv[+inp.dataset.tvShot].screenshot=r.result;save();render();};r.readAsDataURL(f);});document.querySelectorAll("[data-del-link]").forEach(b=>b.onclick=()=>{state.links.splice(+b.dataset.delLink,1);save();render();});
   document.querySelectorAll("[data-link-judul]").forEach(inp=>{
     inp.oninput=()=>{const x=state.links[+inp.dataset.linkJudul];if(!x)return;
       x.judul=inp.value;save();renderCandidates();};
