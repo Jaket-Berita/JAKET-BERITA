@@ -797,7 +797,7 @@ $("sample").onclick=()=>{
   "https://www.antaranews.com/berita/5898039/babel-bersinergi-dengan-tni-perkuat-keamanan-kemaritiman"].join("\n");
   if(!state.tv.length)state.tv.push({station:"Metro TV",time:"07:39",kind:"berita",title:"Presiden Utus Menhan Tinjau Situasi Di Wamena"});
   save();render();notice("Contoh data dimuat. Nama Pawas dan petugas tetap diinput manual ya.");};
-$("chips").innerHTML=KEYWORDS.map(k=>`<a class="chip" target="_blank" rel="noopener" href="https://news.google.com/search?q=${encodeURIComponent(k+" Kemhan TNI")}&hl=id&gl=ID&ceid=ID:id">🔎 ${k}</a>`).join("")+
+$("chips").innerHTML=KEYWORDS.map(k=>`<a class="chip" target="_blank" rel="noopener" href="https://news.google.com/search?q=${encodeURIComponent(k+" Kemhan TNI when:2d")}&hl=id&gl=ID&ceid=ID:id">🔎 ${k}</a>`).join("")+
   `<a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("Kemhan TNI berita hari ini")}">▶️ Youtube Kemhan/TNI</a>`;
 // ===== Database Berita (Google Spreadsheet via Apps Script) =====
 let dbItems=[];
