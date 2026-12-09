@@ -156,7 +156,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <div><label for="format">Format laporan</label>
       <select id="format">
         <option value="sore">Laporan sore media online 08.00–18.00 (Karo Infohan)</option>
-        <option value="whatsapp" selected>Laporan WhatsApp 06.00–21.00 (gabungan)</option>
+        <option value="whatsapp" selected>Laporan WhatsApp 06.00–23.59 (gabungan)</option>
         <option value="online">Laporan Online 08.00–21.00 (gabungan berita online + TV)</option>
         <option value="pagi">Laporan pagi gabungan 08.00–06.00 esoknya (Kabag Opini)</option>
       </select></div>
@@ -810,7 +810,7 @@ function rentangPreset(){
   const f=$("format").value,a=$("tglMulai").value,b=$("tglSelesai").value;
   if(!a)return null;
   if(f==="sore")return{mulai:a+"T08:00",selesai:a+"T18:00"};
-  if(f==="whatsapp")return{mulai:a+"T06:00",selesai:a+"T21:00"};
+  if(f==="whatsapp")return{mulai:a+"T06:00",selesai:a+"T23:59"};
   if(f==="online")return{mulai:a+"T08:00",selesai:a+"T21:00"};
   if(f==="pagi")return{mulai:a+"T08:00",selesai:(b||a)+"T06:00"};
   return null;
