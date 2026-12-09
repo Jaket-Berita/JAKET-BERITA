@@ -764,7 +764,7 @@ function judulPeriodeLaporan(){
     pagi:"Laporan Monitoring Berita Media Elektronik, Online dan Cetak (e-paper) Kemhan/TNI"}[f];
   const periode=bebas?`${fmtDateTimeLocal(bebas.mulai)} WIB s.d. ${fmtDateTimeLocal(bebas.selesai)} WIB`
     :f==="sore"?`${fmtDate($("tglMulai").value)}, pukul 08.00 s.d. 18.00 WIB`
-    :f==="whatsapp"?`${fmtDate($("tglMulai").value)}, pukul 06.00 s.d. 21.00 WIB`
+    :f==="whatsapp"?`${fmtDate($("tglMulai").value)}, pukul 06.00 s.d. 23.59 WIB`
     :f==="online"?`${fmtDate($("tglMulai").value)}, pukul 08.00 s.d. 21.00 WIB`
     :`${fmtDate($("tglMulai").value)}, pukul 08.00 WIB s.d. ${fmtDate($("tglSelesai").value)}, pukul 06.00 WIB`;
   return{judul,periode};
