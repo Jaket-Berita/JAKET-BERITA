@@ -61,7 +61,7 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 .tanya-kirim button{flex:0 0 auto}
 @media(max-width:640px){h1{font-size:24px}.row>*{flex:1 1 100%}.row button{flex:1}}
 a{color:#8a3a44}a:visited{color:#8a3a44}
-</style>
+.lipat>h2{cursor:pointer}.lipat.tertutup>*:not(h2){display:none}.lipat>h2::after{content:" ▾";float:right}.lipat.tertutup>h2::after{content:" ▸"}</style>
 </head>
 <body>
 <header>
@@ -173,11 +173,11 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
   <div class="row"><button id="kosongkanRentang" type="button" class="secondary">Kosongkan jam bebas</button>
 </div>
   <p class="small" style="margin:12px 0 6px"><b>⚡ Laporan otomatis (satu klik)</b> — pilih jenisnya:</p>
-  <div class="row">
-    <button type="button" class="laporanOtomatisBtn" data-format-otomatis="sore" style="font-size:16px;padding:14px 18px">1. Laporan 08.00 s.d. 18.00</button>
-    <button type="button" class="laporanOtomatisBtn" data-format-otomatis="online" style="font-size:16px;padding:14px 18px">2. Laporan 08.00 s.d. 21.00</button>
-    <button type="button" class="laporanOtomatisBtn" data-format-otomatis="pagi" style="font-size:16px;padding:14px 18px">3. Laporan Gabungan + TV</button>
-  </div>
+  <button type="button" class="laporanOtomatisBtn" data-format-otomatis="pagi" style="width:100%;font-size:20px;padding:18px;border-radius:14px">📰 LAPORAN</button>
+  <details style="margin-top:8px"><summary class="small">Pilihan laporan lain</summary><div class="row" style="margin-top:8px">
+    <button type="button" class="laporanOtomatisBtn secondary" data-format-otomatis="sore">Laporan 08.00 s.d. 18.00</button>
+    <button type="button" class="laporanOtomatisBtn secondary" data-format-otomatis="online">Laporan 08.00 s.d. 21.00</button>
+  </div></details>
   <p class="small">Satu klik: berita online relevan + berita TV + running text dari database langsung masuk urut tanggal, tautan asli media, berita menonjol/analisa/saran dibuatkan, laporan jadi dan tersimpan ke database. Tinggal periksa lalu Kirim ke WhatsApp di bagian 8.</p>
 </section>
 
@@ -1198,7 +1198,7 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
     }
     generate();
     try{await simpanLaporanDb();}catch(e){}
-    document.getElementById("preview").scrollIntoView({behavior:"smooth"});
+    if(window.bukaBagianHasil)bukaBagianHasil();document.getElementById("preview").scrollIntoView({behavior:"smooth"});
     notice(`Laporan otomatis jadi: ${addB} berita online + ${addT} item TV masuk dan laporan tersimpan ke database. Periksa di bagian 8, lalu Kirim ke WhatsApp.`);
   }catch(e){notice("Gagal membuat laporan otomatis: "+e.message);}
   if(btn){btn.disabled=false;btn.textContent=teksAsli;}
@@ -1652,6 +1652,10 @@ $("tanyaInput").addEventListener("keydown",e=>{
 });
 $("btnPertanyaanSaya").onclick=muatPertanyaanSaya;
 
+</script>
+<script>
+document.querySelectorAll('main section').forEach((sec,i)=>{if(i===0)return;sec.classList.add('lipat','tertutup');const h=sec.querySelector('h2');if(h)h.onclick=()=>sec.classList.toggle('tertutup');});
+window.bukaBagianHasil=()=>{const el=document.getElementById('preview');const sec=el&&el.closest('section');if(sec)sec.classList.remove('tertutup');};
 </script>
 </body>
 </html>
