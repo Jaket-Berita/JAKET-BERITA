@@ -660,9 +660,9 @@ function buatAnalisaSaran(judul){
   const isuCount=groupBy(state.links,x=>x.isu).size;
   const tokoh=/menhan|sjafrie/i.test(j)?"Menhan":/wamenhan/i.test(j)?"Wamenhan":/karo infohan/i.test(j)?"Karo Infohan":"Kemhan/TNI";
   $("analisa").value=
-`1. *Konteks Pemberitaan:* Berita menonjol periode ini adalah "${j}" yang berkaitan dengan ${tokoh}. Isu tersebut terpantau pada ${tvTerkait.length} berita TV${stasiun.length?` (${stasiun.join(", ")})`:""} dan ${onlineTerkait.length} berita online terpilih, menunjukkan perhatian media elektronik dan online terhadap kegiatan serta kebijakan ${tokoh}.
+`1. *Konteks Pemberitaan:* Berita menonjol periode ini adalah "${j}" yang berkaitan dengan ${tokoh}. Isu tersebut terpantau pada ${tvTerkait.length} berita TV${stasiun.length?` (${stasiun.join(", ")})`:""} dan ${onlineTerkait.length} berita online terpilih, Judul terkait: ${[...tvTerkait.map(x=>x.station+" pukul "+x.time+" WIB: "+x.title),...onlineTerkait.map(x=>(x.media||"Online")+": "+x.judul)].slice(0,5).join("; ")||j}.
 `+
-`2. *Perhatian Publik:* Pemberitaan yang berulang di sejumlah stasiun TV dan media online berpotensi membentuk persepsi publik terhadap ${tokoh}. Perkembangan isu ini perlu dicermati karena dapat menjadi perhatian pimpinan, DPR, pengamat, dan masyarakat.
+`2. *Perhatian Publik:* Pemberitaan "${j}" yang berulang berpotensi membentuk persepsi publik terhadap ${tokoh}. Perkembangan isu ini perlu dicermati karena dapat menjadi perhatian pimpinan, DPR, pengamat, dan masyarakat.
 `+
 `3. *Pembingkaian Berita:* Pemberitaan media menonjolkan sudut pandang narasumber dan fakta lapangan. Framing tersebut perlu dicermati agar tidak menimbulkan spekulasi.
 4. *Potensi Tanggapan:* Di media sosial dan media amatir, isu ini berpotensi berkembang dengan beragam sudut pandang, termasuk tanggapan kritis. Verifikasi informasi dan kesiapan bahan keterangan resmi menjadi penting agar pemberitaan tetap berimbang.`;
