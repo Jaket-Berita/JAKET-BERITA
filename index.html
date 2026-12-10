@@ -72,6 +72,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
   <div class="sub"><strong>Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual.</strong>
   Cari berita online dan TV, kelompokkan per isu, lalu hasilkan laporan monitoring siap salin ke WhatsApp.</div>
   <div class="clock" id="clock">Memuat jam WIB…</div>
+  <div class="sub" id="appVersion">Versi aplikasi: 2026.12.10-screenshot-tv-otomatis</div>
   <div class="sub">Jadwal piket: pukul 06.00 sampai 08.00 esok harinya.</div>
   <div class="userbar" id="userBar" hidden>
     <span class="userinfo" id="userInfo"></span>
@@ -243,7 +244,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
 </section>
 
 <section hidden>
-  <h2>5. Media elektronik / TV <small>— hasil pengambilan terjadwal pukul 06.00, 10.00, 14.00, 18.00, dan 20.00 WIB dari Vidio + YouTube resmi, atau isi manual</small></h2>
+  <h2>5. Media elektronik / TV <small>— hasil pengambilan terjadwal pukul 06.00, 10.00, 14.00, 18.00, 20.00, dan 22.00 WIB dari Vidio + YouTube resmi, atau isi manual</small></h2>
   <div class="row">
     <button id="muatTvDb" type="button">Muat berita TV dari database</button>
     <div class="small" style="margin-top:10px"><strong>📺 Live TV:</strong>
@@ -266,6 +267,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <button id="tandaiTvDitolak" type="button" class="secondary">Tandai TV tercentang: Ditolak</button>
     <button id="tandaiTvBaru" type="button" class="secondary">Tandai TV tercentang: Baru</button>
   </div>
+  <p class="small">📸 Screenshot TV — termasuk screenshot ticker <b>running text</b> — dimasukkan otomatis oleh Dek M dari hasil menonton TV pada pengambilan terjadwal; pengguna <b>tidak perlu upload</b> screenshot. Bila sumbernya YouTube (berita maupun running text), yang ditampilkan adalah tautan YouTube resminya.</p>
   <div id="tvDbInfo" class="small" style="margin-top:10px">Belum dimuat. Login lalu klik “Muat berita TV dari database” untuk melihat hasil pengambilan terjadwal.</div>
   <div id="tvDbList"></div>
   <h3 style="margin:18px 0 8px">Isi manual berita TV / running text</h3>
@@ -276,6 +278,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <div><label for="tvKind">Jenis</label>
       <select id="tvKind"><option value="berita">Berita TV</option><option value="running">Running text</option></select></div>
     <div><label for="tvTitle">Judul berita</label><input id="tvTitle" placeholder="Judul yang tayang di TV"></div>
+    <div><label for="tvYoutubeUrl">Tautan YouTube (opsional, bila sumbernya YouTube)</label><input id="tvYoutubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=…"></div>
   </div>
   <div style="height:10px"></div>
   <button id="addTv" type="button">Tambahkan berita TV</button>
@@ -382,7 +385,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <button id="btnKirimTanya" type="button">Kirim</button>
   </div>
 </div>
-<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual</footer>
+<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual • Versi 2026.12.10-screenshot-tv-otomatis</footer>
 <script>
 const $=id=>document.getElementById(id);
 const NASIONAL=["antaranews.com", "antarafoto.com", "antarayogya.com", "antaranews.co", "kompas.com", "kompas.id", "detik.com", "20.detik.com", "cnnindonesia.com", "tempo.co", "liputan6.com", "republika.co.id", "mediaindonesia.com", "tribunnews.com", "merdeka.com", "sindonews.com", "okezone.com", "inews.id", "tvonenews.com", "metrotvnews.com", "kumparan.com", "cnbcindonesia.com", "beritasatu.com", "viva.co.id", "idntimes.com", "suara.com", "jpnn.com", "pikiran-rakyat.com", "voi.id", "garuda.tv", "tvrinews.com", "tvri.go.id", "rctiplus.com", "rri.co.id", "jawapos.com", "bisnis.com", "kontan.co.id", "thejakartapost.com", "katadata.co.id", "tirto.id", "kemhan.go.id", "tni.mil.id", "tni-ad.mil.id", "tnial.mil.id", "tni-au.mil.id", "polri.go.id", "msn.com", "idxchannel.com", "investor.id", "wartaekonomi.co.id", "hukumonline.com", "elshinta.com", "sonora.co.id", "kbr.id", "rm.id", "rmol.id", "inilah.com", "akurat.co", "gelora.co", "poskota.co.id", "poskota.co", "solopos.com", "suaramerdeka.com", "krjogja.com", "harianjogja.com", "fajar.co.id", "serambinews.com", "waspada.id", "analisadaily.com", "banjarmasinpost.co.id", "prokal.co", "sripoku.com", "lampost.co", "ceposonline.com", "tabloidjubi.com", "indonesiadefense.com", "angkasa.co.id", "tribunjateng.com", "tribun-timur.com", "tribunpekanbaru.com", "tribunpontianak.co.id", "tribunsumsel.com", "tribunmedan.com", "tribunlampung.co.id", "tribunbatam.id", "tribunkaltim.co", "tribunbali.com", "tribunmakassar.com", "tribunjogja.com", "tribunmanado.co.id", "tribunsolo.com", "tribunjabar.id", "radarbanten.co.id", "bantennews.co.id", "kabarbanten.com", "jakartaglobe.id", "validnews.id", "alinea.id", "narasi.tv", "magdalene.co", "projectmultatuli.org", "betahita.id", "mongabay.co.id", "kabar24.bisnis.com"];
@@ -393,6 +396,10 @@ try{const saved=JSON.parse(localStorage.getItem("piketOnline")||"null");if(saved
 function save(){localStorage.setItem("piketOnline",JSON.stringify(state));}
 function notice(msg){const n=$("notice");n.textContent=msg;n.style.display="block";clearTimeout(n._t);n._t=setTimeout(()=>n.style.display="none",6000);}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function isYouTubeUrl(u){try{const h=new URL(String(u||"")).hostname.toLowerCase().replace(/^www\./,"");return h==="youtube.com"||h.endsWith(".youtube.com")||h==="youtu.be"||h.endsWith(".youtu.be");}catch(e){return false;}}
+function screenshotTv(x){return String((x&&(x.screenshot_url||x.screenshot))||"").trim();}
+function screenshotTvHtml(x){const shot=screenshotTv(x);if(!/^(https?:\/\/|data:image\/)/i.test(shot))return "";return `<div><img src="${esc(shot)}" alt="Screenshot TV dari Dek M" loading="lazy" style="max-width:100%;border-radius:12px;margin-top:8px"><div class="meta">📸 Screenshot TV dari Dek M (hasil menonton TV terjadwal)</div></div>`;}
+function youtubeTvHtml(url){return isYouTubeUrl(url)?`<div><a href="${esc(url)}" target="_blank" rel="noopener">▶ Tautan YouTube: ${esc(url)}</a></div>`:"";}
 function hostOf(url){try{return new URL(url).hostname.replace(/^www\./,"").replace(/^(m|amp|wow|wartakota|video|nasional|regional|yogyakarta|jatim|matabandung|ntt|sulsel)\./,"");}catch(e){return "";}}
 function mediaName(url){const h=hostOf(url);for(const k in MEDIA_NAME){if(h===k||h.endsWith("."+k))return MEDIA_NAME[k];}
   const base=h.split(".")[0]||"Media";return base.charAt(0).toUpperCase()+base.slice(1);}
@@ -423,15 +430,15 @@ function render(){
     </div></div>
     <button type="button" class="danger" data-del-link="${i}">Hapus</button></div>`);
   renderList($("tvList"),state.tv,(x,i)=>`<div class="item"><div class="grow"><strong>${esc(x.station)}</strong>
-    <span class="badge">${x.kind==="running"?"Running text":"Berita TV"}</span>
-    <div>Pukul ${esc(x.time.replace(":","."))} WIB: ${esc(x.title)}</div>${x.screenshot?`<img src="${x.screenshot}" style="max-width:100%;border-radius:12px;margin-top:8px">`:""}<label class="small">📸 Screenshot TV<input type="file" accept="image/*" data-tv-shot="${i}"></label></div>
+    <span class="badge">${x.kind==="running"?"Running text":"Berita TV"}</span>${x.sumber?`<span class="badge">${esc(x.sumber)}</span>`:""}
+    <div>Pukul ${esc(String(x.time||"").replace(":","."))} WIB: ${esc(x.title)}</div>${youtubeTvHtml(x.url)}${screenshotTvHtml(x)}</div>
     <button type="button" class="danger" data-del-tv="${i}">Hapus</button></div>`);
   renderList($("epaperList"),state.epaper,(x,i)=>`<div class="item"><div class="grow"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a>
     <div class="meta">${esc(x.title)}</div></div><button type="button" class="danger" data-del-epaper="${i}">Hapus</button></div>`);
   renderList($("socialList"),state.sosial,(x,i)=>`<div class="item"><div class="grow"><strong>${esc(x.platform)}</strong>
     <div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div></div>
     <button type="button" class="danger" data-del-social="${i}">Hapus</button></div>`);
-  document.querySelectorAll("[data-tv-shot]").forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{state.tv[+inp.dataset.tvShot].screenshot=r.result;save();render();};r.readAsDataURL(f);});document.querySelectorAll("[data-del-link]").forEach(b=>b.onclick=()=>{state.links.splice(+b.dataset.delLink,1);save();render();});
+document.querySelectorAll("[data-del-link]").forEach(b=>b.onclick=()=>{state.links.splice(+b.dataset.delLink,1);save();render();});
   document.querySelectorAll("[data-link-judul]").forEach(inp=>{
     inp.oninput=()=>{const x=state.links[+inp.dataset.linkJudul];if(!x)return;
       x.judul=inp.value;save();renderCandidates();};
@@ -542,16 +549,23 @@ function issueBlocks(){
   ordered.forEach(isu=>{out+=`\n*${isu}*\n`+onlineBlock(groups.get(isu));});
   return out;
 }
+function tvReportLine(x){
+  let line=`- Pukul ${String(x.time||"").replace(":",".")} WIB: ${x.title}`;
+  const shot=screenshotTv(x);
+  if(isYouTubeUrl(x.url))line+="\n  "+x.url;
+  else if(/^https?:\/\//i.test(shot))line+="\n  Screenshot: "+shot;
+  return line;
+}
 function tvBlock(){
   let out="\n*I. Media Elektronik*\n\n*A. Berita TV :*\n";
   const berita=state.tv.filter(x=>x.kind==="berita");
   if(berita.length){let n=0;groupBy(berita,x=>x.station).forEach((list,st)=>{n++;out+=`\n*${n}. ${st}*\n`+
-    list.sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`- Pukul ${x.time.replace(":",".")} WIB: ${x.title}${x.url&&/youtu/.test(x.url)?"\n  "+x.url:""}`).join("\n")+"\n";});}
+    list.sort((a,b)=>String(a.time).localeCompare(String(b.time))).map(tvReportLine).join("\n")+"\n";});}
   else out+="\n-\n";
   out+="\n*B. Running Text :*\n";
   const run=state.tv.filter(x=>x.kind==="running");
   if(run.length){let n=0;groupBy(run,x=>x.station).forEach((list,st)=>{n++;out+=`\n*${n}. ${st}*\n`+
-    list.sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`- Pukul ${x.time.replace(":",".")} WIB: ${x.title}${x.url&&/youtu/.test(x.url)?"\n  "+x.url:""}`).join("\n")+"\n";});}
+    list.sort((a,b)=>String(a.time).localeCompare(String(b.time))).map(tvReportLine).join("\n")+"\n";});}
   else out+="\n-\n";
   out+=`\n*C. Berita menonjol :*\n${$("menonjol").value.trim()||"-"}\n`;
   out+=`\n*D. Analisa berita :*\n${$("analisa").value.trim()||"-"}\n`;
@@ -642,9 +656,11 @@ $("addLinks").onclick=()=>{
   $("links").value="";save();render();notice(`${added} tautan ditambahkan${dup?`, ${dup} duplikat (judul, media, dan tautan sama) dilewati`:""}.`);
 };
 $("clearLinks").onclick=()=>{state.links=[];save();render();};
-$("addTv").onclick=()=>{const title=$("tvTitle").value.trim(),time=$("tvTime").value;
+$("addTv").onclick=()=>{const title=$("tvTitle").value.trim(),time=$("tvTime").value,url=$("tvYoutubeUrl").value.trim();
   if(!title||!time)return notice("Isi jam tayang dan judul berita TV dulu ya.");
-  state.tv.push({station:$("tvStation").value,time,kind:$("tvKind").value,title});$("tvTitle").value="";save();render();};
+  if(url&&!isYouTubeUrl(url))return notice("Tautan manual TV hanya untuk YouTube ya, contohnya https://www.youtube.com/watch?v=…");
+  state.tv.push({station:$("tvStation").value,time,kind:$("tvKind").value,title,url,sumber:url?"YouTube":"Manual",screenshot:"",screenshot_url:""});
+  $("tvTitle").value="";$("tvYoutubeUrl").value="";save();render();generate();};
 $("addEpaper").onclick=()=>{const url=$("epaperUrl").value.trim();if(!url)return;
   state.epaper.push({url,title:$("epaperTitle").value.trim()});$("epaperUrl").value="";$("epaperTitle").value="";save();render();};
 $("addSocial").onclick=()=>{const url=$("socialUrl").value.trim();if(!url)return;
@@ -1042,10 +1058,27 @@ function jamTayangKeTime(v){
   const m=String(v||"").match(/(\d{1,2})[:.](\d{2})/);
   return m?String(m[1]).padStart(2,"0")+":"+m[2]:"00:00";
 }
+function entryDariTvDb(x){
+  return {station:x.stasiun||"TV",time:jamTayangKeTime(x.jam_tayang_wib),
+    kind:x.jenis==="running_text"?"running":"berita",title:x.judul_atau_teks,
+    url:x.tautan||x.url||"",sumber:x.sumber||"",
+    screenshot:screenshotTv(x),screenshot_url:screenshotTv(x)};
+}
+function gabungTvKeState(entry){
+  const ada=state.tv.find(y=>y.station===entry.station&&y.time===entry.time&&
+    y.kind===entry.kind&&y.title===entry.title);
+  if(ada){
+    if(!screenshotTv(ada)&&screenshotTv(entry)){ada.screenshot=screenshotTv(entry);ada.screenshot_url=screenshotTv(entry);}
+    if(!ada.url&&entry.url)ada.url=entry.url;
+    if(!ada.sumber&&entry.sumber)ada.sumber=entry.sumber;
+    return false;
+  }
+  state.tv.push(entry);return true;
+}
 function renderTvDb(){
   $("tvDbInfo").textContent=tvDbItems.length?
     `Menampilkan ${tvDbItems.length} item TV dari database. Centang yang mau dipakai, lalu masukkan ke laporan atau tandai statusnya.`:
-    "Belum ada item TV di database untuk rentang ini. Hasil pengambilan terjadwal masuk pukul 06.00, 10.00, 14.00, 18.00, dan 20.00 WIB.";
+    "Belum ada item TV di database untuk rentang ini. Hasil pengambilan terjadwal masuk pukul 06.00, 10.00, 14.00, 18.00, 20.00, dan 22.00 WIB.";
   $("tvDbList").innerHTML=tvDbItems.length?tvDbItems.map(x=>`
   <div class="dbitem">
     <input type="checkbox" data-tvdb-check="${esc(x.id)}" aria-label="Pilih item TV">
@@ -1056,6 +1089,7 @@ function renderTvDb(){
       ${x.menonjol?'<span class="badge">menonjol</span>':""}
       <div>${x.tautan?`<a href="${esc(x.tautan)}" target="_blank" rel="noopener">${esc(x.judul_atau_teks)}</a>`:esc(x.judul_atau_teks)}</div>
       <div class="meta">Tayang ${esc(fmtWaktuDb(x.jam_tayang_wib))}${x.program?" • "+esc(x.program):""} • sumber ${esc(x.sumber||"Vidio")}${x.kata_kunci?" • kata kunci: "+esc(x.kata_kunci):""}</div>
+      ${youtubeTvHtml(x.tautan||x.url||"")}${screenshotTvHtml(x)}
       <div class="dbcontrols">
         <label>Status<select data-tvdb-status="${esc(x.id)}">
           ${["baru","dipilih","ditolak"].map(st=>`<option value="${st}"${x.status===st?" selected":""}>${st}</option>`).join("")}
@@ -1104,11 +1138,7 @@ function masukkanTvDbKeLaporan(){
   if(!dipilih.length)return notice("Centang dulu item TV yang mau dimasukkan ya.");
   let added=0,dup=0;
   dipilih.forEach(x=>{
-    const entry={station:x.stasiun||"TV",time:jamTayangKeTime(x.jam_tayang_wib),
-      kind:x.jenis==="running_text"?"running":"berita",title:x.judul_atau_teks,url:x.tautan||x.url||""};
-    if(state.tv.some(y=>y.station===entry.station&&y.time===entry.time&&
-        y.kind===entry.kind&&y.title===entry.title)){dup++;return;}
-    state.tv.push(entry);added++;
+    if(gabungTvKeState(entryDariTvDb(x)))added++;else dup++;
   });
   const menonjol=dipilih.filter(x=>x.menonjol&&x.jenis!=="running_text")
     .sort((a,b)=>priorityScore(b.judul_atau_teks)-priorityScore(a.judul_atau_teks))[0];
@@ -1146,11 +1176,7 @@ async function otomatisGabung(){
       state.links.push(item);addB++;
     });
     (dTv.tv||[]).filter(x=>x.status!=="ditolak").forEach(x=>{
-      const entry={station:x.stasiun||"TV",time:jamTayangKeTime(x.jam_tayang_wib),
-        kind:x.jenis==="running_text"?"running":"berita",title:x.judul_atau_teks,url:x.tautan||x.url||""};
-      if(state.tv.some(y=>y.station===entry.station&&y.time===entry.time&&
-          y.kind===entry.kind&&y.title===entry.title))return;
-      state.tv.push(entry);addT++;
+      if(gabungTvKeState(entryDariTvDb(x)))addT++;
     });
     await pendekkanTautan(state.links);
     save();render();generate();
@@ -1181,11 +1207,7 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
       state.links.push(item);addB++;
     });
     (dTv.tv||[]).filter(x=>x.status!=="ditolak"&&dalamRentang(x.jam_tayang_wib,r)).forEach(x=>{
-      const entry={station:x.stasiun||"TV",time:jamTayangKeTime(x.jam_tayang_wib),
-        kind:x.jenis==="running_text"?"running":"berita",title:x.judul_atau_teks,url:x.tautan||x.url||""};
-      if(state.tv.some(y=>y.station===entry.station&&y.time===entry.time&&
-          y.kind===entry.kind&&y.title===entry.title))return;
-      state.tv.push(entry);addT++;
+      if(gabungTvKeState(entryDariTvDb(x)))addT++;
     });
     await pendekkanTautan(state.links);
     save();render();
@@ -1557,8 +1579,8 @@ const BASIS_TANYA=[
   jawab:"Di bagian 8 Hasil laporan ada tombol \u201cSimpan laporan ke database\u201d. Laporan yang sudah dibuat akan tersimpan di tab Laporan sebagai draf, lengkap dengan jenis, periode, tujuan, dan isinya, jadi bisa ditelusuri lagi nanti."},
  {kata:["berita menonjol","menonjol","prioritas"],
   jawab:"Berita menonjol dipilihkan sistem dengan prioritas Menhan, lalu Wamenhan, lalu Karo Infohan, dari berita yang dicentang/ditandai bintang. Hasilnya tampil di bagian 7 dan tetap bisa diubah manual sebelum laporan dibuat."},
- {kata:["jadwal tv","berita tv","running text","tvone","metro tv","youtube","vidio","database tv","muat berita tv","pengambilan tv"],
-  jawab:"Database TV sudah aktif. Pengambilan berita TV berjalan ringan tiap 4 jam pukul 06.00, 10.00, 14.00, 18.00, dan terakhir 20.00 WIB untuk TVOne, TVRI, RCTI, SCTV, Garuda TV, iNews TV, dan Metro TV dari Vidio, dengan cadangan kanal YouTube resmi untuk TVRI, RCTI, dan iNews TV, termasuk contoh running text pada jam pemeriksaan. Cara memakainya: di bagian 5 Media elektronik/TV klik \u201cMuat berita TV dari database\u201d, centang berita atau running text yang mau dipakai, lalu klik tombol hijau \u201cMasukkan TV tercentang ke laporan\u201d. Yang dobel otomatis dilewati, dan statusnya bisa ditandai dipilih atau ditolak. Isi manual juga tetap bisa lewat formulir di bagian 5."},
+ {kata:["jadwal tv","berita tv","running text","tvone","metro tv","youtube","vidio","database tv","muat berita tv","pengambilan tv","screenshot tv","screenshot","upload screenshot"],
+  jawab:"Database TV sudah aktif. Pengambilan berita TV berjalan pukul 06.00, 10.00, 14.00, 18.00, 20.00, dan 22.00 WIB untuk TVOne, TVRI, RCTI, SCTV, Garuda TV, iNews TV, dan Metro TV dari Vidio, dengan cadangan kanal YouTube resmi, termasuk contoh running text pada jam pemeriksaan. Screenshot TV bukan di-upload pengguna: Dek M mengambil screenshot saat menonton TV pada pengambilan terjadwal lalu memasukkannya otomatis ke Jaket-Berita, tampil di bawah berita TV dan di bawah item running text (screenshot ticker-nya). Bila sumbernya YouTube, yang dimasukkan dan ditampilkan adalah tautan YouTube resminya, termasuk di teks laporan. Cara memakainya: di bagian 5 Media elektronik/TV klik \u201cMuat berita TV dari database\u201d, centang berita atau running text yang mau dipakai, lalu klik tombol hijau \u201cMasukkan TV tercentang ke laporan\u201d. Isi manual juga bisa lewat formulir di bagian 5, termasuk tautan YouTube opsional."},
  {kata:["hubungi administrator","hubungi admin","kontak","minta dibuatkan akun","minta akun"],
   jawab:"Untuk urusan akun dan kendala aplikasi, hubungi Administrator (Bang Best). Atau tulis saja pertanyaannya di panel ini: bila Dek M belum bisa menjawab langsung, pertanyaan bisa dikirim dan akan dijawab Administrator, jawabannya tampil kembali di panel ini."},
  {kata:["halo","hai","assalamualaikum","selamat pagi","selamat siang","selamat sore","selamat malam"],
