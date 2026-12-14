@@ -72,7 +72,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
   <div class="sub"><strong>Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual.</strong>
   Cari berita online dan TV, kelompokkan per isu, lalu hasilkan laporan monitoring siap salin ke WhatsApp.</div>
   <div class="clock" id="clock">Memuat jam WIB…</div>
-  <div class="sub" id="appVersion">Versi aplikasi: 2026.12.14-epaper-otomatis</div>
+  <div class="sub" id="appVersion">Versi aplikasi: 2026.12.14-sosial-otomatis</div>
   <div class="sub">Jadwal piket: pukul 06.00 sampai 08.00 esok harinya.</div>
   <div class="userbar" id="userBar" hidden>
     <span class="userinfo" id="userInfo"></span>
@@ -314,6 +314,26 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
   <button id="addEpaper" type="button" class="secondary">Tambahkan e-paper</button>
   <div id="epaperList"></div>
   <div style="height:16px"></div>
+  <h3 style="margin:18px 0 8px">Media sosial otomatis</h3>
+  <p class="small">📱 <b>Media sosial otomatis:</b> sistem mencari unggahan publik Instagram, Facebook, Twitter (X), Youtube, dan TikTok yang relevan dengan Kemhan/TNI secara berkala dan menyimpannya di database. Klik <b>Cari media sosial otomatis</b> untuk mencari sekarang, lalu centang hasil yang mau dipakai dan masukkan ke laporan. Instagram/Facebook/X/TikTok sering login-walled; yang diambil hanya unggahan publik yang terindeks, jadi periksa isi unggahannya sebelum laporan dikirim.</p>
+  <div class="row">
+    <button id="cariSosial" type="button" class="green">📱 Cari media sosial otomatis</button>
+    <button id="muatSosialDb" type="button" class="secondary">Muat media sosial dari database</button>
+  </div>
+  <div style="height:10px"></div>
+  <div class="row">
+    <button id="pilihSemuaSosialDb" type="button" class="secondary">Centang semua media sosial yang tampil</button>
+    <button id="masukkanSosialDb" type="button" class="green">Masukkan media sosial tercentang ke laporan</button>
+  </div>
+  <div style="height:10px"></div>
+  <div class="row">
+    <button id="tandaiSosialDipilih" type="button" class="secondary">Tandai tercentang: Dipilih</button>
+    <button id="tandaiSosialDitolak" type="button" class="secondary">Tandai tercentang: Ditolak</button>
+    <button id="tandaiSosialBaru" type="button" class="secondary">Tandai tercentang: Baru</button>
+  </div>
+  <div id="sosialDbInfo" class="small" style="margin-top:10px">Belum dimuat. Login lalu klik “Cari media sosial otomatis” atau “Muat media sosial dari database”.</div>
+  <div id="sosialDbList"></div>
+  <h3 style="margin:18px 0 8px">Isi manual media sosial</h3>
   <div class="grid">
     <div><label for="socialPlatform">Platform</label>
       <select id="socialPlatform"><option>Instagram</option><option>Facebook</option><option>Twitter (X)</option><option>Youtube</option><option>TikTok</option></select></div>
@@ -404,7 +424,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <button id="btnKirimTanya" type="button">Kirim</button>
   </div>
 </div>
-<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual • Versi 2026.12.14-epaper-otomatis</footer>
+<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual • Versi 2026.12.14-sosial-otomatis</footer>
 <script>
 const $=id=>document.getElementById(id);
 const NASIONAL=["antaranews.com", "antarafoto.com", "antarayogya.com", "antaranews.co", "kompas.com", "kompas.id", "detik.com", "20.detik.com", "cnnindonesia.com", "tempo.co", "liputan6.com", "republika.co.id", "mediaindonesia.com", "tribunnews.com", "merdeka.com", "sindonews.com", "okezone.com", "inews.id", "tvonenews.com", "metrotvnews.com", "kumparan.com", "cnbcindonesia.com", "beritasatu.com", "viva.co.id", "idntimes.com", "suara.com", "jpnn.com", "pikiran-rakyat.com", "voi.id", "garuda.tv", "tvrinews.com", "tvri.go.id", "rctiplus.com", "rri.co.id", "jawapos.com", "bisnis.com", "kontan.co.id", "thejakartapost.com", "katadata.co.id", "tirto.id", "kemhan.go.id", "tni.mil.id", "tni-ad.mil.id", "tnial.mil.id", "tni-au.mil.id", "polri.go.id", "msn.com", "idxchannel.com", "investor.id", "wartaekonomi.co.id", "hukumonline.com", "elshinta.com", "sonora.co.id", "kbr.id", "rm.id", "rmol.id", "inilah.com", "akurat.co", "gelora.co", "poskota.co.id", "poskota.co", "solopos.com", "suaramerdeka.com", "krjogja.com", "harianjogja.com", "fajar.co.id", "serambinews.com", "waspada.id", "analisadaily.com", "banjarmasinpost.co.id", "prokal.co", "sripoku.com", "lampost.co", "ceposonline.com", "tabloidjubi.com", "indonesiadefense.com", "angkasa.co.id", "tribunjateng.com", "tribun-timur.com", "tribunpekanbaru.com", "tribunpontianak.co.id", "tribunsumsel.com", "tribunmedan.com", "tribunlampung.co.id", "tribunbatam.id", "tribunkaltim.co", "tribunbali.com", "tribunmakassar.com", "tribunjogja.com", "tribunmanado.co.id", "tribunsolo.com", "tribunjabar.id", "radarbanten.co.id", "bantennews.co.id", "kabarbanten.com", "jakartaglobe.id", "validnews.id", "alinea.id", "narasi.tv", "magdalene.co", "projectmultatuli.org", "betahita.id", "mongabay.co.id", "kabar24.bisnis.com"];
@@ -455,8 +475,10 @@ function render(){
   renderList($("epaperList"),state.epaper,(x,i)=>`<div class="item"><div class="grow">${x.media?`<strong>${esc(x.media)}</strong> `:""}<span class="badge">E-paper</span>
     <div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a></div>
     <div class="meta">${x.tgl?esc(fmtWaktuDb(x.tgl))+" • ":""}${esc(x.url)}</div></div><button type="button" class="danger" data-del-epaper="${i}">Hapus</button></div>`);
-  renderList($("socialList"),state.sosial,(x,i)=>`<div class="item"><div class="grow"><strong>${esc(x.platform)}</strong>
-    <div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div></div>
+  renderList($("socialList"),state.sosial,(x,i)=>`<div class="item"><div class="grow"><strong>${esc(x.platform)}</strong>${x.akun?` <span class="badge">${esc(x.akun)}</span>`:""}
+    ${x.judul?`<div>${esc(x.judul)}</div>`:""}
+    <div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div>
+    ${x.tgl?`<div class="meta">${esc(fmtWaktuDb(x.tgl))}</div>`:""}</div>
     <button type="button" class="danger" data-del-social="${i}">Hapus</button></div>`);
 document.querySelectorAll("[data-del-link]").forEach(b=>b.onclick=()=>{state.links.splice(+b.dataset.delLink,1);save();render();});
   document.querySelectorAll("[data-link-judul]").forEach(inp=>{
@@ -557,7 +579,10 @@ function onlineBlock(items){
     out+=`\n${label}\n`;let n=0;
     groupBy(sub,x=>namaGrupBerita(x)).forEach((list,media)=>{n++;out+=`\n${n}. ${media}\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});
   });
-  const sos=items.filter(x=>x.kategori==="sosial");
+  // Di laporan sore, media sosial otomatis cukup tampil di daftar
+  // Sosial Media per platform, tidak dobel di C. Media Sosial.
+  const sos=items.filter(x=>x.kategori==="sosial"&&
+    !($("format").value==="sore"&&x.dariSosialDb));
   if(sos.length){out+=`\n*C. Media Sosial*\n`;let n=0;
     groupBy(sos,x=>namaGrupBerita(x)).forEach((list,media)=>{n++;out+=`\n${n}. ${media}\n`+list.map(x=>`- ${x.url}`).join("\n")+"\n";});}
   return out;
@@ -603,8 +628,13 @@ function socialBlockGabungan(){
   const platforms=["Instagram","Facebook","Twitter (X)","Youtube","TikTok"];
   let out="\n*Media Sosial*\n";
   platforms.forEach((p,i)=>{out+=`\n*${i+1}. ${p}*\n`;
-    const list=state.sosial.filter(x=>x.platform===p);
-    out+=list.length?list.map(x=>`- ${x.url}`).join("\n")+"\n":"- Nihil\n";});
+    // Tautan yang sudah tampil di C. Media Sosial tidak diulang di sini.
+    const list=state.sosial.filter(x=>x.platform===p&&
+      !state.links.some(l=>l.kategori==="sosial"&&
+        String(l.url||"").trim()===String(x.url||"").trim()));
+    const sudahDiC=state.sosial.some(x=>x.platform===p);
+    out+=list.length?list.map(x=>`- ${x.url}`).join("\n")+"\n"
+      :(sudahDiC?"- Sudah tampil di C. Media Sosial di atas\n":"- Nihil\n");});
   return out;
 }
 function footer(){
@@ -695,8 +725,36 @@ $("addEpaper").onclick=()=>{const url=$("epaperUrl").value.trim();if(!url)return
   if(!gabungEpaperKeState(entry))return notice("E-paper itu sudah ada di laporan (judul, media, dan tautan sama).");
   $("epaperUrl").value="";$("epaperTitle").value="";save();render();generate();
   notice("E-paper manual masuk ke laporan bagian III. E Paper.");};
-$("addSocial").onclick=()=>{const url=$("socialUrl").value.trim();if(!url)return;
-  state.sosial.push({platform:$("socialPlatform").value,url});$("socialUrl").value="";save();render();};
+function gabungSosialKeState(entry){
+  const url=String(entry.url||"").trim();
+  if(!url)return false;
+  let masuk=false;
+  const sudahSosial=state.sosial.some(y=>
+    String(y.platform||"").trim().toLowerCase()===
+      String(entry.platform||"").trim().toLowerCase()&&
+    String(y.url||"").trim()===url);
+  if(!sudahSosial){
+    state.sosial.push({platform:entry.platform,url,
+      judul:entry.judul||"",akun:entry.akun||"",tgl:entry.tgl||""});
+    masuk=true;
+  }
+  // Sekalian masuk state.links kategori sosial agar C. Media Sosial
+  // laporan gabungan terisi; tautan yang sama tidak dimasukkan dobel.
+  if(entry.judul&&!state.links.some(y=>String(y.url||"").trim()===url)){
+    state.links.push({id:uid(),url,media:entry.platform,
+      kategori:"sosial",isu:"Berita Kemhan-TNI",judul:entry.judul,
+      tgl:entry.tgl||"",dariSosialDb:true});
+    masuk=true;
+  }
+  return masuk;
+}
+$("addSocial").onclick=()=>{const url=$("socialUrl").value.trim();
+  if(!url)return notice("Isi tautan unggahan media sosial dulu ya.");
+  const entry={platform:$("socialPlatform").value,url};
+  if(!gabungSosialKeState(entry))
+    return notice("Media sosial itu sudah ada di laporan (platform dan tautan sama).");
+  $("socialUrl").value="";save();render();generate();
+  notice("Media sosial manual masuk ke laporan.");};
 
 function buatAnalisaSaran(judul){
   const j=(judul||"").trim();if(!j)return;
@@ -1302,6 +1360,134 @@ async function masukkanEpaperDbKeLaporan(){
   }catch(e){}
 }
 
+// ===== Database Media Sosial (pencarian otomatis) =====
+let sosialDbItems=[];
+function entryDariSosialDb(x){
+  return {id:x.id,platform:x.platform||mediaName(x.tautan||x.url||""),
+    url:x.tautan||x.url||"",judul:x.judul||x.title||"",
+    akun:x.akun||"",tgl:x.waktu_terbit_wib||""};
+}
+function urutSosialDb(items){
+  return [...items].sort((a,b)=>
+    (a.status==="dipilih"?0:1)-(b.status==="dipilih"?0:1)||
+    String(b.waktu_terbit_wib||"").localeCompare(String(a.waktu_terbit_wib||"")));
+}
+function renderSosialDb(){
+  $("sosialDbInfo").textContent=sosialDbItems.length?
+    `Menampilkan ${sosialDbItems.length} unggahan media sosial dari database. Centang yang mau dipakai, lalu masukkan ke laporan atau tandai statusnya.`:
+    "Belum ada media sosial database yang tampil untuk rentang ini. Klik “Cari media sosial otomatis”; bila hasilnya kosong, berarti belum ada unggahan publik relevan yang lolos saringan.";
+  $("sosialDbList").innerHTML=sosialDbItems.length?sosialDbItems.map(x=>`
+  <div class="dbitem">
+    <input type="checkbox" data-sosialdb-check="${esc(x.id)}" aria-label="Pilih media sosial">
+    <div>
+      <span class="badge sosial">${esc(x.platform||"Media Sosial")}</span>
+      ${x.akun?`<span class="badge">${esc(x.akun)}</span>`:""}
+      <span class="badge">${esc(x.status||"baru")}</span>
+      <div><a href="${esc(x.tautan)}" target="_blank" rel="noopener">${esc(x.judul||x.tautan)}</a></div>
+      <div class="meta">Terbit ${esc(fmtWaktuDb(x.waktu_terbit_wib))}${x.kata_kunci?" • kata kunci: "+esc(x.kata_kunci):""}</div>
+      <div class="meta">${esc(x.tautan)}</div>
+      <div class="dbcontrols">
+        <button type="button" class="green" data-sosialdb-masukkan="${esc(x.id)}">Masukkan ke laporan</button>
+        <button type="button" class="secondary" data-sosialdb-tolak="${esc(x.id)}">Tolak</button>
+        <label>Status<select data-sosialdb-status="${esc(x.id)}">
+          ${["baru","dipilih","ditolak"].map(st=>`<option value="${st}"${x.status===st?" selected":""}>${st}</option>`).join("")}
+        </select></label>
+        <button type="button" class="secondary" data-sosialdb-simpan="${esc(x.id)}">Simpan ke Sheet</button>
+      </div>
+    </div>
+  </div>`).join(""):'<div class="empty">Belum ada media sosial database yang tampil.</div>';
+  document.querySelectorAll("[data-sosialdb-simpan]").forEach(b=>b.onclick=async()=>{
+    try{await simpanSosialDbItem(b.dataset.sosialdbSimpan);renderSosialDb();
+      notice("Status media sosial tersimpan ke Sheet.");}
+    catch(e){notice("Gagal menyimpan status media sosial: "+e.message);}
+  });
+  document.querySelectorAll("[data-sosialdb-masukkan]").forEach(b=>b.onclick=()=>{
+    const x=sosialDbItems.find(y=>y.id===b.dataset.sosialdbMasukkan);if(!x)return;
+    const masuk=gabungSosialKeState(entryDariSosialDb(x));
+    save();render();generate();
+    b.textContent=masuk?"✓ Masuk ke laporan":"Sudah ada di laporan";
+    notice(masuk?"Media sosial masuk ke laporan.":
+      "Media sosial itu sudah ada di laporan (platform dan tautan sama).");
+    simpanSosialDbItem(x.id,"dipilih").then(renderSosialDb).catch(()=>{});
+  });
+  document.querySelectorAll("[data-sosialdb-tolak]").forEach(b=>b.onclick=async()=>{
+    try{await simpanSosialDbItem(b.dataset.sosialdbTolak,"ditolak");
+      renderSosialDb();notice("Media sosial ditandai ditolak.");}
+    catch(e){notice("Gagal menolak media sosial: "+e.message);}
+  });
+}
+async function muatSosialDb(tanpaNotice){
+  try{
+    $("sosialDbInfo").textContent="Memuat media sosial dari database…";
+    const d=await apiGet({action:"sosial"});
+    const bebas=rentangAktif();
+    sosialDbItems=urutSosialDb((d.sosial||[])
+      .filter(x=>dalamRentangEpaper(x.waktu_terbit_wib,bebas)));
+    renderSosialDb();
+    if(!tanpaNotice)notice(`${sosialDbItems.length} media sosial dimuat dari database.`);
+    return sosialDbItems;
+  }catch(e){
+    $("sosialDbInfo").textContent="Gagal memuat media sosial: "+e.message;
+    if(!tanpaNotice)notice("Gagal memuat database media sosial: "+e.message);
+    throw e;
+  }
+}
+async function cariSosialOtomatis(){
+  const btn=$("cariSosial"),teksAsli=btn.textContent;
+  btn.disabled=true;btn.textContent="⏳ Mencari media sosial otomatis…";
+  $("sosialDbInfo").textContent="Mencari unggahan publik relevan Kemhan/TNI…";
+  try{
+    const d=await apiPost({action:"cariSosial"});
+    await muatSosialDb(true);
+    notice(`${d.pesan||"Pencarian media sosial selesai."} ${sosialDbItems.length} media sosial tampil untuk rentang laporan ini.`);
+  }catch(e){
+    $("sosialDbInfo").textContent="Gagal mencari media sosial otomatis: "+e.message;
+    notice("Gagal mencari media sosial otomatis: "+e.message);
+  }
+  btn.disabled=false;btn.textContent=teksAsli;
+}
+function sosialDbCheckedIds(){
+  return [...document.querySelectorAll("[data-sosialdb-check]:checked")].map(c=>c.dataset.sosialdbCheck);
+}
+async function simpanSosialDbItem(id,statusPaksa){
+  const item=sosialDbItems.find(x=>x.id===id);if(!item)return;
+  const st=document.querySelector(`[data-sosialdb-status="${CSS.escape(id)}"]`);
+  const status=statusPaksa||(st?st.value:item.status||"baru");
+  await apiPost({action:"updateSosial",id,status});
+  item.status=status;
+}
+async function tandaiSosialMassal(status){
+  const ids=sosialDbCheckedIds();
+  if(!ids.length)return notice("Centang dulu media sosial yang mau ditandai ya.");
+  try{
+    for(const id of ids)await simpanSosialDbItem(id,status);
+    renderSosialDb();notice(`${ids.length} media sosial ditandai "${status}" dan tersimpan ke Sheet.`);
+  }catch(e){notice("Gagal menyimpan status media sosial: "+e.message);}
+}
+async function masukkanSosialDbKeLaporan(){
+  const ids=new Set(sosialDbCheckedIds());
+  const dipilih=sosialDbItems.filter(x=>ids.has(x.id));
+  if(!dipilih.length)return notice("Centang dulu media sosial yang mau dimasukkan ya.");
+  let added=0,dup=0;
+  dipilih.forEach(x=>{
+    if(gabungSosialKeState(entryDariSosialDb(x)))added++;else dup++;
+  });
+  save();render();generate();
+  notice(`${added} media sosial masuk ke laporan${dup?`, ${dup} duplikat dilewati`:""}.`);
+  try{
+    for(const x of dipilih)await simpanSosialDbItem(x.id,"dipilih");
+    renderSosialDb();
+  }catch(e){}
+}
+function gabungSosialDbOtomatis(items,r){
+  let addS=0;
+  urutSosialDb((items||[]).filter(x=>x.status!=="ditolak"&&
+    dalamRentangEpaper(x.waktu_terbit_wib,r))).slice(0,10).forEach(x=>{
+    if(gabungSosialKeState(entryDariSosialDb(x)))addS++;
+  });
+  return addS;
+}
+
 // Otomatis: format Online 08.00-21.00 memuat berita online tersimpan (status
 // dipilih) + berita TV; format Pagi 08.00-06.00 esoknya otomatis menambahkan
 // laporan TV dari database ke berita online tersimpan yang sama.
@@ -1316,10 +1502,11 @@ async function otomatisGabung(){
     // Format Online 08.00-21.00: berita TV TIDAK ditambahkan otomatis,
     // itu pilihan pengguna (tombol Muat berita TV di bagian 5).
     // Format Pagi 08.00-06.00: laporan TV otomatis ditambahkan.
-    const [dBerita,dTv,dEpaper]=await Promise.all([
+    const [dBerita,dTv,dEpaper,dSosial]=await Promise.all([
       apiGet({action:"berita",status:"dipilih"}),
       f==="pagi"?apiGet({action:"tv"}):Promise.resolve({tv:[]}),
-      apiGet({action:"epaper"}).catch(()=>({epaper:[]}))
+      apiGet({action:"epaper"}).catch(()=>({epaper:[]})),
+      apiGet({action:"sosial"}).catch(()=>({sosial:[]}))
     ]);
     dBerita.berita=(dBerita.berita||[]).filter(x=>dalamRentang(x.waktu_terbit_wib,r));
     dTv.tv=(dTv.tv||[]).filter(x=>dalamRentang(x.jam_tayang_wib,r));
@@ -1338,12 +1525,13 @@ async function otomatisGabung(){
     (dEpaper.epaper||[]).filter(x=>x.status!=="ditolak"&&dalamRentangEpaper(x.waktu_terbit_wib,r)).slice(0,10).forEach(x=>{
       if(gabungEpaperKeState(entryDariEpaperDb(x)))addE++;
     });
+    const addS=gabungSosialDbOtomatis(dSosial.sosial,r);
     await pendekkanTautan(state.links);
     save();render();generate();
     notice(f==="online"
       ?(addB?`Otomatis termuat: ${addB} berita online tersimpan masuk laporan. Berita TV tidak ditambahkan otomatis, itu pilihan pengguna lewat tombol Muat berita TV di bagian 5.`
         :"Belum ada berita online berstatus dipilih pada rentang ini, jadi laporan masih kosong. Centang berita di bagian 2 Database Berita, lalu klik Masukkan tercentang ke laporan.")
-      :`Otomatis tergabung: ${addB} berita online tersimpan + ${addT} item TV + ${addE} e-paper masuk laporan. Periksa lagi sebelum dikirim ya.`);
+      :`Otomatis tergabung: ${addB} berita online tersimpan + ${addT} item TV + ${addE} e-paper + ${addS} media sosial masuk laporan. Periksa lagi sebelum dikirim ya.`);
   }catch(e){notice("Gagal memuat otomatis: "+e.message);}
 }
 $("format").addEventListener("change",otomatisGabung);
@@ -1353,7 +1541,7 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
   if(btn){btn.disabled=true;btn.textContent="⏳ Membuat laporan otomatis…";}
   try{
     const r=rentangAktif();
-    const [dBerita,dTv,dEpaper]=await Promise.all([apiGet({action:"berita"}),apiGet({action:"tv"}),apiGet({action:"epaper"}).catch(()=>({epaper:[]}))]);
+    const [dBerita,dTv,dEpaper,dSosial]=await Promise.all([apiGet({action:"berita"}),apiGet({action:"tv"}),apiGet({action:"epaper"}).catch(()=>({epaper:[]})),apiGet({action:"sosial"}).catch(()=>({sosial:[]}))]);
     const berita=(dBerita.berita||[])
       .filter(x=>x.status!=="ditolak"&&dalamRentang(x.waktu_terbit_wib,r))
       .sort((a,b)=>(Number(b.skor_relevansi)||0)-(Number(a.skor_relevansi)||0))
@@ -1373,6 +1561,7 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
     (dEpaper.epaper||[]).filter(x=>x.status!=="ditolak"&&dalamRentangEpaper(x.waktu_terbit_wib,r)).slice(0,10).forEach(x=>{
       if(gabungEpaperKeState(entryDariEpaperDb(x)))addE++;
     });
+    const addS=gabungSosialDbOtomatis(dSosial.sosial,r);
     await pendekkanTautan(state.links);
     save();render();
     const kandidat=candidates();
@@ -1386,7 +1575,7 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
     generate();
     try{await simpanLaporanDb();}catch(e){}
     if(window.bukaBagianHasil)bukaBagianHasil();document.getElementById("preview").scrollIntoView({behavior:"smooth"});
-    notice(`Laporan otomatis jadi: ${addB} berita online + ${addT} item TV + ${addE} e-paper masuk dan laporan tersimpan ke database. Periksa di bagian 8, lalu Kirim ke WhatsApp.`);
+    notice(`Laporan otomatis jadi: ${addB} berita online + ${addT} item TV + ${addE} e-paper + ${addS} media sosial masuk dan laporan tersimpan ke database. Periksa di bagian 8, lalu Kirim ke WhatsApp.`);
   }catch(e){notice("Gagal membuat laporan otomatis: "+e.message);}
   if(btn){btn.disabled=false;btn.textContent=teksAsli;}
 }
@@ -1401,6 +1590,13 @@ $("masukkanEpaperDb").onclick=masukkanEpaperDbKeLaporan;
 $("tandaiEpaperDipilih").onclick=()=>tandaiEpaperMassal("dipilih");
 $("tandaiEpaperDitolak").onclick=()=>tandaiEpaperMassal("ditolak");
 $("tandaiEpaperBaru").onclick=()=>tandaiEpaperMassal("baru");
+$("cariSosial").onclick=cariSosialOtomatis;
+$("muatSosialDb").onclick=()=>muatSosialDb();
+$("pilihSemuaSosialDb").onclick=()=>document.querySelectorAll("[data-sosialdb-check]").forEach(c=>c.checked=true);
+$("masukkanSosialDb").onclick=masukkanSosialDbKeLaporan;
+$("tandaiSosialDipilih").onclick=()=>tandaiSosialMassal("dipilih");
+$("tandaiSosialDitolak").onclick=()=>tandaiSosialMassal("ditolak");
+$("tandaiSosialBaru").onclick=()=>tandaiSosialMassal("baru");
 $("pilihSemuaTvDb").onclick=()=>document.querySelectorAll("[data-tvdb-check]").forEach(c=>c.checked=true);
 $("masukkanTvDb").onclick=masukkanTvDbKeLaporan;
 $("tandaiTvDipilih").onclick=()=>tandaiTvMassal("dipilih");

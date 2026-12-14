@@ -39,6 +39,15 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   dan ditandai dipilih/ditolak/baru. Formulir manual e-paper dan
   media sosial tetap ada. E-paper berlangganan tidak diakali; hanya
   judul/tautan publik yang diambil.
+- Media sosial otomatis: unggahan publik Instagram, Facebook,
+  Twitter (X), Youtube, dan TikTok yang relevan Kemhan/TNI dicari
+  berkala (sekitar sekali per jam) dan lewat tombol **Cari media
+  sosial otomatis** di bagian 6, disimpan di tab **MediaSosial**
+  database, bisa dimuat, dicentang, dimasukkan ke laporan (daftar
+  Sosial Media laporan sore dan C. Media Sosial laporan gabungan,
+  tanpa dobel), dan ditandai dipilih/ditolak/baru. Hanya unggahan
+  publik yang terindeks yang diambil; login/paywall/privasi
+  Instagram/Facebook/X/TikTok tidak diakali.
 - Judul berita menonjol dipilihkan sistem dengan prioritas
   **Menhan → Wamenhan → Karo Infohan**, lalu isu terbanyak; hasil
   pilihan tetap bisa diubah manual.
