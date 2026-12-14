@@ -32,7 +32,13 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
 - Berita yang tidak masuk isu khusus masuk kelompok gabungan
   **Berita Kemhan-TNI**.
 - Formulir Berita TV dan running text per stasiun dan jam tayang.
-- Formulir e-paper dan media sosial.
+- E-paper otomatis: e-paper/koran digital publik relevan Kemhan/TNI
+  dicari berkala (sekitar sekali per jam) dan lewat tombol **Cari
+  e-paper otomatis** di bagian 6, disimpan di tab **Epaper** database,
+  bisa dimuat, dicentang, dimasukkan ke laporan bagian III. E Paper,
+  dan ditandai dipilih/ditolak/baru. Formulir manual e-paper dan
+  media sosial tetap ada. E-paper berlangganan tidak diakali; hanya
+  judul/tautan publik yang diambil.
 - Judul berita menonjol dipilihkan sistem dengan prioritas
   **Menhan → Wamenhan → Karo Infohan**, lalu isu terbanyak; hasil
   pilihan tetap bisa diubah manual.

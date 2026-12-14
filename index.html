@@ -287,6 +287,25 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
 
 <section hidden>
   <h2>6. E-paper &amp; media sosial</h2>
+  <p class="small">🗞️ <b>E-paper otomatis:</b> sistem mencari e-paper/koran digital publik yang relevan dengan Kemhan/TNI secara berkala dan menyimpannya di database. Klik <b>Cari e-paper otomatis</b> untuk mencari sekarang, lalu centang hasil yang mau dipakai dan masukkan ke laporan. E-paper berlangganan tidak diakali; yang diambil hanya judul/tautan publiknya, jadi periksa isi edisinya sebelum laporan dikirim.</p>
+  <div class="row">
+    <button id="cariEpaper" type="button" class="green">🗞️ Cari e-paper otomatis</button>
+    <button id="muatEpaperDb" type="button" class="secondary">Muat e-paper dari database</button>
+  </div>
+  <div style="height:10px"></div>
+  <div class="row">
+    <button id="pilihSemuaEpaperDb" type="button" class="secondary">Centang semua e-paper yang tampil</button>
+    <button id="masukkanEpaperDb" type="button" class="green">Masukkan e-paper tercentang ke laporan</button>
+  </div>
+  <div style="height:10px"></div>
+  <div class="row">
+    <button id="tandaiEpaperDipilih" type="button" class="secondary">Tandai tercentang: Dipilih</button>
+    <button id="tandaiEpaperDitolak" type="button" class="secondary">Tandai tercentang: Ditolak</button>
+    <button id="tandaiEpaperBaru" type="button" class="secondary">Tandai tercentang: Baru</button>
+  </div>
+  <div id="epaperDbInfo" class="small" style="margin-top:10px">Belum dimuat. Login lalu klik “Cari e-paper otomatis” atau “Muat e-paper dari database”.</div>
+  <div id="epaperDbList"></div>
+  <h3 style="margin:18px 0 8px">Isi manual e-paper</h3>
   <div class="grid">
     <div><label for="epaperUrl">Tautan e-paper</label><input id="epaperUrl" placeholder="https://..."></div>
     <div><label for="epaperTitle">Judul berita e-paper</label><input id="epaperTitle" placeholder="Judul berita"></div>
@@ -385,7 +404,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <button id="btnKirimTanya" type="button">Kirim</button>
   </div>
 </div>
-<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual • Versi 2026.12.10-screenshot-tv-otomatis</footer>
+<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual • Versi 2026.12.14-epaper-otomatis</footer>
 <script>
 const $=id=>document.getElementById(id);
 const NASIONAL=["antaranews.com", "antarafoto.com", "antarayogya.com", "antaranews.co", "kompas.com", "kompas.id", "detik.com", "20.detik.com", "cnnindonesia.com", "tempo.co", "liputan6.com", "republika.co.id", "mediaindonesia.com", "tribunnews.com", "merdeka.com", "sindonews.com", "okezone.com", "inews.id", "tvonenews.com", "metrotvnews.com", "kumparan.com", "cnbcindonesia.com", "beritasatu.com", "viva.co.id", "idntimes.com", "suara.com", "jpnn.com", "pikiran-rakyat.com", "voi.id", "garuda.tv", "tvrinews.com", "tvri.go.id", "rctiplus.com", "rri.co.id", "jawapos.com", "bisnis.com", "kontan.co.id", "thejakartapost.com", "katadata.co.id", "tirto.id", "kemhan.go.id", "tni.mil.id", "tni-ad.mil.id", "tnial.mil.id", "tni-au.mil.id", "polri.go.id", "msn.com", "idxchannel.com", "investor.id", "wartaekonomi.co.id", "hukumonline.com", "elshinta.com", "sonora.co.id", "kbr.id", "rm.id", "rmol.id", "inilah.com", "akurat.co", "gelora.co", "poskota.co.id", "poskota.co", "solopos.com", "suaramerdeka.com", "krjogja.com", "harianjogja.com", "fajar.co.id", "serambinews.com", "waspada.id", "analisadaily.com", "banjarmasinpost.co.id", "prokal.co", "sripoku.com", "lampost.co", "ceposonline.com", "tabloidjubi.com", "indonesiadefense.com", "angkasa.co.id", "tribunjateng.com", "tribun-timur.com", "tribunpekanbaru.com", "tribunpontianak.co.id", "tribunsumsel.com", "tribunmedan.com", "tribunlampung.co.id", "tribunbatam.id", "tribunkaltim.co", "tribunbali.com", "tribunmakassar.com", "tribunjogja.com", "tribunmanado.co.id", "tribunsolo.com", "tribunjabar.id", "radarbanten.co.id", "bantennews.co.id", "kabarbanten.com", "jakartaglobe.id", "validnews.id", "alinea.id", "narasi.tv", "magdalene.co", "projectmultatuli.org", "betahita.id", "mongabay.co.id", "kabar24.bisnis.com"];
@@ -433,8 +452,9 @@ function render(){
     <span class="badge">${x.kind==="running"?"Running text":"Berita TV"}</span>${x.sumber?`<span class="badge">${esc(x.sumber)}</span>`:""}
     <div>Pukul ${esc(String(x.time||"").replace(":","."))} WIB: ${esc(x.title)}</div>${youtubeTvHtml(x.url)}${screenshotTvHtml(x)}</div>
     <button type="button" class="danger" data-del-tv="${i}">Hapus</button></div>`);
-  renderList($("epaperList"),state.epaper,(x,i)=>`<div class="item"><div class="grow"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a>
-    <div class="meta">${esc(x.title)}</div></div><button type="button" class="danger" data-del-epaper="${i}">Hapus</button></div>`);
+  renderList($("epaperList"),state.epaper,(x,i)=>`<div class="item"><div class="grow">${x.media?`<strong>${esc(x.media)}</strong> `:""}<span class="badge">E-paper</span>
+    <div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a></div>
+    <div class="meta">${x.tgl?esc(fmtWaktuDb(x.tgl))+" • ":""}${esc(x.url)}</div></div><button type="button" class="danger" data-del-epaper="${i}">Hapus</button></div>`);
   renderList($("socialList"),state.sosial,(x,i)=>`<div class="item"><div class="grow"><strong>${esc(x.platform)}</strong>
     <div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div></div>
     <button type="button" class="danger" data-del-social="${i}">Hapus</button></div>`);
@@ -661,8 +681,20 @@ $("addTv").onclick=()=>{const title=$("tvTitle").value.trim(),time=$("tvTime").v
   if(url&&!isYouTubeUrl(url))return notice("Tautan manual TV hanya untuk YouTube ya, contohnya https://www.youtube.com/watch?v=…");
   state.tv.push({station:$("tvStation").value,time,kind:$("tvKind").value,title,url,sumber:url?"YouTube":"Manual",screenshot:"",screenshot_url:""});
   $("tvTitle").value="";$("tvYoutubeUrl").value="";save();render();generate();};
-$("addEpaper").onclick=()=>{const url=$("epaperUrl").value.trim();if(!url)return;
-  state.epaper.push({url,title:$("epaperTitle").value.trim()});$("epaperUrl").value="";$("epaperTitle").value="";save();render();};
+function epaperSamaPersis(a,b){
+  return normalJudulApp(a.title||a.judul)===normalJudulApp(b.title||b.judul)&&
+    String(a.media||"").trim().toLowerCase()===String(b.media||"").trim().toLowerCase()&&
+    String(a.url||a.tautan||"").trim()===String(b.url||b.tautan||"").trim();
+}
+function gabungEpaperKeState(entry){
+  if(state.epaper.some(y=>epaperSamaPersis(y,entry)))return false;
+  state.epaper.push(entry);return true;
+}
+$("addEpaper").onclick=()=>{const url=$("epaperUrl").value.trim();if(!url)return notice("Isi tautan e-paper dulu ya.");
+  const entry={url,title:$("epaperTitle").value.trim(),media:mediaName(url)};
+  if(!gabungEpaperKeState(entry))return notice("E-paper itu sudah ada di laporan (judul, media, dan tautan sama).");
+  $("epaperUrl").value="";$("epaperTitle").value="";save();render();generate();
+  notice("E-paper manual masuk ke laporan bagian III. E Paper.");};
 $("addSocial").onclick=()=>{const url=$("socialUrl").value.trim();if(!url)return;
   state.sosial.push({platform:$("socialPlatform").value,url});$("socialUrl").value="";save();render();};
 
@@ -1147,6 +1179,129 @@ function masukkanTvDbKeLaporan(){
   notice(`${added} item TV database masuk ke laporan${dup?`, ${dup} duplikat dilewati`:""}.`);
 }
 
+// ===== Database E-paper (pencarian otomatis) =====
+let epaperDbItems=[];
+function epochWibDb(v){
+  const m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if(m)return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-7,+m[5],+(m[6]||0));
+  return new Date(v).getTime();
+}
+function dalamRentangEpaper(v,r){
+  if(!r)return true;
+  const t=epochWibDb(v);
+  return !isNaN(t)&&t>=epochWibLocal(r.mulai)&&t<=epochWibLocal(r.selesai);
+}
+function entryDariEpaperDb(x){
+  return {id:x.id,url:x.tautan||x.url||"",title:x.judul||x.title||"",
+    media:x.media||mediaName(x.tautan||x.url||""),tgl:x.waktu_terbit_wib||""};
+}
+function renderEpaperDb(){
+  $("epaperDbInfo").textContent=epaperDbItems.length?
+    `Menampilkan ${epaperDbItems.length} e-paper dari database. Centang yang mau dipakai, lalu masukkan ke laporan atau tandai statusnya.`:
+    "Belum ada e-paper database yang tampil untuk rentang ini. Klik “Cari e-paper otomatis”; bila hasilnya kosong, berarti belum ada e-paper publik relevan yang lolos saringan.";
+  $("epaperDbList").innerHTML=epaperDbItems.length?epaperDbItems.map(x=>`
+  <div class="dbitem">
+    <input type="checkbox" data-epaperdb-check="${esc(x.id)}" aria-label="Pilih e-paper">
+    <div>
+      <span class="badge">${esc(x.media||"E-paper")}</span>
+      <span class="badge">E-paper</span>
+      <span class="badge">${esc(x.status||"baru")}</span>
+      <div><a href="${esc(x.tautan)}" target="_blank" rel="noopener">${esc(x.judul||x.tautan)}</a></div>
+      <div class="meta">Terbit ${esc(fmtWaktuDb(x.waktu_terbit_wib))}${x.kata_kunci?" • kata kunci: "+esc(x.kata_kunci):""}</div>
+      <div class="meta">${esc(x.tautan)}</div>
+      <div class="dbcontrols">
+        <button type="button" class="green" data-epaperdb-masukkan="${esc(x.id)}">Masukkan ke laporan</button>
+        <button type="button" class="secondary" data-epaperdb-tolak="${esc(x.id)}">Tolak</button>
+        <label>Status<select data-epaperdb-status="${esc(x.id)}">
+          ${["baru","dipilih","ditolak"].map(st=>`<option value="${st}"${x.status===st?" selected":""}>${st}</option>`).join("")}
+        </select></label>
+        <button type="button" class="secondary" data-epaperdb-simpan="${esc(x.id)}">Simpan ke Sheet</button>
+      </div>
+    </div>
+  </div>`).join(""):'<div class="empty">Belum ada e-paper database yang tampil.</div>';
+  document.querySelectorAll("[data-epaperdb-simpan]").forEach(b=>b.onclick=async()=>{
+    try{await simpanEpaperDbItem(b.dataset.epaperdbSimpan);renderEpaperDb();
+      notice("Status e-paper tersimpan ke Sheet.");}
+    catch(e){notice("Gagal menyimpan status e-paper: "+e.message);}
+  });
+  document.querySelectorAll("[data-epaperdb-masukkan]").forEach(b=>b.onclick=()=>{
+    const x=epaperDbItems.find(y=>y.id===b.dataset.epaperdbMasukkan);if(!x)return;
+    const masuk=gabungEpaperKeState(entryDariEpaperDb(x));
+    save();render();generate();
+    b.textContent=masuk?"✓ Masuk ke laporan":"Sudah ada di laporan";
+    notice(masuk?"E-paper masuk ke laporan bagian III. E Paper.":
+      "E-paper itu sudah ada di laporan (judul, media, dan tautan sama).");
+    simpanEpaperDbItem(x.id,"dipilih").then(renderEpaperDb).catch(()=>{});
+  });
+  document.querySelectorAll("[data-epaperdb-tolak]").forEach(b=>b.onclick=async()=>{
+    try{await simpanEpaperDbItem(b.dataset.epaperdbTolak,"ditolak");
+      renderEpaperDb();notice("E-paper ditandai ditolak.");}
+    catch(e){notice("Gagal menolak e-paper: "+e.message);}
+  });
+}
+async function muatEpaperDb(tanpaNotice){
+  try{
+    $("epaperDbInfo").textContent="Memuat e-paper dari database…";
+    const d=await apiGet({action:"epaper"});
+    const bebas=rentangAktif();
+    epaperDbItems=(d.epaper||[]).filter(x=>dalamRentangEpaper(x.waktu_terbit_wib,bebas));
+    renderEpaperDb();
+    if(!tanpaNotice)notice(`${epaperDbItems.length} e-paper dimuat dari database.`);
+    return epaperDbItems;
+  }catch(e){
+    $("epaperDbInfo").textContent="Gagal memuat e-paper: "+e.message;
+    if(!tanpaNotice)notice("Gagal memuat database e-paper: "+e.message);
+    throw e;
+  }
+}
+async function cariEpaperOtomatis(){
+  const btn=$("cariEpaper"),teksAsli=btn.textContent;
+  btn.disabled=true;btn.textContent="⏳ Mencari e-paper otomatis…";
+  $("epaperDbInfo").textContent="Mencari e-paper publik relevan Kemhan/TNI…";
+  try{
+    const d=await apiPost({action:"cariEpaper"});
+    await muatEpaperDb(true);
+    notice(`${d.pesan||"Pencarian e-paper selesai."} ${epaperDbItems.length} e-paper tampil untuk rentang laporan ini.`);
+  }catch(e){
+    $("epaperDbInfo").textContent="Gagal mencari e-paper otomatis: "+e.message;
+    notice("Gagal mencari e-paper otomatis: "+e.message);
+  }
+  btn.disabled=false;btn.textContent=teksAsli;
+}
+function epaperDbCheckedIds(){
+  return [...document.querySelectorAll("[data-epaperdb-check]:checked")].map(c=>c.dataset.epaperdbCheck);
+}
+async function simpanEpaperDbItem(id,statusPaksa){
+  const item=epaperDbItems.find(x=>x.id===id);if(!item)return;
+  const st=document.querySelector(`[data-epaperdb-status="${CSS.escape(id)}"]`);
+  const status=statusPaksa||(st?st.value:item.status||"baru");
+  await apiPost({action:"updateEpaper",id,status});
+  item.status=status;
+}
+async function tandaiEpaperMassal(status){
+  const ids=epaperDbCheckedIds();
+  if(!ids.length)return notice("Centang dulu e-paper yang mau ditandai ya.");
+  try{
+    for(const id of ids)await simpanEpaperDbItem(id,status);
+    renderEpaperDb();notice(`${ids.length} e-paper ditandai "${status}" dan tersimpan ke Sheet.`);
+  }catch(e){notice("Gagal menyimpan status e-paper: "+e.message);}
+}
+async function masukkanEpaperDbKeLaporan(){
+  const ids=new Set(epaperDbCheckedIds());
+  const dipilih=epaperDbItems.filter(x=>ids.has(x.id));
+  if(!dipilih.length)return notice("Centang dulu e-paper yang mau dimasukkan ya.");
+  let added=0,dup=0;
+  dipilih.forEach(x=>{
+    if(gabungEpaperKeState(entryDariEpaperDb(x)))added++;else dup++;
+  });
+  save();render();generate();
+  notice(`${added} e-paper masuk ke laporan bagian III. E Paper${dup?`, ${dup} duplikat dilewati`:""}.`);
+  try{
+    for(const x of dipilih)await simpanEpaperDbItem(x.id,"dipilih");
+    renderEpaperDb();
+  }catch(e){}
+}
+
 // Otomatis: format Online 08.00-21.00 memuat berita online tersimpan (status
 // dipilih) + berita TV; format Pagi 08.00-06.00 esoknya otomatis menambahkan
 // laporan TV dari database ke berita online tersimpan yang sama.
@@ -1161,9 +1316,10 @@ async function otomatisGabung(){
     // Format Online 08.00-21.00: berita TV TIDAK ditambahkan otomatis,
     // itu pilihan pengguna (tombol Muat berita TV di bagian 5).
     // Format Pagi 08.00-06.00: laporan TV otomatis ditambahkan.
-    const [dBerita,dTv]=await Promise.all([
+    const [dBerita,dTv,dEpaper]=await Promise.all([
       apiGet({action:"berita",status:"dipilih"}),
-      f==="pagi"?apiGet({action:"tv"}):Promise.resolve({tv:[]})
+      f==="pagi"?apiGet({action:"tv"}):Promise.resolve({tv:[]}),
+      apiGet({action:"epaper"}).catch(()=>({epaper:[]}))
     ]);
     dBerita.berita=(dBerita.berita||[]).filter(x=>dalamRentang(x.waktu_terbit_wib,r));
     dTv.tv=(dTv.tv||[]).filter(x=>dalamRentang(x.jam_tayang_wib,r));
@@ -1178,12 +1334,16 @@ async function otomatisGabung(){
     (dTv.tv||[]).filter(x=>x.status!=="ditolak").forEach(x=>{
       if(gabungTvKeState(entryDariTvDb(x)))addT++;
     });
+    let addE=0;
+    (dEpaper.epaper||[]).filter(x=>x.status!=="ditolak"&&dalamRentangEpaper(x.waktu_terbit_wib,r)).slice(0,10).forEach(x=>{
+      if(gabungEpaperKeState(entryDariEpaperDb(x)))addE++;
+    });
     await pendekkanTautan(state.links);
     save();render();generate();
     notice(f==="online"
       ?(addB?`Otomatis termuat: ${addB} berita online tersimpan masuk laporan. Berita TV tidak ditambahkan otomatis, itu pilihan pengguna lewat tombol Muat berita TV di bagian 5.`
         :"Belum ada berita online berstatus dipilih pada rentang ini, jadi laporan masih kosong. Centang berita di bagian 2 Database Berita, lalu klik Masukkan tercentang ke laporan.")
-      :`Otomatis tergabung: ${addB} berita online tersimpan + ${addT} item TV masuk laporan. Periksa lagi sebelum dikirim ya.`);
+      :`Otomatis tergabung: ${addB} berita online tersimpan + ${addT} item TV + ${addE} e-paper masuk laporan. Periksa lagi sebelum dikirim ya.`);
   }catch(e){notice("Gagal memuat otomatis: "+e.message);}
 }
 $("format").addEventListener("change",otomatisGabung);
@@ -1193,7 +1353,7 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
   if(btn){btn.disabled=true;btn.textContent="⏳ Membuat laporan otomatis…";}
   try{
     const r=rentangAktif();
-    const [dBerita,dTv]=await Promise.all([apiGet({action:"berita"}),apiGet({action:"tv"})]);
+    const [dBerita,dTv,dEpaper]=await Promise.all([apiGet({action:"berita"}),apiGet({action:"tv"}),apiGet({action:"epaper"}).catch(()=>({epaper:[]}))]);
     const berita=(dBerita.berita||[])
       .filter(x=>x.status!=="ditolak"&&dalamRentang(x.waktu_terbit_wib,r))
       .sort((a,b)=>(Number(b.skor_relevansi)||0)-(Number(a.skor_relevansi)||0))
@@ -1209,6 +1369,10 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
     (dTv.tv||[]).filter(x=>x.status!=="ditolak"&&dalamRentang(x.jam_tayang_wib,r)).forEach(x=>{
       if(gabungTvKeState(entryDariTvDb(x)))addT++;
     });
+    let addE=0;
+    (dEpaper.epaper||[]).filter(x=>x.status!=="ditolak"&&dalamRentangEpaper(x.waktu_terbit_wib,r)).slice(0,10).forEach(x=>{
+      if(gabungEpaperKeState(entryDariEpaperDb(x)))addE++;
+    });
     await pendekkanTautan(state.links);
     save();render();
     const kandidat=candidates();
@@ -1222,7 +1386,7 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
     generate();
     try{await simpanLaporanDb();}catch(e){}
     if(window.bukaBagianHasil)bukaBagianHasil();document.getElementById("preview").scrollIntoView({behavior:"smooth"});
-    notice(`Laporan otomatis jadi: ${addB} berita online + ${addT} item TV masuk dan laporan tersimpan ke database. Periksa di bagian 8, lalu Kirim ke WhatsApp.`);
+    notice(`Laporan otomatis jadi: ${addB} berita online + ${addT} item TV + ${addE} e-paper masuk dan laporan tersimpan ke database. Periksa di bagian 8, lalu Kirim ke WhatsApp.`);
   }catch(e){notice("Gagal membuat laporan otomatis: "+e.message);}
   if(btn){btn.disabled=false;btn.textContent=teksAsli;}
 }
@@ -1230,6 +1394,13 @@ document.querySelectorAll(".laporanOtomatisBtn").forEach(b=>
   b.onclick=()=>laporanOtomatisPenuh(b.dataset.formatOtomatis,b));
 
 $("muatTvDb").onclick=muatTvDb;
+$("cariEpaper").onclick=cariEpaperOtomatis;
+$("muatEpaperDb").onclick=()=>muatEpaperDb();
+$("pilihSemuaEpaperDb").onclick=()=>document.querySelectorAll("[data-epaperdb-check]").forEach(c=>c.checked=true);
+$("masukkanEpaperDb").onclick=masukkanEpaperDbKeLaporan;
+$("tandaiEpaperDipilih").onclick=()=>tandaiEpaperMassal("dipilih");
+$("tandaiEpaperDitolak").onclick=()=>tandaiEpaperMassal("ditolak");
+$("tandaiEpaperBaru").onclick=()=>tandaiEpaperMassal("baru");
 $("pilihSemuaTvDb").onclick=()=>document.querySelectorAll("[data-tvdb-check]").forEach(c=>c.checked=true);
 $("masukkanTvDb").onclick=masukkanTvDbKeLaporan;
 $("tandaiTvDipilih").onclick=()=>tandaiTvMassal("dipilih");
