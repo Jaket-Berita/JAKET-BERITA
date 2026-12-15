@@ -45,7 +45,12 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 .userbar a.btnlink{background:linear-gradient(180deg,#f3d3a7,var(--gold) 55%,#c98a45);color:#1a1405;border-radius:9px;padding:8px 12px;font-weight:800;text-decoration:none}
 .userbar a.btnlink.secondary{background:linear-gradient(180deg,#eecfcb,#f3dedd);color:var(--text)}
 a{color:#8a3a44}a:visited{color:#8a3a44}
-/* kilau-mengkilat */header{position:relative;overflow:hidden}header::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.45) 45%,transparent 62%);pointer-events:none}button{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -8px 16px rgba(0,0,0,.12),0 6px 16px rgba(124,48,60,.28)}section{box-shadow:0 12px 30px rgba(124,48,60,.16),inset 0 1px 0 #fff}</style>
+/* kilau-mengkilat */header{position:relative;overflow:hidden}header::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.45) 45%,transparent 62%);pointer-events:none}button{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -8px 16px rgba(0,0,0,.12),0 6px 16px rgba(124,48,60,.28)}section{box-shadow:0 12px 30px rgba(124,48,60,.16),inset 0 1px 0 #fff}
+.kembali-portal{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:12px;padding:10px 16px;background:linear-gradient(180deg,#f3d3a7,#d9a05b 55%,#c98a45);color:#1a1405!important;border:2px solid rgba(255,255,255,.75);border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.28);position:relative;z-index:1}
+.kembali-portal:hover,.kembali-portal:focus-visible{filter:brightness(1.08);outline:3px solid #fff;outline-offset:2px}
+@media(max-width:640px){.kembali-portal{width:100%;max-width:360px}}
+@media print{.kembali-portal{display:none!important}}
+</style>
 </head>
 <body>
 <header>
@@ -54,6 +59,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
   <h1>🧥 JAKET-BERITA <span>— Kelola Akun</span></h1>
   <div class="sub"><strong>Kementerian Pertahanan Republik Indonesia</strong> • Biro Informasi Pertahanan</div>
   <div class="sub">Halaman khusus Administrator untuk membuat, mengubah, mereset kata sandi, dan menonaktifkan akun petugas Piket Online, serta menjawab pertanyaan ke Dek M.</div>
+  <a class="kembali-portal" href="https://jaket-berita.github.io/JAKET-BERITA/portal.html">← Kembali ke Portal</a>
   <div class="userbar" id="userBar" hidden>
     <span class="userinfo" id="userInfo"></span>
     <a class="btnlink secondary" href="index.html">Kembali ke aplikasi utama</a>
