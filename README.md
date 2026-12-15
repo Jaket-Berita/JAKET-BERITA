@@ -142,14 +142,10 @@ Aplikasi sekarang memakai akun petugas:
    sesi dan token reset juga hanya disimpan hash-nya (tab **Sesi**).
 7. Token API lama tetap diterima sebagai jalan masuk cadangan di
    bagian 2, tetapi petugas sehari-hari cukup login dengan akunnya.
-8. **Kode perangkat khusus Administrator (Bang Best):** kode sekali
-   pakai berlaku 24 jam dibuat lewat API `buatKodePerangkat`
-   (Administrator/token API). Membuka tautan `#perangkat=<kode>` atau
-   memasukkan kode di layar login menyimpan sesi perangkat 365 hari di
-   browser itu, sehingga aplikasi terbuka langsung tanpa login.
-   Jangan klik **Keluar** atau menghapus data browser bila ingin sesi
-   perangkat tetap tersimpan. Kode hanya disimpan hash-nya di tab
-   **KodePerangkat** dan tidak bisa dipakai ulang.
+8. **Login otomatis untuk semua petugas:** cukup login biasa sekali;
+   sesi 365 hari tersimpan di browser perangkat itu sehingga aplikasi
+   berikutnya langsung masuk tanpa ketik ulang dan tanpa kode apa pun.
+   Klik **Keluar** untuk menghapus sesi, misalnya di perangkat bersama.
 
 ## Tanya Dek M
 
