@@ -115,7 +115,11 @@ bulanan setiap **tanggal 1 sekitar pukul 01.00 WIB**:
 Aplikasi sekarang memakai akun petugas:
 
 1. Buka aplikasi, masuk dengan **username dan kata sandi** pada layar
-   login. Sesi berlaku 7 hari dan tersimpan di browser.
+   login. **Login otomatis:** sesi berlaku 365 hari dan tersimpan di
+   browser perangkat ini, jadi berikutnya aplikasi langsung masuk
+   tanpa ketik ulang. Kata sandi tidak disimpan; yang tersimpan token
+   sesi (di server hanya hash-nya). Klik **Keluar** untuk mencabut
+   sesi; akun yang dinonaktifkan Administrator otomatis ditolak.
 2. Akun baru (termasuk Administrator awal `bangbest`) wajib mengganti
    kata sandi awal saat login pertama.
 3. Lupa kata sandi: klik **Lupa kata sandi?**, isi username atau email

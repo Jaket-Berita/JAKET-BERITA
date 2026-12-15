@@ -81,7 +81,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <button id="btnLogin" type="button">Masuk</button>
     <a class="btnlink secondary" href="index.html" style="background:linear-gradient(180deg,#eecfcb,#f3dedd);color:var(--text);border-radius:9px;padding:10px 14px;font-weight:800;text-decoration:none">Kembali ke aplikasi utama</a>
   </div>
-  <div id="loginInfo" class="small" style="margin-top:10px">Halaman ini khusus Administrator. Lupa kata sandi? Gunakan tautan reset di halaman utama.</div>
+  <div id="loginInfo" class="small" style="margin-top:10px">🔐 <b>Login otomatis aktif:</b> cukup login sekali di perangkat ini, berikutnya langsung masuk tanpa ketik ulang (berlaku 365 hari); klik <b>Keluar</b> untuk menghapus sesi. Halaman ini khusus Administrator. Lupa kata sandi? Gunakan tautan reset di halaman utama.</div>
 </section>
 
 <section id="gantiSandiSection" hidden>
@@ -360,6 +360,7 @@ $("btnMuatPertanyaan").onclick=muatPertanyaan;
 
 (async function initAdmin(){
   if(!localStorage.getItem("piketSesi")){tampilkanLogin();return;}
+  tampilkanLogin("Masuk otomatis… memeriksa sesi tersimpan di perangkat ini.");
   try{
     const d=await apiPost({action:"profil"});
     localStorage.setItem("piketPengguna",JSON.stringify(d.pengguna));
