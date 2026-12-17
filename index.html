@@ -59,7 +59,12 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 .tanya-kirim{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:rgba(0,0,0,.18)}
 .tanya-kirim input{flex:1}
 .tanya-kirim button{flex:0 0 auto}
-@media(max-width:640px){h1{font-size:24px}.row>*{flex:1 1 100%}.row button{flex:1}}
+.laporan-otomatis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.laporanOtomatisBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:104px;padding:16px 12px;border-radius:14px;text-align:center;line-height:1.3}
+.laporanOtomatisBtn .lap-judul{display:block;font-size:20px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+.laporanOtomatisBtn .lap-jam{display:block;font-size:16px;font-weight:800;white-space:nowrap}
+.laporanOtomatisBtn .lap-tujuan{display:block;font-size:14px;font-weight:700;opacity:.85;white-space:nowrap}
+@media(max-width:640px){h1{font-size:24px}.row>*{flex:1 1 100%}.row button{flex:1}.laporan-otomatis{grid-template-columns:1fr}.laporanOtomatisBtn{min-height:96px;padding:14px 12px}.laporanOtomatisBtn .lap-judul{font-size:19px}.laporanOtomatisBtn .lap-jam{font-size:16px}}
 a{color:#8a3a44}a:visited{color:#8a3a44}
 .lipat>h2{cursor:pointer}.lipat.tertutup>*:not(h2){display:none}.lipat>h2::after{content:" ▾";float:right}.lipat.tertutup>h2::after{content:" ▸"}/* kilau-mengkilat */header{position:relative;overflow:hidden}header::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.45) 45%,transparent 62%);pointer-events:none}button{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -8px 16px rgba(0,0,0,.12),0 6px 16px rgba(124,48,60,.28)}section{box-shadow:0 12px 30px rgba(124,48,60,.16),inset 0 1px 0 #fff}
 .kembali-portal{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:12px;padding:10px 16px;background:linear-gradient(180deg,#f3d3a7,#d9a05b 55%,#c98a45);color:#1a1405!important;border:2px solid rgba(255,255,255,.75);border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.28);position:relative;z-index:1}
@@ -172,10 +177,10 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
   <div class="row"><button id="kosongkanRentang" type="button" class="secondary">Kosongkan jam bebas</button>
 </div>
   <p class="small" style="margin:12px 0 6px"><b>⚡ Laporan otomatis (satu klik)</b> — pilih jenisnya:</p>
-  <div class="row">
-    <button type="button" class="laporanOtomatisBtn" data-format-otomatis="laporan1" style="flex:1;font-size:18px;padding:16px;border-radius:14px">📰 LAPORAN 1<br><small>08.00–18.00 • Karo Infohan</small></button>
-    <button type="button" class="laporanOtomatisBtn" data-format-otomatis="laporan2" style="flex:1;font-size:18px;padding:16px;border-radius:14px">📰 LAPORAN 2<br><small>18.00–21.00 • Karo Infohan</small></button>
-    <button type="button" class="laporanOtomatisBtn" data-format-otomatis="laporan3" style="flex:1;font-size:18px;padding:16px;border-radius:14px">📰 LAPORAN 3<br><small>08.00–06.00 esoknya • Kabag Opini</small></button>
+  <div class="laporan-otomatis">
+    <button type="button" class="laporanOtomatisBtn" data-format-otomatis="laporan1"><span class="lap-judul">📰 LAPORAN 1</span><span class="lap-jam">08.00–18.00 WIB</span><span class="lap-tujuan">Karo Infohan</span></button>
+    <button type="button" class="laporanOtomatisBtn" data-format-otomatis="laporan2"><span class="lap-judul">📰 LAPORAN 2</span><span class="lap-jam">18.00–21.00 WIB</span><span class="lap-tujuan">Karo Infohan</span></button>
+    <button type="button" class="laporanOtomatisBtn" data-format-otomatis="laporan3"><span class="lap-judul">📰 LAPORAN 3</span><span class="lap-jam">08.00–06.00 WIB esoknya</span><span class="lap-tujuan">Kabag Opini</span></button>
   </div>
   <p class="small">Satu klik: Laporan 1/2 memuat berita online + media sosial dari database (tanpa TV/e-paper otomatis) dan menyusun rangkuman infografis; Laporan 3 memuat berita TV/running text, online, media sosial, dan e-paper lalu menyusun uraian dan saran. Laporan otomatis selalu mulai dari bersih (berita lama di aplikasi dikosongkan dulu) dan hanya memuat berita dalam rentang formatnya. Laporan jadi dan tersimpan ke database. Tinggal periksa, buat infografisnya di bagian 8 untuk Laporan 1/2 (Laporan 3 tidak memakai infografis), lalu Kirim ke WhatsApp.</p>
 </section>
