@@ -1319,12 +1319,23 @@ async function masukkanSatuKeJudul(id,btn){
   }catch(e){if(btn)btn.textContent=awal;notice("Gagal memasukkan ke Judul Berita: "+e.message);}
   if(btn)btn.disabled=false;
 }
+function paramsRentangBerita(r){
+  // API berita membandingkan waktu_terbit_wib sebagai teks WIB
+  // "YYYY-MM-DD HH:mm:ss" dan hanya mengembalikan 1000 baris pertama.
+  // Tanpa dari/sampai, berita hari ini kalah oleh ribuan berita lama
+  // sehingga Laporan 1/2/3 kosong. Kirim rentang laporan terpilih
+  // (tanggal + jam persis format) agar yang kembali hanya berita
+  // dalam rentang itu; filter anti-lawas di klien tetap memeriksa ulang.
+  if(!r)return{};
+  const f=v=>String(v).replace("T"," ")+":00";
+  return{dari:f(r.mulai),sampai:f(r.selesai)};
+}
 async function muatDb(){
   try{
     $("dbInfo").textContent="Memuat berita dari database…";
-    const params={action:"berita"};
-    const st=$("dbStatus").value;if(st)params.status=st;
     const bebas=rentangAktif();
+    const params={action:"berita",...paramsRentangBerita(bebas)};
+    const st=$("dbStatus").value;if(st)params.status=st;
     const d=await apiGet(params);
     dbItems=(d.berita||[]).filter(x=>dalamRentang(x.waktu_terbit_wib,bebas));renderDb();
     notice(`${dbItems.length} berita dimuat dari database.`);
@@ -1786,7 +1797,7 @@ async function otomatisGabung(){
       :`Memuat otomatis ${namaFormat(f)}: berita online tersimpan + media sosial (tanpa TV/e-paper otomatis)…`);
     const r=rentangAktif();
     const [dBerita,dTv,dEpaper,dSosial]=await Promise.all([
-      apiGet({action:"berita",status:"dipilih"}),
+      apiGet({action:"berita",status:"dipilih",...paramsRentangBerita(r)}),
       f==="laporan3"?apiGet({action:"tv"}):Promise.resolve({tv:[]}),
       f==="laporan3"?apiGet({action:"epaper"}).catch(()=>({epaper:[]})):Promise.resolve({epaper:[]}),
       apiGet({action:"sosial"}).catch(()=>({sosial:[]}))
@@ -1837,7 +1848,7 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
     $("menonjol").value="";$("analisa").value="";$("saran").value="";$("preview").value="";
     save();render();perbaruiInfoLawas();
     const r=rentangAktif();
-    const [dBerita,dTv,dEpaper,dSosial]=await Promise.all([apiGet({action:"berita"}),fOtomatis==="laporan3"?apiGet({action:"tv"}):Promise.resolve({tv:[]}),fOtomatis==="laporan3"?apiGet({action:"epaper"}).catch(()=>({epaper:[]})):Promise.resolve({epaper:[]}),apiGet({action:"sosial"}).catch(()=>({sosial:[]}))]);
+    const [dBerita,dTv,dEpaper,dSosial]=await Promise.all([apiGet({action:"berita",...paramsRentangBerita(r)}),fOtomatis==="laporan3"?apiGet({action:"tv"}):Promise.resolve({tv:[]}),fOtomatis==="laporan3"?apiGet({action:"epaper"}).catch(()=>({epaper:[]})):Promise.resolve({epaper:[]}),apiGet({action:"sosial"}).catch(()=>({sosial:[]}))]);
     const berita=(dBerita.berita||[])
       .filter(x=>x.status!=="ditolak"&&dalamRentang(x.waktu_terbit_wib,r))
       .sort((a,b)=>(Number(b.skor_relevansi)||0)-(Number(a.skor_relevansi)||0))

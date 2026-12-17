@@ -23,8 +23,13 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
     menyimpan laporan ke database. Uraian/saran tetap bisa disunting manual.
     Nilai format lama pada tautan (`sore`/`online`/`whatsapp`/`pagi`)
     dipetakan aman ke Laporan 1/2/2/3. Jam bebas tetap bisa dipakai.
-  - **Anti-lawas:** hanya item dengan waktu terbit/tayang di dalam
-    rentang aktif yang masuk hitungan, rangkuman, dan infografis;
+  - **Anti-lawas:** hanya item dengan tanggal + jam terbit/tayang di
+    dalam rentang laporan terpilih yang masuk hitungan, rangkuman,
+    dan infografis. Pemuatan berita dari database mengirim parameter
+    `dari`/`sampai` persis rentang itu ke API (API hanya mengembalikan
+    1000 baris pertama, jadi tanpa rentang berita hari ini kalah oleh
+    berita lama dan laporan kosong), lalu aplikasi memeriksa ulang
+    tanggal + jam tiap item di klien;
     item lawas/di luar rentang dan tanpa tanggal dilewati dengan
     pemberitahuan jumlahnya di bagian 8. Laporan otomatis satu klik
     mulai dari bersih (state lama dikosongkan), mengganti
