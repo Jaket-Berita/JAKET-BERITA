@@ -213,9 +213,9 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <div><label for="apiToken">Token API cadangan (tersimpan hanya di browser ini)</label><input type="password" id="apiToken" placeholder="Masukkan token API" autocomplete="off"></div>
     <div><label for="dbStatus">Filter status</label>
       <select id="dbStatus"><option value="">Semua status</option><option value="baru">Baru</option><option value="dipilih">Dipilih</option><option value="ditolak">Ditolak</option></select></div>
-    <div><label for="dbCari">Cari judul / media / kata kunci</label><input id="dbCari" placeholder="Contoh: Menhan, Antara, Papua"></div>
+    <div><label for="dbCari">Cari judul / media / kata kunci / kategori DMI</label><input id="dbCari" placeholder="Contoh: Menhan, Antara, Papua, Alutsista, Hankam"></div>
   </div>
-  <p class="small">Biasanya petugas cukup login dengan akunnya; token API hanya jalan masuk cadangan. Token tidak ditulis di aplikasi/repo dan hanya tersimpan di localStorage browser ini. Filter tanggal dan jam mengikuti pengaturan tanggal &amp; jam laporan di bagian 1.</p>
+  <p class="small">Berita diambil mandiri oleh <b>Dek M Insight</b> dari sumber publik (Google News, RSS media besar, e-paper publik, media sosial publik, YouTube TV resmi) tanpa login Digivla, lengkap dengan kategori DMI (TNI, Kemhan, Hankam, Alutsista, Geopolitik, dan lain-lain) serta tonalitas. Biasanya petugas cukup login dengan akunnya; token API hanya jalan masuk cadangan. Token tidak ditulis di aplikasi/repo dan hanya tersimpan di localStorage browser ini. Filter tanggal dan jam mengikuti pengaturan tanggal &amp; jam laporan di bagian 1.</p>
   <div class="row">
     <button id="muatDb" type="button">Muat berita dari database</button>
     <button id="pilihSemuaDb" type="button" class="secondary">Centang semua yang tampil</button>
@@ -1296,15 +1296,34 @@ function htmlInfografisPdf(berfoto){
     if(cocok){cocok.items.push(x);tok.forEach(w=>cocok.token.add(w));}
     else klaster.push({judul:x.judul||x.isu||"Berita Kemhan-TNI",isu:x.isu||"",items:[x],token:new Set(tok)});
   });
-  const isuList=klaster.map(c=>{
+  // Skor isu DMI (Dek M Insight): Volume 40% + Kecepatan 20% +
+  // Negatif 20% + Jangkauan 20%, ternormalisasi antar-isu.
+  const skorIsuDMI=(volume,kecepatan,negatif,jangkauan)=>{
+    const jepit=x=>Math.max(0,Math.min(1,Number(x)||0));
+    return Math.round(100*(0.4*jepit(volume)+0.2*jepit(kecepatan)+
+      0.2*jepit(negatif)+0.2*jepit(jangkauan))*10)/10;};
+  const waktuTerbaruIsu=Math.max(0,...online.map(x=>
+    epochItemWib(waktuItem(x))||0));
+  const isuMentah=klaster.map(c=>{
     const t=hitungTonalitas(c.items);
     const media=[...new Set(c.items.map(x=>domainDari(x.url)||namaGrupBerita(x)).filter(Boolean))];
     const hitungKata={};
     c.items.forEach(x=>tokenJudul(x.judul).forEach(w=>{hitungKata[w]=(hitungKata[w]||0)+1;}));
     const kataKunci=Object.entries(hitungKata).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([w])=>w);
-    return{judul:c.judul,items:c.items,n:c.items.length,media,
+    // Kecepatan: bahan 3 jam terakhir rentang laporan.
+    const segar=c.items.filter(x=>{
+      const e=epochItemWib(waktuItem(x))||0;
+      return e&&waktuTerbaruIsu&&e>=waktuTerbaruIsu-3*3600*1000;}).length;
+    return{judul:c.judul,items:c.items,n:c.items.length,media,segar,
       pos:t.Positif,net:t.Netral,neg:t.Negatif,tonTotal:t.total,kataKunci};
-  }).sort((a,b)=>b.n-a.n||b.media.length-a.media.length);
+  });
+  const maksN=Math.max(1,...isuMentah.map(x=>x.n));
+  const maksSegar=Math.max(1,...isuMentah.map(x=>x.segar));
+  const maksMediaIsu=Math.max(1,...isuMentah.map(x=>x.media.length));
+  const isuList=isuMentah.map(x=>({...x,
+    skorDMI:skorIsuDMI(x.n/maksN,x.segar/maksSegar,
+      x.tonTotal?x.neg/x.tonTotal:0,x.media.length/maksMediaIsu)}))
+    .sort((a,b)=>b.skorDMI-a.skorDMI||b.n-a.n);
   const totalArtikelIsu=isuList.reduce((s,x)=>s+x.n,0);
   const persenDari=(n,d)=>d?persenInfo(n,d):"0,0";
   const porsiPos=x=>x.tonTotal?x.pos/x.tonTotal*100:0;
@@ -1404,7 +1423,7 @@ function htmlInfografisPdf(berfoto){
         ${isuRisiko?`<li>Isu berisiko: "${esc(potong(isuRisiko.judul,80))}" dengan porsi negatif ${persenDari(isuRisiko.neg,isuRisiko.tonTotal)}%.</li>`:"<li>Belum tercatat isu berisiko bernuansa negatif.</li>"}
         <li>${Math.min(8,isuList.length)} isu ditampilkan.</li>
       </ul></div></div>`,
-    "Isu dibentuk dari judul bahan media online terpilih dalam rentang tanggal dan jam laporan.");
+    "Isu dibentuk dari judul bahan terpilih dalam rentang laporan; urutan skor DMI Dek M Insight: Volume 40%, Kecepatan 20%, Negatif 20%, Jangkauan 20%.");
 
   // --- Berita Menonjol ---
   const beritaMenonjol=halaman("Berita Menonjol",isuMenonjol?`<div class="menonjol-grid">
@@ -2149,7 +2168,8 @@ function renderDb(){
       <span class="badge ${kategoriDbKeApp(x.kategori)}">${esc(x.kategori||"Amatir")}</span>
       <span class="badge">${esc(x.status||"baru")}</span>
       ${x.menonjol?'<span class="badge">menonjol</span>':""}
-      ${tonalitasItem(x)?`<span class="badge">Digivla · tonalitas ${esc(tonalitasItem(x))}</span>`:""}
+      ${tonalitasItem(x)?`<span class="badge">${/dek m insight/i.test(String(x.catatan||"")+" "+String(x.sumber||""))?"Dek M Insight":"Digivla"} · tonalitas ${esc(tonalitasItem(x))}</span>`:""}
+      ${x.kategori_digivla?`<span class="badge">Kategori DMI: ${esc(x.kategori_digivla)}</span>`:""}
       <strong>${esc(x.media||x.domain||"Media")}</strong>
       <div><a href="${esc(x.tautan)}" target="_blank" rel="noopener">${esc(x.judul||x.tautan)}</a></div>
       <div class="meta">${esc(fmtWaktuDb(x.waktu_terbit_wib))} • kata kunci: ${esc(x.kata_kunci||"-")} • skor ${esc(x.skor_relevansi??"-")}</div>
