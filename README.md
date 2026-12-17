@@ -5,10 +5,19 @@ Administrator) untuk piket monitoring
 berita Kemhan/TNI, dibuat dari nol menggantikan tampilan lama
 Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
 
+Nama aplikasi piket tetap **Jaket-Berita**. Bagian laporan dan
+infografisnya memakai nama:
+
+**DMI (Defense Media Insight)**
+**Dek M Insight**
+
+Nama bertumpuk itu tampil di kepala aplikasi, bagian laporan dan
+hasil laporan/infografis, sampul infografis PDF, dan infografis PNG.
+
 ## Fitur
 
 - Jam WIB berjalan dan jadwal piket 06.00–08.00 esok harinya.
-- Tiga format laporan baru 18 Desember 2026 (versi 2026.12.18-tanggal-jam),
+- Tiga format laporan baru 18 Desember 2026 (versi 2026.12.18-dmi-dek-m-insight),
   mengikuti contoh Bang Best produk pertama Defense Media Insight (DMI)
   dari Digivla:
   - **LAPORAN 1 (Online & Medsos)** 08.00–18.00, selamat sore ke Karo
