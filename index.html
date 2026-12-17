@@ -1232,6 +1232,8 @@ function htmlInfografisPdf(berfoto){
   const menonjol=$("menonjol").value.trim()||(dominan.length?dominan[0][0]:(S.links[0]?S.links[0].judul:"Berita Kemhan-TNI"));
   const fokus=dominan.length?dominan.slice(0,2).map(([isu])=>isu).join("; "):menonjol;
   const periode=judulPeriodeLaporan().periode;
+  const tglLaporan=(rentangAktif()&&rentangAktif().mulai?rentangAktif().mulai.slice(0,10):"")||($("tglMulai")?$("tglMulai").value:"");
+  const namaBerkasPdf="Laporan-Monitoring-Berita"+(tglLaporan?"-"+tglLaporan:"");
   const risiko=risikoInfografis();
   const ton=hitungTonalitas([...S.links,...S.sosial]);
   const adaDigivla=ton.digivla>0;
@@ -1382,11 +1384,16 @@ function htmlInfografisPdf(berfoto){
     ?`<h4>Lampiran D: Media Elektronik (TV &amp; Radio) · ${S.tv.length}</h4>`+S.tv.map(x=>`<div class="lamp"><b>${esc(x.station||"TV")}</b> — ${esc(x.title||"")} ${x.url?`<a href="${esc(x.url)}">${esc(String(x.url).replace(/^https?:\/\//,"").slice(0,64))}</a>`:""}</div>`).join("")
      +`<h4>Lampiran E: E-Paper / Media Cetak · ${S.epaper.length}</h4>`+S.epaper.map(x=>`<div class="lamp"><b>${esc(x.media||"E-Paper")}</b> — ${esc(x.title||x.judul||"")} ${x.url?`<a href="${esc(x.url)}">${esc(String(x.url).replace(/^https?:\/\//,"").slice(0,64))}</a>`:""}</div>`).join("")
     :"";
-  const isiHtml=`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Infografis ${esc(namaFormat(f))} — Laporan Monitoring Berita Kemhan-TNI</title><style>
+  const isiHtml=`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(namaBerkasPdf)}</title><style>
 @page{size:A4 landscape;margin:10mm}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;color:#2c1c20;background:#f7f1ee}
 .petunjuk{background:#fff7e0;border:1px solid #d9a05b;border-radius:8px;padding:10px 12px;font-family:system-ui,sans-serif;font-size:13px;margin:10px}
-@media print{.petunjuk{display:none}.page{page-break-after:always}}
+@media screen{body{padding-bottom:128px}}
+.tombol-cetak-wrap{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(58,35,40,.88) 38%);font-family:system-ui,sans-serif}
+.tombol-cetak{appearance:none;border:2px solid #f3d3a7;border-radius:999px;background:linear-gradient(180deg,#9c4a55,#5d0d18);color:#fff;font-family:system-ui,sans-serif;font-size:19px;font-weight:800;line-height:1.2;padding:16px 30px;min-height:56px;min-width:min(92vw,420px);box-shadow:0 10px 28px rgba(0,0,0,.38);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tombol-cetak:active{transform:scale(.98)}
+.petunjuk-cetak{color:#fff;font-size:13px;line-height:1.4;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.7);max-width:92vw}
+@media print{.petunjuk,.tombol-cetak-wrap{display:none!important}.page{page-break-after:always}}
 .page{background:linear-gradient(160deg,#fffaf8,#f9efec);padding:26px 34px;position:relative;overflow:hidden}
 @media print{.page{min-height:170mm}}
 .cover{background:radial-gradient(900px 420px at 15% 0%,#9c4a55,transparent 65%),linear-gradient(150deg,#5d0d18,#7c303c 60%,#3a2328);color:#fff}
@@ -1437,7 +1444,8 @@ ul{margin:8px 0;padding-left:20px}
 .cover .nomor-halaman{color:#f3d3a7}
 @media(max-width:700px){.page{padding:20px 16px}.cover .koplembaga img{width:48px;height:48px}.foto-sampul{height:220px}.foto-sampul.foto-logo{height:190px}.cover-bawah{grid-template-columns:1fr}.grid2,.grid3{grid-template-columns:1fr}.foto-bedah{height:170px}h2{font-size:24px}.barrow{grid-template-columns:110px 1fr 34px;font-size:12.5px}.tabel{font-size:12px}.donut{width:190px;height:190px}}
 </style></head><body>
-<div class="petunjuk">Infografis ${esc(namaFormat(f))} seperti contoh: pada jendela cetak pilih tujuan <strong>Simpan sebagai PDF</strong>, kertas A4 mendatar (landscape). Di HP: Bagikan/Cetak lalu Simpan ke berkas.</div>
+<div class="petunjuk">Infografis ${esc(namaFormat(f))} seperti contoh. Di HP maupun komputer, ketuk tombol <strong>🖨️ Cetak / Simpan PDF</strong> di bawah, lalu pilih tujuan <strong>Simpan sebagai PDF</strong>, kertas A4 mendatar (landscape). Nama berkasnya ${esc(namaBerkasPdf)}.pdf.</div>
+<div class="tombol-cetak-wrap"><button type="button" class="tombol-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button><div class="petunjuk-cetak">Di HP: ketuk tombol ini, lalu pilih <strong>Simpan sebagai PDF</strong>.</div></div>
 <section class="page cover">
   <div class="koplembaga">${logo?`<img src="${logo}" alt="Logo Kementerian Pertahanan">`:""}<div><b>Kementerian Pertahanan</b><br>Republik Indonesia</div></div>
   ${blokFoto(fotoSampul,"foto-sampul",logo)}
@@ -1502,8 +1510,7 @@ $("buatInfografis").onclick=async()=>{
   const html=htmlInfografisPdf(berfoto);
   if(!html){w.close();return notice("Laporan 3 juga berinfografis seperti contoh DMI Digivla, lengkap timeline media elektronik dan analisis e-paper.");}
   w.document.open();w.document.write(html);w.document.close();w.focus();
-  setTimeout(()=>{try{w.print();}catch(e){}},1400);
-  notice("Infografis "+namaFormat(formatAktif())+" dibuka. Simpan sebagai PDF A4 mendatar ya.");
+  notice("Infografis "+namaFormat(formatAktif())+" dibuka. Ketuk tombol Cetak / Simpan PDF di bawah infografis, lalu pilih Simpan sebagai PDF A4 mendatar ya.");
 };
 $("buatInfografisPng").onclick=()=>{
   const SInfo=stateLaporan();if(!SInfo.links.length&&!SInfo.sosial.length)return notice("Belum ada berita dalam rentang laporan ini. "+teksInfoLawas(SInfo));
@@ -2785,7 +2792,7 @@ const BASIS_TANYA=[
  {kata:["lawas","berita lama","berita kemarin","di luar rentang","anti lawas","berita ikut masuk"],
   jawab:"Sudah ada anti-lawas ya: hanya berita dengan waktu terbit/tayang di dalam rentang laporan yang masuk hitungan, rangkuman, dan infografis. Berita lawas/di luar rentang dan berita tanpa tanggal dilewati dan jumlahnya diberitahukan di bagian 8. Laporan otomatis satu klik selalu mulai dari bersih, jadi berita lama di aplikasi tidak ikut. Mengganti format atau tanggal juga mengeluarkan berita di luar rentang baru. Berita yang sengaja dimasukkan manual tanpa tanggal ditandai \u201cmanual tanpa tanggal\u201d dan hanya dipakai manual; laporan otomatis tidak membawanya."},
  {kata:["infografis","gambar laporan","pdf infografis"],
-  jawab:"Infografis untuk Laporan 1, 2, dan 3 ya: di bagian 8 klik Buat Infografis (PDF) untuk infografis multi-halaman seperti contoh DMI Digivla (sampul berfoto, ringkasan eksekutif, lanskap bahan, peta isu strategis, berita menonjol, tren media sosial per platform, isu strategis, matriks sentimen dan risiko, kesimpulan, lampiran A/B/C; Laporan 3 ditambah timeline media elektronik, analisis e-paper, lampiran D/E), simpan sebagai PDF A4 mendatar. Ada juga Infografis Gambar (PNG) untuk dibagikan sebagai foto."},
+  jawab:"Infografis untuk Laporan 1, 2, dan 3 ya: di bagian 8 klik Buat Infografis (PDF) untuk infografis multi-halaman seperti contoh DMI Digivla (sampul berfoto, ringkasan eksekutif, lanskap bahan, peta isu strategis, berita menonjol, tren media sosial per platform, isu strategis, matriks sentimen dan risiko, kesimpulan, lampiran A/B/C; Laporan 3 ditambah timeline media elektronik, analisis e-paper, lampiran D/E), lalu ketuk tombol Cetak / Simpan PDF di bawah infografis dan pilih Simpan sebagai PDF A4 mendatar. Ada juga Infografis Gambar (PNG) untuk dibagikan sebagai foto."},
  {kata:["berita menonjol","menonjol","prioritas"],
   jawab:"Berita menonjol dipilihkan sistem dengan prioritas Menhan, lalu Wamenhan, lalu Karo Infohan, dari berita yang dicentang/ditandai bintang. Hasilnya tampil di bagian 7 dan tetap bisa diubah manual sebelum laporan dibuat."},
  {kata:["jadwal tv","berita tv","running text","tvone","metro tv","youtube","vidio","database tv","muat berita tv","pengambilan tv","screenshot tv","screenshot","upload screenshot"],
