@@ -1396,15 +1396,31 @@ function htmlInfografisPdf(berfoto){
 @media print{.petunjuk,.tombol-cetak-wrap{display:none!important}.page{page-break-after:always}}
 .page{background:linear-gradient(160deg,#fffaf8,#f9efec);padding:26px 34px;position:relative;overflow:hidden}
 @media print{.page{min-height:170mm}}
-.cover{background:radial-gradient(900px 420px at 15% 0%,#9c4a55,transparent 65%),linear-gradient(150deg,#5d0d18,#7c303c 60%,#3a2328);color:#fff}
-.cover .koplembaga{display:flex;gap:14px;align-items:center;font-family:system-ui,sans-serif}
-.cover .koplembaga img{width:64px;height:64px;object-fit:contain}
-.cover h1{font-size:clamp(30px,5vw,44px);margin:22px 0 10px;line-height:1.15;color:#f3d3a7}
-.cover .fokus{font-size:17px;line-height:1.55;max-width:900px}
-.cover .kepada{font-family:system-ui,sans-serif;line-height:1.7;font-size:15px}
-.cover-bawah{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;align-items:start}
-.cakupan{background:rgba(0,0,0,.45);border:1px solid #d9a05b;border-radius:12px;padding:16px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.6}
-.cakupan b{color:#f3d3a7}
+.cover{padding:0;min-height:640px;color:#fff;background:linear-gradient(120deg,#042e27,#075243 55%,#0a3d34);isolation:isolate}
+.cover,.cover *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#d71920;z-index:4}
+.cover-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.cover-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,43,36,.94) 0%,rgba(3,58,48,.82) 46%,rgba(3,43,36,.34) 100%),linear-gradient(0deg,rgba(2,32,27,.72),transparent 46%)}
+.cover-fallback{position:absolute;inset:0;z-index:0;display:none;align-items:center;justify-content:flex-end;padding-right:7%;background:radial-gradient(700px 420px at 82% 42%,rgba(217,160,91,.34),transparent 68%),linear-gradient(120deg,#042e27,#075243 58%,#123f38)}
+.cover-fallback img{width:min(36vw,330px);height:auto;object-fit:contain;opacity:.94;filter:drop-shadow(0 16px 34px rgba(0,0,0,.45))}
+.cover-tanpa-foto .cover-fallback,.cover-foto-gagal .cover-fallback{display:flex}
+.cover-foto-gagal .cover-foto{display:none}
+.cover-isi{position:relative;z-index:2;min-height:640px;max-width:820px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:15px;padding:34px 56px 60px 64px;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:left}
+.cover-kop{display:flex;gap:12px;align-items:center;font-size:13px;line-height:1.35;letter-spacing:.4px}
+.cover-kop img{width:46px;height:46px;object-fit:contain}
+.cover-kop small{display:block;letter-spacing:2px;font-size:11px;color:#f3d3a7}
+.cover h1{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:clamp(40px,5.6vw,64px);font-weight:900;margin:0;line-height:1.02;letter-spacing:-.5px;color:#fff;text-transform:uppercase}
+.cover-sub{font-size:clamp(17px,2.2vw,22px);line-height:1.4;color:#eef7f3;max-width:640px}
+.cover-periode{background:rgba(0,84,66,.94);border:1px solid rgba(191,227,216,.42);border-radius:14px;padding:15px 20px 16px;max-width:600px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.cover-periode span{display:block;font-size:12px;font-weight:800;letter-spacing:2.2px;color:#bfe3d8;margin-bottom:5px}
+.cover-periode b{display:block;font-size:19px;line-height:1.4;color:#fff}
+.cover-periode small{display:block;margin-top:5px;font-size:12.5px;color:#d8efe7}
+.cover-ditujukan{line-height:1.45}
+.cover-ditujukan span{display:block;font-size:12px;font-weight:800;letter-spacing:2.2px;color:#f5c542;margin-bottom:5px}
+.cover-ditujukan b{font-size:19px;color:#fff}
+.cover-keterangan-foto{position:absolute;z-index:3;right:24px;bottom:42px;max-width:min(440px,72vw);margin:0;padding:7px 10px;border-radius:8px;background:rgba(0,0,0,.48);color:#fff;font-family:system-ui,sans-serif;font-size:11.5px;line-height:1.45;text-align:right}
+.cakupan{background:#fff;border:1px solid #e3c8c4;border-radius:14px;padding:18px;font-size:15px;line-height:1.6;box-shadow:0 6px 18px rgba(93,13,24,.12)}
+.cakupan h3{margin:0 0 8px;font-size:19px;color:#5d0d18}
 .kop{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:2px;color:#a96324;border-bottom:2px solid #d9a05b;padding-bottom:6px}
 h2{font-size:30px;margin:14px 0 18px;color:#5d0d18}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
@@ -1423,9 +1439,6 @@ h4{margin:16px 0 6px;color:#5d0d18;font-family:system-ui,sans-serif;font-size:14
 ul{margin:8px 0;padding-left:20px}
 .foto{margin:0}.foto img{width:100%;height:100%;object-fit:cover;display:block}
 .foto figcaption{font-family:system-ui,sans-serif;font-size:12px;line-height:1.45}
-.foto-sampul{position:relative;height:340px;border-radius:16px;overflow:hidden;margin-top:18px;border:1px solid rgba(243,211,167,.5)}
-.foto-sampul figcaption{position:absolute;left:0;right:0;bottom:0;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78));padding:34px 16px 12px}
-.foto-sampul.foto-logo{height:240px}
 .foto-gagal{background:radial-gradient(600px 300px at 50% 30%,#9c4a55,transparent 70%),linear-gradient(150deg,#5d0d18,#7c303c)}
 .foto-gagal figcaption{position:absolute;left:0;right:0;bottom:0}
 .foto-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(600px 300px at 50% 30%,#9c4a55,transparent 70%),linear-gradient(150deg,#5d0d18,#7c303c);color:#f3d3a7}
@@ -1442,20 +1455,28 @@ ul{margin:8px 0;padding-left:20px}
 .cuplikan cite{display:block;margin-top:6px;font-family:system-ui,sans-serif;font-size:12px;font-style:normal;color:#7a6568}
 .nomor-halaman{position:absolute;right:34px;bottom:14px;font-family:system-ui,sans-serif;font-size:12px;color:#7a6568;z-index:2}
 .cover .nomor-halaman{color:#f3d3a7}
-@media(max-width:700px){.page{padding:20px 16px}.cover .koplembaga img{width:48px;height:48px}.foto-sampul{height:220px}.foto-sampul.foto-logo{height:190px}.cover-bawah{grid-template-columns:1fr}.grid2,.grid3{grid-template-columns:1fr}.foto-bedah{height:170px}h2{font-size:24px}.barrow{grid-template-columns:110px 1fr 34px;font-size:12.5px}.tabel{font-size:12px}.donut{width:190px;height:190px}}
+@media(max-width:700px){.page{padding:20px 16px}.cover{padding:0;min-height:600px}.cover::before{width:6px}.cover-isi{min-height:600px;gap:16px;padding:38px 22px 92px 30px}.cover-kop img{width:44px;height:44px}.cover h1{font-size:40px}.cover-sub{font-size:17px}.cover-periode{padding:13px 15px}.cover-periode b{font-size:16.5px}.cover-ditujukan b{font-size:17px}.cover-keterangan-foto{left:30px;right:22px;bottom:40px;max-width:none;text-align:left}.cover-fallback{justify-content:center;padding:0 0 0 18%}.cover-fallback img{width:min(62vw,260px);opacity:.5}.grid2,.grid3{grid-template-columns:1fr}.foto-bedah{height:170px}h2{font-size:24px}.barrow{grid-template-columns:110px 1fr 34px;font-size:12.5px}.tabel{font-size:12px}.donut{width:190px;height:190px}}
+@media print{.cover{height:170mm;min-height:170mm}.cover-isi{min-height:170mm}}
 </style></head><body>
 <div class="petunjuk">Infografis ${esc(namaFormat(f))} seperti contoh. Di HP maupun komputer, ketuk tombol <strong>🖨️ Cetak / Simpan PDF</strong> di bawah, lalu pilih tujuan <strong>Simpan sebagai PDF</strong>, kertas A4 mendatar (landscape). Nama berkasnya ${esc(namaBerkasPdf)}.pdf.</div>
 <div class="tombol-cetak-wrap"><button type="button" class="tombol-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button><div class="petunjuk-cetak">Di HP: ketuk tombol ini, lalu pilih <strong>Simpan sebagai PDF</strong>.</div></div>
-<section class="page cover">
-  <div class="koplembaga">${logo?`<img src="${logo}" alt="Logo Kementerian Pertahanan">`:""}<div><b>Kementerian Pertahanan</b><br>Republik Indonesia</div></div>
-  ${blokFoto(fotoSampul,"foto-sampul",logo)}
-  <div class="koplembaga" style="letter-spacing:2px;font-size:12px">BIRO INFOHAN SETJEN KEMHAN</div><h1>Laporan Monitoring Berita KEMHAN-TNI</h1><div class="fokus">${f==="laporan3"?"Analisis Strategis Media Elektronik, Media Online, Media Sosial dan E-Paper":"Analisis Strategis Media Online dan Media Sosial"}</div>
-  <div class="fokus"><b>Fokus:</b> ${esc(fokus)}</div>
-  <div class="cover-bawah">
-  <div class="kepada">Ditujukan kepada:<br>Yth. ${f==="laporan3"?"Kabag Opini Biro Infohan Setjen Kemhan":"Kepala Biro Infohan Setjen Kemhan"}<br>Periode Pelaporan: ${esc(periode)}<br>${esc(namaFormat(f))}</div>
-  <div class="cakupan"><b>Cakupan Bahan</b><br>${fmtAngka(komp.online)} media online, ${fmtAngka(komp.elektronik)} media elektronik/televisi, ${fmtAngka(komp.epaper)} e-paper/cetak, dan ${fmtAngka(komp.sosial)} unggahan media sosial. Total ${fmtAngka(totalEntri)} bahan berita, tautan unik ${fmtAngka(tautanUnik)}.${adaDigivla?`<br>Termasuk ${ton.digivla} entri Digivla (Positif ${ton.Positif}, Netral ${ton.Netral}, Negatif ${ton.Negatif}).`:""}<br><small>Komposisi tautan bukan ukuran jangkauan audiens, sentimen, atau kinerja media.${adaDigivla?" "+catatanTonalitas:""}</small></div>
+<section class="page cover${fotoSampul&&fotoSampul.gambar?"":" cover-tanpa-foto"}">
+  ${fotoSampul&&fotoSampul.gambar?`<img class="cover-foto" src="${esc(fotoSampul.gambar)}" alt="${esc(fotoSampul.judul||"Foto berita terpilih")}" onerror="this.closest('.cover').classList.add('cover-foto-gagal')">`:""}
+  <div class="cover-fallback" aria-hidden="true">${logo?`<img src="${logo}" alt="">`:""}</div>
+  <div class="cover-overlay"></div>
+  <div class="cover-isi">
+    <div class="cover-kop">${logo?`<img src="${logo}" alt="Logo Kementerian Pertahanan">`:""}<div><b>Kementerian Pertahanan Republik Indonesia</b><small>BIRO INFOHAN SETJEN KEMHAN</small></div></div>
+    <h1>LAPORAN<br>MONITORING BERITA<br>KEMHAN-TNI</h1>
+    <div class="cover-sub">${f==="laporan3"?"Analisis Strategis Media Elektronik, Media Online, Media Sosial dan E-Paper":"Analisis Strategis Media Online dan Media Sosial"}</div>
+    <div class="cover-periode"><span>PERIODE PELAPORAN</span><b>${esc(periode)}</b><small>${esc(namaFormat(f))}</small></div>
+    <div class="cover-ditujukan"><span>DITUJUKAN KEPADA:</span><b>Yth. ${f==="laporan3"?"Kabag Opini Biro Infohan Setjen Kemhan":"Kepala Biro Infohan Setjen Kemhan"}</b></div>
   </div>
+  ${fotoSampul&&fotoSampul.gambar?`<p class="cover-keterangan-foto">${esc(keteranganFoto(fotoSampul))}</p>`:`<p class="cover-keterangan-foto">Kementerian Pertahanan Republik Indonesia</p>`}
 </section>
+<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Fokus Isu dan Cakupan Bahan</h2><div class="grid2">
+  <div class="card"><span class="tag">Fokus isu</span><p><b>${esc(fokus)}</b></p><p>Berita menonjol periode ini: ${esc(menonjol)}</p></div>
+  <div class="cakupan"><h3>Cakupan Bahan</h3>${fmtAngka(komp.online)} media online, ${fmtAngka(komp.elektronik)} media elektronik/televisi, ${fmtAngka(komp.epaper)} e-paper/cetak, dan ${fmtAngka(komp.sosial)} unggahan media sosial. Total ${fmtAngka(totalEntri)} bahan berita, tautan unik ${fmtAngka(tautanUnik)}.${adaDigivla?`<br>Termasuk ${ton.digivla} entri Digivla (Positif ${ton.Positif}, Netral ${ton.Netral}, Negatif ${ton.Negatif}).`:""}<br><small>Komposisi tautan bukan ukuran jangkauan audiens, sentimen, atau kinerja media.${adaDigivla?" "+catatanTonalitas:""}</small></div>
+</div><div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}.</div></section>
 <section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Ringkasan Eksekutif:  ${esc(fokus)}</h2><div class="grid2">
   ${dominan.slice(0,2).map(([isu,isi])=>kartuIsu(isu,isi)).join("")||kartuIsu("Berita Kemhan-TNI",onlineLinks)}
   <div class="card risiko"><span class="tag">Tingkat risiko keseluruhan: ${esc(risiko.tingkat)}</span><p>${esc(risiko.alasan)}</p></div>
