@@ -42,8 +42,19 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
     manual, tidak ikut laporan otomatis.
 - Nama Pawas dan petugas piket **diinput manual**, tidak diisi dari
   contoh.
-- Tombol pencarian berita per kata kunci (Kemhan, TNI, Menhan,
-  Wamenhan, Karo Infohan, Panglima TNI, dll.).
+- Tombol pencarian berita per kata kunci hasil bedah infografis
+  DMI Digivla, berkelompok: **inti Kemhan-TNI** (Kemhan,
+  Kementerian Pertahanan, Menhan, Sjafrie Sjamsoeddin, Wamenhan,
+  Karo/Biro Infohan, TNI, Panglima TNI, Mabes TNI, TNI AD/AL/AU,
+  Kasad/Kasal/Kasau, Kababinkum TNI, Asrenum Panglima TNI,
+  Yonif TP, Babinsa, Kodam/Korem/Kodim), **tematik pertahanan**
+  (alutsista, Komcad, disiplin/oknum TNI, ketahanan pangan,
+  bantuan kemanusiaan, karya bakti, TMMD, Papua/Wamena TNI,
+  industri dan kerja sama pertahanan, S-400/F-35 Indonesia,
+  Palestina Menhan, pengamanan Nataru TNI), dan **isu nasional
+  pendukung** frasa persis (korupsi motor listrik BGN, kasus
+  makar Prabowo, pengamanan/angkutan Nataru, dll.). Kata umum
+  seperti Papua/Natal/korupsi tidak dicari berdiri sendiri.
 - Tempel banyak tautan sekaligus: klasifikasi otomatis Media Online
   Nasional/Amatir/Media Sosial, deduplikasi, pengelompokan per isu.
   Berita dianggap duplikat hanya bila **judul, media, dan tautan
@@ -93,7 +104,7 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   rekomendasi/saran (Laporan 1/2 hanya uraian). Tonalitas dibaca
   dari field `tonalitas`/`sentimen` atau catatan lama
   "Sumber: Digivla; tonalitas X; ...", dihitung hanya dari item
-  ber-tonalitas di dalam rentang laporan, dan selalu diberi catatan
+  yang memiliki data tonalitas di dalam rentang laporan, dan selalu diberi catatan
   bahwa tonalitas Digivla dikoreksi konteks judul/isi (penyelamatan dan
   bantuan kemanusiaan TNI/Kemhan dihitung positif walau ada kata
   musibah/kebakaran; perkara oknum/korupsi/narkotika tetap negatif)
