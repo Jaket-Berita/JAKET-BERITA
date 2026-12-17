@@ -59,15 +59,19 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 .tanya-kirim{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:rgba(0,0,0,.18)}
 .tanya-kirim input{flex:1}
 .tanya-kirim button{flex:0 0 auto}
-.pengaturan-rentang{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
-.pengaturan-rentang label{font-weight:700;color:var(--text)}
+.panel-tanggal-jam{background:linear-gradient(160deg,#fff7e8,#f9efec);border:2px solid var(--gold);border-radius:14px;padding:14px;margin:14px 0 12px;box-shadow:0 6px 18px rgba(124,48,60,.14)}
+.panel-tanggal-jam .judul-panel{font-size:16px;font-weight:900;color:var(--text);margin:0 0 4px}
+.panel-tanggal-jam .petunjuk-panel{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 10px}
+.pengaturan-rentang{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.pengaturan-rentang label{font-weight:800;color:var(--text);font-size:14px}
+.pengaturan-rentang input{min-height:48px;font-size:16px;font-weight:700;background:#fff}
 .rentang-aktif{background:#e7f5ec;border:1px solid #37b26d;color:#1e5c3a;border-radius:10px;padding:10px 12px;font-weight:800;margin:8px 0}
 .laporan-otomatis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .laporanOtomatisBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:104px;padding:16px 12px;border-radius:14px;text-align:center;line-height:1.3}
 .laporanOtomatisBtn .lap-jenis{display:block;font-size:14px;font-weight:700;opacity:.92}.laporanOtomatisBtn .lap-judul{display:block;font-size:20px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
 .laporanOtomatisBtn .lap-jam{display:block;font-size:16px;font-weight:800;white-space:nowrap}
 .laporanOtomatisBtn .lap-tujuan{display:block;font-size:14px;font-weight:700;opacity:.85;white-space:nowrap}
-@media(max-width:640px){.pengaturan-rentang{grid-template-columns:1fr 1fr}h1{font-size:24px}.row>*{flex:1 1 100%}.row button{flex:1}.laporan-otomatis{grid-template-columns:1fr}.laporanOtomatisBtn{min-height:96px;padding:14px 12px}.laporanOtomatisBtn .lap-judul{font-size:19px}.laporanOtomatisBtn .lap-jam{font-size:16px}}
+@media(max-width:640px){.panel-tanggal-jam{padding:12px}.pengaturan-rentang{grid-template-columns:1fr 1fr;gap:10px;padding:10px}h1{font-size:24px}.row>*{flex:1 1 100%}.row button{flex:1}.laporan-otomatis{grid-template-columns:1fr}.laporanOtomatisBtn{min-height:96px;padding:14px 12px}.laporanOtomatisBtn .lap-judul{font-size:19px}.laporanOtomatisBtn .lap-jam{font-size:16px}}
 a{color:#8a3a44}a:visited{color:#8a3a44}
 .lipat>h2{cursor:pointer}.lipat.tertutup>*:not(h2){display:none}.lipat>h2::after{content:" ▾";float:right}.lipat.tertutup>h2::after{content:" ▸"}/* kilau-mengkilat */header{position:relative;overflow:hidden}header::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.45) 45%,transparent 62%);pointer-events:none}button{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -8px 16px rgba(0,0,0,.12),0 6px 16px rgba(124,48,60,.28)}section{box-shadow:0 12px 30px rgba(124,48,60,.16),inset 0 1px 0 #fff}
 .kembali-portal{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:12px;padding:10px 16px;background:linear-gradient(180deg,#f3d3a7,#d9a05b 55%,#c98a45);color:#1a1405!important;border:2px solid rgba(255,255,255,.75);border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.28);position:relative;z-index:1}
@@ -85,7 +89,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
   <div class="sub"><strong>Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual.</strong>
   Cari berita online dan TV, kelompokkan per isu, lalu hasilkan laporan monitoring siap salin ke WhatsApp.</div>
   <div class="clock" id="clock">Memuat jam WIB…</div>
-  <div class="sub" id="appVersion">Versi aplikasi: 2026.12.17-awal-laporan</div>
+  <div class="sub" id="appVersion">Versi aplikasi: 2026.12.18-label-jam-tombol</div>
   <div class="sub">Jadwal piket: pukul 06.00 sampai 08.00 esok harinya.</div>
   <a class="kembali-portal" href="https://jaket-berita.github.io/JAKET-BERITA/portal.html">← Kembali ke Portal</a>
   <div class="userbar" id="userBar" hidden>
@@ -172,16 +176,19 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <div><label for="petugas2">Petugas piket 2 (input manual)</label><input id="petugas2" placeholder="Nama petugas piket 2"></div>
     <div><label for="petugas3">Petugas piket 3 (bila ada)</label><input id="petugas3" placeholder="Nama petugas piket 3"></div>
   </div>
-  <p class="small">Atur <b>tanggal laporan dan jam mulai/selesai</b> pada panel di bawah, tepat di atas tombol Laporan 1/2/3. Klik tanggal 17 misalnya, berita yang kesaring otomatis hanya berita tanggal 17 sesuai jam yang dipilih. Jam bawaan: Laporan 1 pukul 08.00–18.00, Laporan 2 pukul 18.00–21.00, Laporan 3 pukul 08.00–06.00 esoknya. Bila jam diubah sendiri, tombol Laporan 1/2/3 yang diklik memakai jam pilihan itu; klik <b>Pakai jam bawaan laporan</b> untuk kembali ke jam bawaan. <b>LAPORAN 1 (Online &amp; Medsos)</b> (08.00–18.00, selamat sore) dan <b>LAPORAN 2 (Online &amp; Medsos)</b> (18.00–21.00, selamat malam) ke Karo Infohan, memuat berita online dan media sosial beserta infografis PDF. <b>LAPORAN 3 (Elektronik, Online, Medsos, E-Paper)</b> (08.00–06.00 esoknya, selamat pagi) adalah rangkuman dan saran ke Kabag Opini, memuat media elektronik, online, media sosial, dan e-paper; dikirim ke Group Pawas malam hari dan Group Besar pagi hari. Memilih format otomatis memuat berita berstatus dipilih pada rentangnya. <b>Anti-lawas:</b> hanya berita dengan waktu terbit/tayang di dalam rentang laporan yang masuk hitungan, rangkuman, dan infografis; berita lawas/di luar rentang dan berita tanpa tanggal dikeluarkan otomatis dan diberitahukan jumlahnya. Laporan otomatis satu klik selalu mulai dari bersih.</p>
-  <p class="small" style="margin:12px 0 6px"><b>📅 Pengaturan tanggal &amp; jam laporan</b> — berlaku untuk tombol Laporan 1/2/3 di bawahnya:</p>
-  <div class="pengaturan-rentang">
-    <div><label for="tglMulai">Tanggal laporan</label><input type="date" id="tglMulai"></div>
-    <div><label for="jamMulai">Jam mulai (WIB)</label><input type="time" id="jamMulai" value="08:00"></div>
-    <div><label for="jamSelesai">Jam selesai (WIB)</label><input type="time" id="jamSelesai" value="18:00"></div>
-    <div><label for="tglSelesai">Tanggal selesai</label><input type="date" id="tglSelesai"></div>
+  <p class="small">Atur <b>tanggal laporan dan jam mulai/selesai</b> pada panel di bawah, tepat di atas tombol Laporan 1/2/3. Klik tanggal 17 misalnya, berita yang kesaring otomatis hanya berita tanggal 17 sesuai jam yang dipilih. Jam bawaan: Laporan 1 pukul 08.00–18.00, Laporan 2 pukul 18.00–21.00, Laporan 3 pukul 08.00–06.00 esoknya. Bila jam diubah sendiri, jam pada ketiga tombol Laporan 1/2/3 langsung berubah mengikuti jam pilihan itu dan tombol yang diklik memakai jam tersebut; klik <b>Pakai jam bawaan laporan</b> untuk kembali ke jam bawaan. <b>LAPORAN 1 (Online &amp; Medsos)</b> (08.00–18.00, selamat sore) dan <b>LAPORAN 2 (Online &amp; Medsos)</b> (18.00–21.00, selamat malam) ke Karo Infohan, memuat berita online dan media sosial beserta infografis PDF. <b>LAPORAN 3 (Elektronik, Online, Medsos, E-Paper)</b> (08.00–06.00 esoknya, selamat pagi) adalah rangkuman dan saran ke Kabag Opini, memuat media elektronik, online, media sosial, dan e-paper; dikirim ke Group Pawas malam hari dan Group Besar pagi hari. Memilih format otomatis memuat berita berstatus dipilih pada rentangnya. <b>Anti-lawas:</b> hanya berita dengan waktu terbit/tayang di dalam rentang laporan yang masuk hitungan, rangkuman, dan infografis; berita lawas/di luar rentang dan berita tanpa tanggal dikeluarkan otomatis dan diberitahukan jumlahnya. Laporan otomatis satu klik selalu mulai dari bersih.</p>
+  <div class="panel-tanggal-jam" id="panelTanggalJam">
+    <p class="judul-panel">📅 Pengaturan tanggal &amp; jam laporan</p>
+    <p class="petunjuk-panel">Pilih tanggal dan jamnya dulu. Jam pada tombol <b>Laporan 1, 2, dan 3</b> di bawah langsung berubah mengikuti jam pilihan ini, dan laporan yang diklik memakai tanggal serta jam tersebut.</p>
+    <div class="pengaturan-rentang">
+      <div><label for="tglMulai">Tanggal laporan</label><input type="date" id="tglMulai"></div>
+      <div><label for="jamMulai">Jam mulai (WIB)</label><input type="time" id="jamMulai" value="08:00"></div>
+      <div><label for="jamSelesai">Jam selesai (WIB)</label><input type="time" id="jamSelesai" value="18:00"></div>
+      <div><label for="tglSelesai">Tanggal selesai</label><input type="date" id="tglSelesai"></div>
+    </div>
+    <p id="rentangAktifInfo" class="rentang-aktif" aria-live="polite">Rentang aktif: —</p>
+    <div class="row"><button id="pakaiJamBawaan" type="button" class="secondary">Pakai jam bawaan laporan</button></div>
   </div>
-  <p id="rentangAktifInfo" class="rentang-aktif" aria-live="polite">Rentang aktif: —</p>
-  <div class="row"><button id="pakaiJamBawaan" type="button" class="secondary">Pakai jam bawaan laporan</button></div>
   <p class="small" style="margin:12px 0 6px"><b>⚡ Laporan otomatis (satu klik)</b> — pilih jenisnya, sesuai tanggal dan jam di atas:</p>
   <div class="laporan-otomatis">
     <button type="button" class="laporanOtomatisBtn" data-format-otomatis="laporan1"><span class="lap-judul">📰 LAPORAN 1</span><span class="lap-jenis">(Online &amp; Medsos)</span><span class="lap-jam">08.00–18.00 WIB</span><span class="lap-tujuan">Karo Infohan</span></button>
@@ -436,7 +443,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <button id="btnKirimTanya" type="button">Kirim</button>
   </div>
 </div>
-<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual • Versi 2026.12.18-tanggal-jam</footer>
+<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual • Versi 2026.12.18-label-jam-tombol</footer>
 <script>
 const $=id=>document.getElementById(id);
 const NASIONAL=["antaranews.com", "antarafoto.com", "antarayogya.com", "antaranews.co", "kompas.com", "kompas.id", "detik.com", "20.detik.com", "cnnindonesia.com", "tempo.co", "liputan6.com", "republika.co.id", "mediaindonesia.com", "tribunnews.com", "merdeka.com", "sindonews.com", "okezone.com", "inews.id", "tvonenews.com", "metrotvnews.com", "kumparan.com", "cnbcindonesia.com", "beritasatu.com", "viva.co.id", "idntimes.com", "suara.com", "jpnn.com", "pikiran-rakyat.com", "voi.id", "garuda.tv", "tvrinews.com", "tvri.go.id", "rctiplus.com", "rri.co.id", "jawapos.com", "bisnis.com", "kontan.co.id", "thejakartapost.com", "katadata.co.id", "tirto.id", "kemhan.go.id", "tni.mil.id", "tni-ad.mil.id", "tnial.mil.id", "tni-au.mil.id", "polri.go.id", "msn.com", "idxchannel.com", "investor.id", "wartaekonomi.co.id", "hukumonline.com", "elshinta.com", "sonora.co.id", "kbr.id", "rm.id", "rmol.id", "inilah.com", "akurat.co", "gelora.co", "poskota.co.id", "poskota.co", "solopos.com", "suaramerdeka.com", "krjogja.com", "harianjogja.com", "fajar.co.id", "serambinews.com", "waspada.id", "analisadaily.com", "banjarmasinpost.co.id", "prokal.co", "sripoku.com", "lampost.co", "ceposonline.com", "tabloidjubi.com", "indonesiadefense.com", "angkasa.co.id", "tribunjateng.com", "tribun-timur.com", "tribunpekanbaru.com", "tribunpontianak.co.id", "tribunsumsel.com", "tribunmedan.com", "tribunlampung.co.id", "tribunbatam.id", "tribunkaltim.co", "tribunbali.com", "tribunmakassar.com", "tribunjogja.com", "tribunmanado.co.id", "tribunsolo.com", "tribunjabar.id", "radarbanten.co.id", "bantennews.co.id", "kabarbanten.com", "jakartaglobe.id", "validnews.id", "alinea.id", "narasi.tv", "magdalene.co", "projectmultatuli.org", "betahita.id", "mongabay.co.id", "kabar24.bisnis.com"];
@@ -1642,7 +1649,46 @@ function periodeTeksLaporan(){
     ?`${fmtDate(tglA)}, pukul ${ja} s.d. ${jb} WIB`
     :`${fmtDate(tglA)}, pukul ${ja} WIB s.d. ${fmtDate(tglB)}, pukul ${jb} WIB`;
 }
+function jamLabel(jam){return String(jam||"").replace(":",".");}
+function labelJamTombolLaporan(f){
+  const format=normalisasiFormat(f);
+  const jamMulai=$("jamMulai")?$("jamMulai").value:"";
+  const jamSelesai=$("jamSelesai")?$("jamSelesai").value:"";
+  if(jamDiubahPengguna&&/^\d{2}:\d{2}$/.test(jamMulai)&&/^\d{2}:\d{2}$/.test(jamSelesai)){
+    let bedaHari=($("tglMulai")&&$("tglSelesai")&&$("tglMulai").value&&$("tglSelesai").value)
+      ?selisihHari($("tglMulai").value,$("tglSelesai").value):selisihHariRentang;
+    if(jamSelesai<=jamMulai&&bedaHari<1)bedaHari=1;
+    const akhiran=bedaHari===1?" esoknya":(bedaHari>1?" +"+bedaHari+" hari":"");
+    return jamLabel(jamMulai)+"–"+jamLabel(jamSelesai)+" WIB"+akhiran;
+  }
+  const bawaan=JAM_BAWAAN_LAPORAN[format];
+  return jamLabel(bawaan[0])+"–"+jamLabel(bawaan[1])+" WIB"+(format==="laporan3"?" esoknya":"");
+}
+function perbaruiLabelJamTombolLaporan(){
+  document.querySelectorAll(".laporanOtomatisBtn").forEach(btn=>{
+    const format=normalisasiFormat(btn.dataset.formatOtomatis);
+    const label=labelJamTombolLaporan(format);
+    const elJam=btn.querySelector(".lap-jam");
+    if(elJam)elJam.textContent=label;
+    btn.setAttribute("aria-label",namaFormat(format)+" "+label);
+    btn.title=namaFormat(format)+" — "+label;
+  });
+  const pilihanFormat=$("format");
+  if(pilihanFormat){
+    const dasar={
+      laporan1:"LAPORAN 1 (Online & Medsos)",
+      laporan2:"LAPORAN 2 (Online & Medsos)",
+      laporan3:"LAPORAN 3 (Elektronik, Online, Medsos, E-Paper)"
+    };
+    const tujuan={laporan1:"Karo Infohan",laporan2:"Karo Infohan",laporan3:"Kabag Opini"};
+    [...pilihanFormat.options].forEach(opsi=>{
+      const format=normalisasiFormat(opsi.value);
+      if(dasar[format])opsi.textContent=dasar[format]+" — "+labelJamTombolLaporan(format)+" ("+tujuan[format]+")";
+    });
+  }
+}
 function perbaruiRentangAktifInfo(){
+  perbaruiLabelJamTombolLaporan();
   const el=$("rentangAktifInfo");if(!el)return;
   el.textContent="Rentang aktif: "+namaFormat(formatAktif())+" — "+periodeTeksLaporan()
     +(jamDiubahPengguna?" (jam pilihan sendiri)":" (jam bawaan laporan)")
@@ -2312,6 +2358,9 @@ $("tglMulai").addEventListener("change",()=>{
   $("tglSelesai").value=tambahHari($("tglMulai").value,selisihHariRentang);
   perbaruiRentangAktifInfo();jadwalMuatUlangRentang();
 });
+$("tglSelesai").addEventListener("input",()=>{
+  if($("tglSelesai").value){jamDiubahPengguna=true;perbaruiRentangAktifInfo();}
+});
 $("tglSelesai").addEventListener("change",()=>{
   if(!$("tglSelesai").value)return;
   selisihHariRentang=selisihHari($("tglMulai").value,$("tglSelesai").value);
@@ -2320,6 +2369,12 @@ $("tglSelesai").addEventListener("change",()=>{
   perbaruiRentangAktifInfo();jadwalMuatUlangRentang();
 });
 ["jamMulai","jamSelesai"].forEach(id=>{
+  $(id).addEventListener("input",()=>{
+    if(!/^\d{2}:\d{2}$/.test($("jamMulai").value)||!/^\d{2}:\d{2}$/.test($("jamSelesai").value))return;
+    const bawaan=JAM_BAWAAN_LAPORAN[formatAktif()];
+    jamDiubahPengguna=!($("jamMulai").value===bawaan[0]&&$("jamSelesai").value===bawaan[1]);
+    perbaruiRentangAktifInfo();
+  });
   $(id).addEventListener("change",()=>{
     if(!$("jamMulai").value||!$("jamSelesai").value){terapkanJamBawaan(formatAktif());}
     else{
@@ -2382,7 +2437,7 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
       ?`Laporan 3 otomatis jadi: ${addB} berita online + ${addT} item TV/running text + ${addE} e-paper + ${addS} media sosial masuk dan laporan tersimpan ke database. Periksa di bagian 8, lalu Kirim ke WhatsApp (Laporan 3 juga berinfografis).`
       :`${namaFormat(fOtomatis)} otomatis jadi: ${addB} berita online + ${addS} media sosial masuk (tanpa TV/e-paper otomatis) dan laporan tersimpan ke database. Periksa di bagian 8, buat infografisnya, lalu Kirim ke WhatsApp.`));
   }catch(e){notice("Gagal membuat laporan otomatis: "+e.message);}
-  if(btn){btn.disabled=false;btn.innerHTML=teksAsli;}
+  if(btn){btn.disabled=false;btn.innerHTML=teksAsli;perbaruiLabelJamTombolLaporan();}
 }
 document.querySelectorAll(".laporanOtomatisBtn").forEach(b=>
   b.onclick=()=>laporanOtomatisPenuh(b.dataset.formatOtomatis,b));
@@ -2710,7 +2765,7 @@ const BASIS_TANYA=[
  {kata:["judul berita","buat judul","membuat judul","mengubah judul","edit judul","ganti judul","kelompok isu","nama isu","kemhan - tni","menhan ke wamena"],
   jawab:"Judul dan kelompok isu bisa dibuat/diubah langsung di aplikasi:\n1. Masukkan beritanya dulu, dari Database Berita (centang lalu \u201cMasukkan tercentang ke laporan\u201d) atau tempel tautan di bagian 4.\n2. Di daftar berita bagian 4, tiap berita ada kolom \u201cJudul berita\u201d dan \u201cKelompok isu\u201d. Tinggal ketik judulnya, misalnya kelompok isunya \u201cKemhan - TNI\u201d dan judulnya \u201cMenhan ke Wamena\u201d.\n3. Perubahan tersimpan otomatis dan langsung dipakai saat klik \u201cBuat laporan\u201d: berita dikelompokkan menurut kelompok isunya, dan judulnya ikut jadi kandidat Berita menonjol di bagian 7.\nTips membuat judul: singkat, sebut siapa dan kegiatannya, misalnya \u201cMenhan ke Wamena\u201d, \u201cWamenhan Terima Dubes Jerman\u201d, atau \u201cPanglima TNI Pimpin Sertijab\u201d."},
  {kata:["jam bebas","jam tertentu","periode bebas","tanggal dan jam","pimpinan minta"],
-  jawab:"Di bagian 1, tepat di atas tombol Laporan 1/2/3, ada pengaturan Tanggal laporan, Jam mulai, Jam selesai, dan Tanggal selesai. Klik tanggal 17 misalnya, berita otomatis kesaring hanya berita tanggal 17 sesuai jam yang dipilih, dan rentang aktifnya tampil di panel hijau. Jam bawaan Laporan 1 pukul 08.00\u201318.00, Laporan 2 pukul 18.00\u201321.00, Laporan 3 pukul 08.00\u201306.00 esoknya. Bila jam diubah sendiri, tombol laporan yang diklik memakai jam pilihan itu; klik Pakai jam bawaan laporan untuk kembali."},
+  jawab:"Di bagian 1, tepat di atas tombol Laporan 1/2/3, ada pengaturan Tanggal laporan, Jam mulai, Jam selesai, dan Tanggal selesai. Klik tanggal 17 misalnya, berita otomatis kesaring hanya berita tanggal 17 sesuai jam yang dipilih, dan rentang aktifnya tampil di panel hijau. Jam bawaan Laporan 1 pukul 08.00\u201318.00, Laporan 2 pukul 18.00\u201321.00, Laporan 3 pukul 08.00\u201306.00 esoknya. Bila jam diubah sendiri, jam pada ketiga tombol Laporan 1/2/3 langsung berubah mengikuti jam pilihan itu dan tombol yang diklik memakai jam tersebut; klik Pakai jam bawaan laporan untuk kembali ke jam bawaan masing-masing."},
  {kata:["preset","format laporan","laporan 1","laporan 2","laporan 3","laporan sore","laporan pagi","laporan whatsapp"],
   jawab:"Ada tiga format laporan baru 18 Desember 2026 di bagian 1:\n\u2022 LAPORAN 1 (Online & Medsos): 08.00\u201318.00 selamat sore ke Karo Infohan, beserta infografis PDF seperti contoh DMI Digivla.\n\u2022 LAPORAN 2 (Online & Medsos): 18.00\u201321.00 selamat malam ke Karo Infohan, beserta infografis.\n\u2022 LAPORAN 3 (Elektronik, Online, Medsos, E-Paper): 08.00\u201306.00 esoknya selamat pagi ke Kabag Opini, rangkuman dan saran, juga berinfografis lengkap timeline media elektronik dan analisis e-paper; dikirim ke Group Pawas malam hari dan Group Besar pagi hari.\nTanggal dan jamnya bisa diatur di panel di atas tombol Laporan 1/2/3 sesuai permintaan pimpinan."},
  {kata:["lupa kata sandi","lupa password","reset kata sandi","reset password","kata sandi lupa"],
