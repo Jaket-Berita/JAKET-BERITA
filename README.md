@@ -8,9 +8,9 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
 ## Fitur
 
 - Jam WIB berjalan dan jadwal piket 06.00–08.00 esok harinya.
-- Tiga format laporan baru (versi 2026.12.17-infografis-laporan12):
+- Tiga format laporan baru (versi 2026.12.17-awal-laporan):
   - **Laporan 1** 08.00–18.00, selamat sore ke Karo Infohan: Infografis +
-    Laporan Pawas (rangkuman infografis, hanya uraian tanpa saran), memuat
+    Laporan Pawas (rangkuman infografis), memuat
     berita online + media sosial.
   - **Laporan 2** 18.00–21.00, selamat malam ke Karo Infohan: sama dengan
     Laporan 1.
@@ -23,6 +23,15 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
     menyimpan laporan ke database. Uraian/saran tetap bisa disunting manual.
     Nilai format lama pada tautan (`sore`/`online`/`whatsapp`/`pagi`)
     dipetakan aman ke Laporan 1/2/2/3. Jam bebas tetap bisa dipakai.
+  - **Anti-lawas:** hanya item dengan waktu terbit/tayang di dalam
+    rentang aktif yang masuk hitungan, rangkuman, dan infografis;
+    item lawas/di luar rentang dan tanpa tanggal dilewati dengan
+    pemberitahuan jumlahnya di bagian 8. Laporan otomatis satu klik
+    mulai dari bersih (state lama dikosongkan), mengganti
+    format/tanggal/jam bebas mengeluarkan item di luar rentang baru,
+    dan jalur masukkan tercentang memeriksa ulang tanggalnya. Item
+    manual tanpa tanggal ditandai `manualSengaja` dan hanya dipakai
+    manual, tidak ikut laporan otomatis.
 - Nama Pawas dan petugas piket **diinput manual**, tidak diisi dari
   contoh.
 - Tombol pencarian berita per kata kunci (Kemhan, TNI, Menhan,
