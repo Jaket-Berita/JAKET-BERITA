@@ -98,8 +98,9 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   isu menampilkan foto pendukung, lengkap keterangan judul + media + jam.
   Sumber foto hanya dari bahan terpilih dalam rentang laporan: kolom
   gambar database, screenshot TV, atau og:image tautan berita yang
-  diambil backend Apps Script (action `fotoBerita`, perlu deploy versi
-  baru backend agar aktif). Bila foto tidak tersedia/gagal dimuat,
+  diambil backend Apps Script (action `fotoBerita`); bila backend belum
+  di-deploy, frontend mengambil og:image lewat pembaca publik Microlink
+  (hanya URL berita publik terpilih yang dikirim). Bila foto tidak tersedia/gagal dimuat,
   tampil panel logo Garuda/kop Kemhan, bukan kotak kosong. **Infografis Gambar (PNG)** tetap tersedia untuk
   Laporan 1/2. **Laporan 3 tidak memakai infografis**: tombolnya
   nonaktif dengan keterangan saat Laporan 3 dipilih.

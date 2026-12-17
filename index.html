@@ -1056,7 +1056,22 @@ async function ambilFotoInfografis(S){
       Object.entries((d&&d.foto)||{}).forEach(([u,f])=>{
         if(/^(https?:\/\/|data:image\/)/i.test(String(f||"")))foto[u]=f;
       });
-    }catch(e){/* backend lama/belum deploy: lanjut tanpa og:image */}
+    }catch(e){/* backend lama/belum deploy: coba pembaca publik di bawah */}
+    // Jalur foto yang bekerja sekarang tanpa deploy backend: og:image
+    // tautan berita terpilih lewat pembaca publik Microlink (CORS terbuka).
+    // Hanya URL berita publik terpilih yang dikirim, bukan data pengguna.
+    const sisa=perlu.filter(x=>!foto[x.url]);
+    await Promise.all(sisa.map(async x=>{
+      try{
+        const ctl=new AbortController();
+        const t=setTimeout(()=>ctl.abort(),12000);
+        const r=await fetch("https://api.microlink.io/?url="+encodeURIComponent(x.url),{signal:ctl.signal});
+        clearTimeout(t);
+        const d=await r.json();
+        const img=d&&d.data&&d.data.image&&d.data.image.url;
+        if(/^https:\/\//i.test(String(img||"")))foto[x.url]=img;
+      }catch(e){/* media tidak terbaca: lanjut kandidat lain */}
+    }));
   }
   // Urutkan kandidat berfoto: prioritas kegiatan, foto beda-beda.
   const terlihat=new Set(),berfoto=[];
@@ -1205,19 +1220,21 @@ function htmlInfografisPdf(berfoto){
   <p>Kategori kepadatan dari jumlah tautan online per isu (Kuat 5 ke atas, Sedang 3–4, Tersebar 1–2). Risiko adalah penilaian risiko komunikasi dari judul terpilih, bukan sentimen publik. ${catatanTonalitas}</p>
   <div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}.</div></section>`;
   const sinyal=(judul,daftar)=>`<div class="card"><h3>${esc(judul)}</h3>${daftar.length?daftar.map(([isu,isi])=>`<p><b>${esc(isu)}</b> — ${isi.length} tautan online.</p>`).join(""):"<p>Belum ada bahan terpilih pada kelompok ini.</p>"}</div>`;
-  const isiHtml=`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Infografis ${esc(namaFormat(f))} — Laporan Monitoring Berita Kemhan-TNI</title><style>
+  const isiHtml=`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Infografis ${esc(namaFormat(f))} — Laporan Monitoring Berita Kemhan-TNI</title><style>
 @page{size:A4 landscape;margin:10mm}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;color:#2c1c20;background:#f7f1ee}
 .petunjuk{background:#fff7e0;border:1px solid #d9a05b;border-radius:8px;padding:10px 12px;font-family:system-ui,sans-serif;font-size:13px;margin:10px}
 @media print{.petunjuk{display:none}.page{page-break-after:always}}
-.page{background:linear-gradient(160deg,#fffaf8,#f9efec);padding:26px 34px;min-height:170mm;position:relative}
+.page{background:linear-gradient(160deg,#fffaf8,#f9efec);padding:26px 34px;position:relative;overflow:hidden}
+@media print{.page{min-height:170mm}}
 .cover{background:radial-gradient(900px 420px at 15% 0%,#9c4a55,transparent 65%),linear-gradient(150deg,#5d0d18,#7c303c 60%,#3a2328);color:#fff}
 .cover .koplembaga{display:flex;gap:14px;align-items:center;font-family:system-ui,sans-serif}
 .cover .koplembaga img{width:64px;height:64px;object-fit:contain}
-.cover h1{font-size:44px;margin:38px 0 10px;line-height:1.15;color:#f3d3a7}
-.cover .fokus{font-size:17px;max-width:75%}
-.cover .kepada{margin-top:34px;font-family:system-ui,sans-serif;line-height:1.7}
-.cakupan{position:absolute;right:34px;bottom:52px;width:330px;background:rgba(0,0,0,.55);border:1px solid #d9a05b;border-radius:12px;padding:16px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.6}
+.cover h1{font-size:clamp(30px,5vw,44px);margin:22px 0 10px;line-height:1.15;color:#f3d3a7}
+.cover .fokus{font-size:17px;line-height:1.55;max-width:900px}
+.cover .kepada{font-family:system-ui,sans-serif;line-height:1.7;font-size:15px}
+.cover-bawah{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;align-items:start}
+.cakupan{background:rgba(0,0,0,.45);border:1px solid #d9a05b;border-radius:12px;padding:16px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.6}
 .cakupan b{color:#f3d3a7}
 .kop{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:2px;color:#a96324;border-bottom:2px solid #d9a05b;padding-bottom:6px}
 h2{font-size:30px;margin:14px 0 18px;color:#5d0d18}
@@ -1237,10 +1254,11 @@ h4{margin:16px 0 6px;color:#5d0d18;font-family:system-ui,sans-serif;font-size:14
 ul{margin:8px 0;padding-left:20px}
 .foto{margin:0}.foto img{width:100%;height:100%;object-fit:cover;display:block}
 .foto figcaption{font-family:system-ui,sans-serif;font-size:12px;line-height:1.45}
-.foto-sampul{position:absolute;inset:0;z-index:0}
-.foto-sampul img{filter:brightness(.72)}
-.foto-sampul figcaption{position:absolute;left:34px;bottom:14px;max-width:58%;color:#fff;background:rgba(0,0,0,.55);border-radius:8px;padding:7px 10px}
-.cover>*{position:relative;z-index:1}.cover .foto-sampul{z-index:0}
+.foto-sampul{position:relative;height:340px;border-radius:16px;overflow:hidden;margin-top:18px;border:1px solid rgba(243,211,167,.5)}
+.foto-sampul figcaption{position:absolute;left:0;right:0;bottom:0;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78));padding:34px 16px 12px}
+.foto-sampul.foto-logo{height:240px}
+.foto-gagal{background:radial-gradient(600px 300px at 50% 30%,#9c4a55,transparent 70%),linear-gradient(150deg,#5d0d18,#7c303c)}
+.foto-gagal figcaption{position:absolute;left:0;right:0;bottom:0}
 .foto-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(600px 300px at 50% 30%,#9c4a55,transparent 70%),linear-gradient(150deg,#5d0d18,#7c303c);color:#f3d3a7}
 .foto-logo img{width:150px;height:150px;object-fit:contain}
 .foto-bedah{height:190px;border-radius:14px;overflow:hidden;margin:0 0 16px;position:relative}
@@ -1255,16 +1273,18 @@ ul{margin:8px 0;padding-left:20px}
 .cuplikan cite{display:block;margin-top:6px;font-family:system-ui,sans-serif;font-size:12px;font-style:normal;color:#7a6568}
 .nomor-halaman{position:absolute;right:34px;bottom:14px;font-family:system-ui,sans-serif;font-size:12px;color:#7a6568;z-index:2}
 .cover .nomor-halaman{color:#f3d3a7}
-@media(max-width:700px){.cover .fokus{max-width:100%}.cakupan{position:static;width:auto;margin-top:22px}.foto-sampul figcaption{max-width:calc(100% - 68px)}.grid2,.grid3{grid-template-columns:1fr}.foto-bedah{height:170px}}
+@media(max-width:700px){.page{padding:20px 16px}.cover .koplembaga img{width:48px;height:48px}.foto-sampul{height:220px}.foto-sampul.foto-logo{height:190px}.cover-bawah{grid-template-columns:1fr}.grid2,.grid3{grid-template-columns:1fr}.foto-bedah{height:170px}h2{font-size:24px}.barrow{grid-template-columns:110px 1fr 34px;font-size:12.5px}.tabel{font-size:12px}.donut{width:190px;height:190px}}
 </style></head><body>
 <div class="petunjuk">Infografis ${esc(namaFormat(f))} seperti contoh: pada jendela cetak pilih tujuan <strong>Simpan sebagai PDF</strong>, kertas A4 mendatar (landscape). Di HP: Bagikan/Cetak lalu Simpan ke berkas.</div>
 <section class="page cover">
-  ${blokFoto(fotoSampul,"foto-sampul",logo)}
   <div class="koplembaga">${logo?`<img src="${logo}" alt="Logo Kementerian Pertahanan">`:""}<div><b>Kementerian Pertahanan</b><br>Republik Indonesia</div></div>
-  <h1>Laporan Monitoring<br>Berita Kemhan-TNI</h1>
+  ${blokFoto(fotoSampul,"foto-sampul",logo)}
+  <h1>Laporan Monitoring Berita Kemhan-TNI</h1>
   <div class="fokus"><b>Fokus:</b> ${esc(fokus)}</div>
+  <div class="cover-bawah">
   <div class="kepada">Kepada Yth. Karo Infohan Setjen Kemhan<br>Periode: ${esc(periode)}<br>${esc(namaFormat(f))} — Infografis + Laporan Pawas (rangkuman infografis)</div>
   <div class="cakupan"><b>Cakupan Bahan</b><br>${k.online} tautan media online (${k.nasional} nasional, ${k.amatir} amatir), ${k.sosial} unggahan media sosial. Total entri ${totalEntri}, tautan unik ${tautanUnik}.${adaDigivla?`<br>Termasuk ${ton.digivla} entri Digivla (${ton.total} ber-tonalitas: Positif ${ton.Positif}, Netral ${ton.Netral}, Negatif ${ton.Negatif}).`:""}<br><small>Komposisi tautan bukan ukuran jangkauan audiens, sentimen, atau kinerja media.${adaDigivla?" "+catatanTonalitas:""}</small></div>
+  </div>
 </section>
 <section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Ringkasan pimpinan: ${esc(fokus)}</h2><div class="grid2">
   ${dominan.slice(0,2).map(([isu,isi])=>kartuIsu(isu,isi)).join("")||kartuIsu("Berita Kemhan-TNI",onlineLinks)}
