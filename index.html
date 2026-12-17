@@ -1469,7 +1469,7 @@ ul{margin:8px 0;padding-left:20px}
     <h1>LAPORAN<br>MONITORING BERITA<br>KEMHAN-TNI</h1>
     <div class="cover-sub">${f==="laporan3"?"Analisis Strategis Media Elektronik, Media Online, Media Sosial dan E-Paper":"Analisis Strategis Media Online dan Media Sosial"}</div>
     <div class="cover-periode"><span>PERIODE PELAPORAN</span><b>${esc(periode)}</b><small>${esc(namaFormat(f))}</small></div>
-    <div class="cover-ditujukan"><span>DITUJUKAN KEPADA:</span><b>Yth. ${f==="laporan3"?"Kabag Opini Biro Infohan Setjen Kemhan":"Kepala Biro Infohan Setjen Kemhan"}</b></div>
+    <div class="cover-ditujukan"><span>DITUJUKAN KEPADA:</span><b>Yth. Kepala Biro Infohan Setjen Kemhan</b></div>
   </div>
   ${fotoSampul&&fotoSampul.gambar?`<p class="cover-keterangan-foto">${esc(keteranganFoto(fotoSampul))}</p>`:`<p class="cover-keterangan-foto">Kementerian Pertahanan Republik Indonesia</p>`}
 </section>
@@ -1508,7 +1508,7 @@ ${halamanEpaper}
   <div class="card"><h3>Batasan data</h3><p>Uraian bersandar pada bahan terpilih periode ${esc(periode)}: ${totalEntri} entri dan ${tautanUnik} tautan unik. Frekuensi menunjukkan kepadatan bahan, bukan dampak atau sentimen.</p></div>
   <div class="card"><h3>Isu yang terpantau</h3>${tema.slice(0,4).map(([isu,isi])=>`<p><b>${esc(isu)}</b> — ${isi.length} tautan online.</p>`).join("")||"<p>Belum ada bahan terpilih.</p>"}</div>
   <div class="card risiko"><span class="tag">Risiko: ${esc(risiko.tingkat)} · Pesan kunci</span><p>${esc(menonjol)}</p></div>
-</div><div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}. Laporan ini disusun untuk ${f==="laporan3"?"Kabag Opini":"Karo Infohan"} Biro Infohan Setjen Kemhan.</div></section>
+</div><div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}. Laporan ini disusun untuk Karo Infohan Biro Infohan Setjen Kemhan.</div></section>
 <section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Lampiran A: Media Online Nasional · B: Media Online Lainnya · C: Media Sosial${f==="laporan3"?" · D: Media Elektronik · E: E-Paper":""}</h2>
 <p>${tautanUnik} tautan unik. Tautan tampil singkat; klik mengarah ke tautan lengkap.</p>
 ${lampiranKelompok}${lampiranSosial}${lampiranDE}
