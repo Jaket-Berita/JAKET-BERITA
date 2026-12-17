@@ -8,11 +8,21 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
 ## Fitur
 
 - Jam WIB berjalan dan jadwal piket 06.00–08.00 esok harinya.
-- Empat format laporan:
-  - Sore 08.00–18.00 khusus media online ke Karo Infohan.
-  - WhatsApp 06.00–21.00 gabungan elektronik/online/e-paper.
-  - Online 08.00–21.00 gabungan berita online tersimpan + berita TV (ke Kabag Opini, lengkap elektronik/online/e-paper). Memilih format ini otomatis memuat berita online berstatus dipilih rentang itu saja (berita TV tidak ditambahkan otomatis, itu pilihan pengguna lewat bagian 5), dan laporan tersimpan otomatis ke database saat tombol Buat laporan diklik. Format Pagi 08.00–06.00 esoknya otomatis menambahkan laporan TV dari database ke berita online tersimpan yang sama.
-  - Pagi gabungan 08.00–06.00 esoknya ke Kabag Opini.
+- Tiga format laporan baru (versi 2026.12.17-laporan-baru):
+  - **Laporan 1** 08.00–18.00, selamat sore ke Karo Infohan: Infografis +
+    Laporan Pawas (rangkuman infografis, hanya uraian tanpa saran), memuat
+    berita online + media sosial.
+  - **Laporan 2** 18.00–21.00, selamat malam ke Karo Infohan: sama dengan
+    Laporan 1.
+  - **Laporan 3** 08.00–06.00 esoknya, selamat pagi ke Kabag Opini: uraian
+    dan saran, memuat media elektronik (TV/running text) + online + media
+    sosial + e-paper; dikirim ke Group Pawas malam hari dan Group Besar
+    pagi hari.
+  - Tombol satu klik Laporan 1/2/3 memuat data database sesuai rentang dan
+    kanal formatnya, menyusun uraian otomatis (saran hanya Laporan 3), lalu
+    menyimpan laporan ke database. Uraian/saran tetap bisa disunting manual.
+    Nilai format lama pada tautan (`sore`/`online`/`whatsapp`/`pagi`)
+    dipetakan aman ke Laporan 1/2/2/3. Jam bebas tetap bisa dipakai.
 - Nama Pawas dan petugas piket **diinput manual**, tidak diisi dari
   contoh.
 - Tombol pencarian berita per kata kunci (Kemhan, TNI, Menhan,
@@ -35,7 +45,7 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
 - E-paper otomatis: e-paper/koran digital publik relevan Kemhan/TNI
   dicari berkala (sekitar sekali per jam) dan lewat tombol **Cari
   e-paper otomatis** di bagian 6, disimpan di tab **Epaper** database,
-  bisa dimuat, dicentang, dimasukkan ke laporan bagian III. E Paper,
+  bisa dimuat, dicentang, dimasukkan ke data Laporan 3,
   dan ditandai dipilih/ditolak/baru. Formulir manual e-paper dan
   media sosial tetap ada. E-paper berlangganan tidak diakali; hanya
   judul/tautan publik yang diambil.
@@ -43,15 +53,18 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   Twitter (X), Youtube, dan TikTok yang relevan Kemhan/TNI dicari
   berkala (sekitar sekali per jam) dan lewat tombol **Cari media
   sosial otomatis** di bagian 6, disimpan di tab **MediaSosial**
-  database, bisa dimuat, dicentang, dimasukkan ke laporan (daftar
-  Sosial Media laporan sore dan C. Media Sosial laporan gabungan,
-  tanpa dobel), dan ditandai dipilih/ditolak/baru. Hanya unggahan
+  database, bisa dimuat, dicentang, dimasukkan ke laporan (dihitung
+  dalam uraian/infografis Laporan 1/2/3, tanpa dobel), dan ditandai
+  dipilih/ditolak/baru. Hanya unggahan
   publik yang terindeks yang diambil; login/paywall/privasi
   Instagram/Facebook/X/TikTok tidak diakali.
 - Judul berita menonjol dipilihkan sistem dengan prioritas
   **Menhan → Wamenhan → Karo Infohan**, lalu isu terbanyak; hasil
   pilihan tetap bisa diubah manual.
-- Draf analisa dan saran dari data berita, tetap bisa disunting.
+- Uraian rangkuman otomatis dari data berita (jumlah kanal, isu dominan,
+  berita menonjol), tetap bisa disunting; saran otomatis hanya Laporan 3.
+- Infografis PNG menyebut Laporan 1/2/3 dan periodenya, dengan statistik
+  kanal sesuai format (Laporan 3 termasuk elektronik dan e-paper).
 - Hasil laporan bisa disalin ke WhatsApp, diunduh sebagai .txt, atau
   dibuka di jendela cetak rapi lewat **Unduh PDF laporan** untuk
   disimpan sebagai PDF dari browser/HP.
