@@ -8,7 +8,7 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
 ## Fitur
 
 - Jam WIB berjalan dan jadwal piket 06.00–08.00 esok harinya.
-- Tiga format laporan baru (versi 2026.12.17-laporan-baru):
+- Tiga format laporan baru (versi 2026.12.17-infografis-laporan12):
   - **Laporan 1** 08.00–18.00, selamat sore ke Karo Infohan: Infografis +
     Laporan Pawas (rangkuman infografis, hanya uraian tanpa saran), memuat
     berita online + media sosial.
@@ -54,7 +54,7 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   berkala (sekitar sekali per jam) dan lewat tombol **Cari media
   sosial otomatis** di bagian 6, disimpan di tab **MediaSosial**
   database, bisa dimuat, dicentang, dimasukkan ke laporan (dihitung
-  dalam uraian/infografis Laporan 1/2/3, tanpa dobel), dan ditandai
+  dalam uraian Laporan 1/2/3 dan infografis Laporan 1/2, tanpa dobel), dan ditandai
   dipilih/ditolak/baru. Hanya unggahan
   publik yang terindeks yang diambil; login/paywall/privasi
   Instagram/Facebook/X/TikTok tidak diakali.
@@ -63,8 +63,15 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   pilihan tetap bisa diubah manual.
 - Uraian rangkuman otomatis dari data berita (jumlah kanal, isu dominan,
   berita menonjol), tetap bisa disunting; saran otomatis hanya Laporan 3.
-- Infografis PNG menyebut Laporan 1/2/3 dan periodenya, dengan statistik
-  kanal sesuai format (Laporan 3 termasuk elektronik dan e-paper).
+- Infografis hanya untuk **Laporan 1 dan 2**, seperti contoh PDF Bang
+  Best: tombol **Buat Infografis (PDF)** membuka infografis
+  multi-halaman A4 mendatar (sampul berkop Kementerian Pertahanan,
+  ringkasan pimpinan, basis data dan batas interpretasi, analisis
+  kuantitatif grafik batang + donat tema, peta sinyal isu, bedah isu,
+  kesimpulan pimpinan, lampiran tautan unik terkelompok), tanpa bagian
+  rekomendasi/saran. **Infografis Gambar (PNG)** tetap tersedia untuk
+  Laporan 1/2. **Laporan 3 tidak memakai infografis**: tombolnya
+  nonaktif dengan keterangan saat Laporan 3 dipilih.
 - Hasil laporan bisa disalin ke WhatsApp, diunduh sebagai .txt, atau
   dibuka di jendela cetak rapi lewat **Unduh PDF laporan** untuk
   disimpan sebagai PDF dari browser/HP.
