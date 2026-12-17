@@ -8,21 +8,24 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
 ## Fitur
 
 - Jam WIB berjalan dan jadwal piket 06.00–08.00 esok harinya.
-- Tiga format laporan baru (versi 2026.12.17-digivla-infografis):
-  - **Laporan 1** 08.00–18.00, selamat sore ke Karo Infohan: Infografis +
-    Laporan Pawas (rangkuman infografis), memuat
-    berita online + media sosial.
-  - **Laporan 2** 18.00–21.00, selamat malam ke Karo Infohan: sama dengan
-    Laporan 1.
-  - **Laporan 3** 08.00–06.00 esoknya, selamat pagi ke Kabag Opini: uraian
-    dan saran, memuat media elektronik (TV/running text) + online + media
-    sosial + e-paper; dikirim ke Group Pawas malam hari dan Group Besar
-    pagi hari.
-  - Tombol satu klik Laporan 1/2/3 memuat data database sesuai rentang dan
-    kanal formatnya, menyusun uraian otomatis (saran hanya Laporan 3), lalu
-    menyimpan laporan ke database. Uraian/saran tetap bisa disunting manual.
-    Nilai format lama pada tautan (`sore`/`online`/`whatsapp`/`pagi`)
-    dipetakan aman ke Laporan 1/2/2/3. Jam bebas tetap bisa dipakai.
+- Tiga format laporan baru 18 Desember 2026 (versi 2026.12.18-format-baru),
+  mengikuti contoh Bang Best produk pertama Defense Media Insight (DMI)
+  dari Digivla:
+  - **LAPORAN 1 (Online & Medsos)** 08.00–18.00, selamat sore ke Karo
+    Infohan, beserta infografis PDF.
+  - **LAPORAN 2 (Online & Medsos)** 18.00–21.00, selamat malam ke Karo
+    Infohan, beserta infografis PDF.
+  - **LAPORAN 3 (Elektronik, Online, Medsos, E-Paper)** 08.00–06.00
+    esoknya, selamat pagi ke Kabag Opini: rangkuman dan saran, juga
+    berinfografis lengkap timeline media elektronik dan analisis e-paper.
+  - Teks mengikuti pola redaksi contoh: komposisi bahan, isu dominan,
+    tonalitas persen, pemberitaan Kemhan-TNI, nuansa negatif, platform
+    media sosial dominan (Laporan 1); artikel dan tonalitas, isu
+    terbanyak, isu menonjol, isu berisiko, penguatan komunikasi publik
+    (Laporan 2); dua isu utama, risiko, hitungan entri dan tautan unik,
+    saran dua paragraf (Laporan 3). Angka dihitung dari bahan dalam
+    rentang laporan saja; nama Pawas/petugas input manual.
+  - Jam bebas tetap bisa dipakai.
   - **Anti-lawas:** hanya item dengan tanggal + jam terbit/tayang di
     dalam rentang laporan terpilih yang masuk hitungan, rangkuman,
     dan infografis. Pemuatan berita dari database mengirim parameter
@@ -77,7 +80,7 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   pilihan tetap bisa diubah manual.
 - Uraian rangkuman otomatis dari data berita (jumlah kanal, isu dominan,
   berita menonjol), tetap bisa disunting; saran otomatis hanya Laporan 3.
-- Infografis hanya untuk **Laporan 1 dan 2**, seperti contoh PDF Bang
+- Infografis untuk **Laporan 1, 2, dan 3**, seperti contoh PDF Bang
   Best: tombol **Buat Infografis (PDF)** membuka infografis
   multi-halaman A4 mendatar (sampul berkop Kementerian Pertahanan,
   ringkasan pimpinan, basis data dan batas interpretasi, analisis
@@ -102,8 +105,9 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   di-deploy, frontend mengambil og:image lewat pembaca publik Microlink
   (hanya URL berita publik terpilih yang dikirim). Bila foto tidak tersedia/gagal dimuat,
   tampil panel logo Garuda/kop Kemhan, bukan kotak kosong. **Infografis Gambar (PNG)** tetap tersedia untuk
-  Laporan 1/2. **Laporan 3 tidak memakai infografis**: tombolnya
-  nonaktif dengan keterangan saat Laporan 3 dipilih.
+  Laporan 1/2/3. **Laporan 3 juga berinfografis** seperti contoh DMI
+  Digivla, ditambah timeline media elektronik, analisis e-paper, dan
+  lampiran D/E.
 - Hasil laporan bisa disalin ke WhatsApp, diunduh sebagai .txt, atau
   dibuka di jendela cetak rapi lewat **Unduh PDF laporan** untuk
   disimpan sebagai PDF dari browser/HP.
