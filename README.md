@@ -94,7 +94,10 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   dari field `tonalitas`/`sentimen` atau catatan lama
   "Sumber: Digivla; tonalitas X; ...", dihitung hanya dari item
   ber-tonalitas di dalam rentang laporan, dan selalu diberi catatan
-  bahwa tonalitas Digivla bukan sentimen publik. Cakupan Bahan di
+  bahwa tonalitas Digivla dikoreksi konteks judul/isi (penyelamatan dan
+  bantuan kemanusiaan TNI/Kemhan dihitung positif walau ada kata
+  musibah/kebakaran; perkara oknum/korupsi/narkotika tetap negatif)
+  dan bukan sentimen publik. Cakupan Bahan di
   sampul menyebut jumlah entri Digivla dan rincian tonalitasnya,
   dan sumber bahan menyebut Digivla bila ada. Sampul menampilkan foto kegiatan menonjol
   (prioritas Menhan, lalu Wamenhan, lalu Karo Infohan) dan halaman bedah

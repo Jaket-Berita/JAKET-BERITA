@@ -379,7 +379,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <button id="reset" type="button" class="danger">Reset semua data</button>
   </div>
   <p id="infoLawas" class="small" style="margin:10px 0 0"></p>
-  <p id="infografisInfo" class="small" style="margin:10px 0 0">Infografis PDF multi-halaman seperti contoh untuk Laporan 1 dan 2 (sampul, ringkasan, basis data, kuantitatif termasuk tonalitas Digivla bila ada, peta sinyal, bedah isu berfoto, kronologi, matriks prioritas isu, kesimpulan, lampiran; bernomor halaman, tanpa saran), lengkap foto berita menonjol terpilih beserta keterangan sumbernya; gambar PNG juga tersedia. Laporan 3 juga berinfografis seperti contoh DMI Digivla, lengkap timeline media elektronik dan analisis e-paper.</p>
+  <p id="infografisInfo" class="small" style="margin:10px 0 0">Infografis PDF multi-halaman seperti contoh untuk Laporan 1 dan 2 (sampul, ringkasan, basis data, kuantitatif termasuk tonalitas Digivla yang dikoreksi konteks bila ada, peta sinyal, bedah isu berfoto, kronologi, matriks prioritas isu, kesimpulan, lampiran; bernomor halaman, tanpa saran), lengkap foto berita menonjol terpilih beserta keterangan sumbernya; gambar PNG juga tersedia. Laporan 3 juga berinfografis seperti contoh DMI Digivla, lengkap timeline media elektronik dan analisis e-paper.</p>
   <div style="height:10px"></div>
   <textarea id="preview" readonly placeholder="Hasil laporan akan muncul di sini…"></textarea>
   <div class="grid" style="margin-top:10px"><div><label for="laporanDbTanggal">Laporan tersimpan per tanggal (kosongkan = semua tanggal)</label><input type="date" id="laporanDbTanggal"></div></div>
@@ -1026,16 +1026,35 @@ function risikoInfografis(){
 
 // ===== Tonalitas Digivla (export CSV Formal Media) =====
 // Tonalitas dibaca dari field tonalitas/sentimen, atau dari catatan lama
-// "Sumber: Digivla; tonalitas X; terdeteksi run ...". Tonalitas adalah
-// klasifikasi pemberitaan dari Digivla, BUKAN sentimen publik.
-function tonalitasItem(x){
-  if(!x)return "";
+// "Sumber: Digivla; tonalitas X; terdeteksi run ...", lalu DIKOREKSI
+// KONTEKS judul/isi: penyelamatan/bantuan kemanusiaan oleh TNI/Kemhan
+// adalah positif walau ada kata musibah/bencana/kebakaran (mis. "Prajurit
+// TNI Selamatkan Ibu dan Anak dari Musibah Kebakaran" yang ditandai
+// negatif oleh Digivla karena kata kebakaran). Perkara hukum oknum,
+// korupsi, narkotika, dan pelanggaran tetap negatif. Tonalitas adalah
+// klasifikasi pemberitaan dari Digivla yang dikoreksi konteks, BUKAN
+// sentimen publik.
+function tonalitasMentah(x){
   const mentah=String(x.tonalitas||x.sentimen||x.tonality||x.tone||"").trim().toLowerCase();
   if(/^(positif|positive|pos)$/.test(mentah))return "Positif";
   if(/^(netral|neutral|neu)$/.test(mentah))return "Netral";
   if(/^(negatif|negative|neg)$/.test(mentah))return "Negatif";
   const m=String(x.catatan||x.sumber||"").match(/tonalitas\s*[:=]?\s*(positif|netral|negatif)/i);
   return m?m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase():"";
+}
+function tonalitasItem(x){
+  if(!x)return "";
+  const dasar=tonalitasMentah(x);
+  if(!dasar)return "";
+  const teks=[x.judul,x.isu,x.isi_artikel,x.isi,x.ringkasan,x.deskripsi]
+    .filter(Boolean).join(" ").toLowerCase();
+  // Perkara/pelanggaran tetap negatif, tidak dikoreksi jadi positif.
+  const perkara=/korupsi|narkotika|narkoba|sidang|perkara|terdakwa|tersangka|pelanggaran|pungli|penganiayaan|pemerkosaan|pencurian|penipuan|oknum/.test(teks);
+  if(perkara)return "Negatif";
+  const pelaku=/\btni\b|kemhan|prajurit|babinsa|kodim|korem|kodam|koramil|yonif|menhan|wamenhan/.test(teks);
+  const kemanusiaan=/selamatkan|menyelamatkan|penyelamatan|evakuasi|bantu warga|membantu warga|bantuan kemanusiaan|salurkan bantuan|menyalurkan bantuan|penyaluran bantuan|tangani banjir|menangani banjir|bantu korban|membantu korban|bantu pengungsi|dapur umum|gotong royong|kerja bakti|donor darah|baksos|bakti sosial/.test(teks);
+  if(pelaku&&kemanusiaan)return "Positif";
+  return dasar;
 }
 function dariDigivla(x){
   if(!x)return false;
@@ -1187,7 +1206,7 @@ function htmlInfografisPdf(berfoto){
   const sumberBahan=adaDigivla
     ?"bahan monitoring piket terpilih, termasuk bahan Digivla"
     :"bahan monitoring piket terpilih";
-  const catatanTonalitas="Tonalitas adalah klasifikasi pemberitaan dari Digivla, bukan sentimen publik.";
+  const catatanTonalitas="Tonalitas adalah klasifikasi pemberitaan dari Digivla yang dikoreksi konteks judul/isi (penyelamatan dan bantuan kemanusiaan TNI/Kemhan dihitung positif), bukan sentimen publik.";
   berfoto=Array.isArray(berfoto)?berfoto:[];
   const fotoSampul=berfoto[0]||null;
   const fotoIsu={};
@@ -1397,7 +1416,7 @@ ul{margin:8px 0;padding-left:20px}
   <div class="card"><h3>Cakupan dan metode</h3><p>Bahan berasal dari berita terpilih pada aplikasi Jaket-Berita periode ${esc(periode)}${adaDigivla?", termasuk bahan Digivla (Formal Media) yang masuk database":""}. Setiap catatan diberi satu kelompok isu utama; cara menghitung dipisah per kanal. Duplikat hanya bila judul, media, dan tautan sama. Hanya bahan dengan waktu terbit di dalam rentang laporan yang dihitung.</p></div>
   <div class="card"><h3>Jumlah entri</h3><p>${totalEntri} entri: ${k.online} media online (${k.nasional} nasional dan ${k.amatir} amatir) dan ${k.sosial} media sosial. Seluruh ${tautanUnik} tautan tercatat unik.${adaDigivla?` Dari bahan itu, ${ton.digivla} entri berasal dari Digivla dan ${ton.total} entri memiliki tonalitas Digivla.`:""}</p></div>
   <div class="card"><h3>Pemeriksaan yang dilakukan</h3><p>Hitungan dihitung dari daftar bahan terpilih saat infografis dibuat. Judul dikutip apa adanya dari pemberitaan media.</p></div>
-  <div class="card"><h3>Yang tidak ditunjukkan data</h3><p>Data tidak menunjukkan jumlah pembaca, tren dari waktu ke waktu, sentimen publik, dan kredibilitas media. Tonalitas Digivla adalah klasifikasi pemberitaan dari Digivla, bukan sentimen publik. Angka antarmedia disajikan teratribusi, tidak digabung atau dirata-rata.</p></div>
+  <div class="card"><h3>Yang tidak ditunjukkan data</h3><p>Data tidak menunjukkan jumlah pembaca, tren dari waktu ke waktu, sentimen publik, dan kredibilitas media. Tonalitas Digivla adalah klasifikasi pemberitaan dari Digivla yang dikoreksi konteks judul/isi, bukan sentimen publik. Angka antarmedia disajikan teratribusi, tidak digabung atau dirata-rata.</p></div>
 </div><div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}.</div></section>
 <section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Peta Isu Strategis</h2><div class="grid2">
   <div class="card"><h3>Entri per kanal</h3>${bars}<p>Media online amatir menyumbang ${k.amatir} dari ${totalEntri} entri (${persenInfo(k.amatir,totalEntri)} persen), media online nasional ${k.nasional} entri (${persenInfo(k.nasional,totalEntri)} persen), dan media sosial ${k.sosial} entri (${persenInfo(k.sosial,totalEntri)} persen).</p></div>
