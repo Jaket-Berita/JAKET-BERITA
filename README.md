@@ -83,7 +83,14 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   ringkasan pimpinan, basis data dan batas interpretasi, analisis
   kuantitatif grafik batang + donat tema, peta sinyal isu, bedah isu,
   kesimpulan pimpinan, lampiran tautan unik terkelompok), tanpa bagian
-  rekomendasi/saran. **Infografis Gambar (PNG)** tetap tersedia untuk
+  rekomendasi/saran. Sampul menampilkan foto kegiatan menonjol
+  (prioritas Menhan, lalu Wamenhan, lalu Karo Infohan) dan halaman bedah
+  isu menampilkan foto pendukung, lengkap keterangan judul + media + jam.
+  Sumber foto hanya dari bahan terpilih dalam rentang laporan: kolom
+  gambar database, screenshot TV, atau og:image tautan berita yang
+  diambil backend Apps Script (action `fotoBerita`, perlu deploy versi
+  baru backend agar aktif). Bila foto tidak tersedia/gagal dimuat,
+  tampil panel logo Garuda/kop Kemhan, bukan kotak kosong. **Infografis Gambar (PNG)** tetap tersedia untuk
   Laporan 1/2. **Laporan 3 tidak memakai infografis**: tombolnya
   nonaktif dengan keterangan saat Laporan 3 dipilih.
 - Hasil laporan bisa disalin ke WhatsApp, diunduh sebagai .txt, atau

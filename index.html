@@ -374,7 +374,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <button id="reset" type="button" class="danger">Reset semua data</button>
   </div>
   <p id="infoLawas" class="small" style="margin:10px 0 0"></p>
-  <p id="infografisInfo" class="small" style="margin:10px 0 0">Infografis PDF multi-halaman seperti contoh untuk Laporan 1 dan 2; gambar PNG juga tersedia. Laporan 3 tidak memakai infografis.</p>
+  <p id="infografisInfo" class="small" style="margin:10px 0 0">Infografis PDF multi-halaman seperti contoh untuk Laporan 1 dan 2, lengkap foto berita menonjol terpilih beserta keterangan sumbernya; gambar PNG juga tersedia. Laporan 3 tidak memakai infografis.</p>
   <div style="height:10px"></div>
   <textarea id="preview" readonly placeholder="Hasil laporan akan muncul di sini…"></textarea>
   <div class="grid" style="margin-top:10px"><div><label for="laporanDbTanggal">Laporan tersimpan per tanggal (kosongkan = semua tanggal)</label><input type="date" id="laporanDbTanggal"></div></div>
@@ -928,7 +928,7 @@ function perbaruiTombolInfografis(){
   const info=$("infografisInfo");
   if(info)info.textContent=l3
     ?"Laporan 3 tidak memakai infografis."
-    :"Infografis PDF multi-halaman seperti contoh untuk Laporan 1 dan 2; gambar PNG juga tersedia. Laporan 3 tidak memakai infografis.";
+    :"Infografis PDF multi-halaman seperti contoh untuk Laporan 1 dan 2, lengkap foto berita menonjol terpilih beserta keterangan sumbernya; gambar PNG juga tersedia. Laporan 3 tidak memakai infografis.";
   if(l3&&$("infografisWrap"))$("infografisWrap").hidden=true;
 }
 function persenInfo(n,d){return d?(n/d*100).toFixed(1).replace(".",","):"0,0";}
@@ -940,7 +940,64 @@ function risikoInfografis(){
     ?{tingkat:"Sedang",alasan:`${kena.length} judul terpilih memuat kata sensitif (antara lain "${kena[0].judul}"), sehingga penjelasan resmi perlu konsisten. Penilaian risiko komunikasi dari judul terpilih, bukan sentimen publik.`}
     :{tingkat:"Rendah",alasan:"Tidak ada judul terpilih yang memuat kata sensitif pemicu klarifikasi. Penilaian risiko komunikasi dari judul terpilih, bukan sentimen publik."};
 }
-function htmlInfografisPdf(){
+
+// ===== Foto infografis Laporan 1/2 (seperti contoh PDF Bang Best) =====
+// Sumber foto hanya dari item terpilih dalam rentang laporan: kolom
+// gambar/image/thumbnail/foto/og_image database, screenshot TV, atau
+// og:image tautan berita menonjol yang diambil backend (action
+// fotoBerita). Tidak ada foto karangan/luar bahan terpilih.
+function fotoItem(x){
+  const u=String((x&&(x.gambar||x.image||x.thumbnail||x.foto||x.og_image||x.screenshot_url||x.screenshot))||"").trim();
+  return /^(https?:\/\/|data:image\/)/i.test(u)?u:"";
+}
+function jamFoto(x){
+  const t=String(waktuItem(x)||x.time||"");
+  const m=t.match(/(\d{1,2})[:.](\d{2})/);
+  return m?(" pukul "+m[1].padStart(2,"0")+"."+m[2]+" WIB"):"";
+}
+function keteranganFoto(x){
+  const judul=x.judul||x.title||"Berita Kemhan-TNI";
+  const media=x.media||x.station||x.platform||(x.url?namaGrupBerita(x):"");
+  return "Foto: "+judul+(media?" ("+media+jamFoto(x)+")":"");
+}
+function kandidatFoto(S){
+  const r=rentangAktif();
+  const tvFoto=(state.tv||[]).filter(x=>statusRentangItem(x,r)==="dalam"&&fotoItem(x))
+    .map(x=>({judul:x.title,media:x.station,url:x.url,tgl:x.tgl,time:x.time,gambar:fotoItem(x),isu:x.title}));
+  const pool=[...S.links,...S.sosial.map(x=>({judul:x.judul,media:x.platform,url:x.url,tgl:x.tgl,gambar:fotoItem(x),isu:x.judul})),...tvFoto];
+  return pool.sort((a,b)=>priorityScore((b.judul||"")+" "+(b.isu||""))-priorityScore((a.judul||"")+" "+(a.isu||"")));
+}
+async function ambilFotoInfografis(S){
+  const kandidat=kandidatFoto(S);
+  const foto={}; // url berita -> url foto
+  kandidat.forEach(x=>{if(x.url&&fotoItem(x))foto[x.url]=fotoItem(x);});
+  const perlu=kandidat.filter(x=>x.url&&!foto[x.url]&&/^https?:\/\//i.test(x.url)).slice(0,6);
+  if(perlu.length){
+    try{
+      const d=await Promise.race([
+        apiPost({action:"fotoBerita",tautan:perlu.map(x=>x.url)}),
+        new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),15000))
+      ]);
+      Object.entries((d&&d.foto)||{}).forEach(([u,f])=>{
+        if(/^(https?:\/\/|data:image\/)/i.test(String(f||"")))foto[u]=f;
+      });
+    }catch(e){/* backend lama/belum deploy: lanjut tanpa og:image */}
+  }
+  // Urutkan kandidat berfoto: prioritas kegiatan, foto beda-beda.
+  const terlihat=new Set(),berfoto=[];
+  kandidat.forEach(x=>{
+    const f=foto[x.url]||fotoItem(x);
+    if(f&&!terlihat.has(f)){terlihat.add(f);berfoto.push({...x,gambar:f});}
+  });
+  return berfoto;
+}
+function blokFoto(x,kelas,logo){
+  if(x&&x.gambar){
+    return `<figure class="foto ${kelas}"><img src="${esc(x.gambar)}" alt="${esc(x.judul||"Foto berita terpilih")}" onerror="this.closest('figure').classList.add('foto-gagal')"><figcaption>${esc(keteranganFoto(x))}</figcaption></figure>`;
+  }
+  return `<figure class="foto foto-logo ${kelas}">${logo?`<img src="${logo}" alt="Logo Kementerian Pertahanan">`:""}<figcaption>Kementerian Pertahanan Republik Indonesia</figcaption></figure>`;
+}
+function htmlInfografisPdf(berfoto){
   const S=stateLaporan();
   const f=formatAktif();
   if(f==="laporan3")return null;
@@ -958,6 +1015,13 @@ function htmlInfografisPdf(){
   const fokus=dominan.length?dominan.slice(0,2).map(([isu])=>isu).join("; "):menonjol;
   const periode=judulPeriodeLaporan().periode;
   const risiko=risikoInfografis();
+  berfoto=Array.isArray(berfoto)?berfoto:[];
+  const fotoSampul=berfoto[0]||null;
+  const fotoIsu={};
+  tema.slice(0,4).forEach(([isu,isi])=>{
+    fotoIsu[isu]=berfoto.find(x=>x!==fotoSampul&&isi.some(y=>y.url&&y.url===x.url))
+      ||berfoto.find(x=>x!==fotoSampul&&(x.isu||"")===isu)||null;
+  });
   const logoEl=document.querySelector("img.logo");
   const logo=logoEl?logoEl.src:"";
   const warna=["#7c303c","#14665a","#c98a45","#5b8fd6","#8a5a14","#9c4a55","#3aa96c","#5b4a8a"];
@@ -975,7 +1039,7 @@ function htmlInfografisPdf(){
   const kartuIsu=(isu,isi)=>`<div class="card"><span class="tag">Tercatat</span><h3>${esc(isu)}</h3><p>${isi.length} tautan media online (${persenInfo(isi.length,k.online)}% dari ${k.online} tautan online). Antara lain: ${esc([...new Set(isi.map(x=>x.judul).filter(Boolean))].slice(0,3).join("; ")||"-")}.</p></div>`;
   const bedah=tema.slice(0,4).map(([isu,isi])=>{
     const fakta=isi.slice(0,6).map(x=>`<li><b>${esc(namaGrupBerita(x))}</b> — ${esc(x.judul||x.url)}</li>`).join("");
-    return `<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Bedah isu: ${esc(isu)}</h2><div class="grid2">
+    return `<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Bedah isu: ${esc(isu)}</h2>${blokFoto(fotoIsu[isu],"foto-bedah",logo)}<div class="grid2">
       <div class="card"><span class="tag">Fakta dari bahan terpilih</span><ul>${fakta||"<li>Belum ada judul terpilih.</li>"}</ul></div>
       <div class="card"><span class="tag">Cakupan</span><p>${isi.length} tautan (${persenInfo(isi.length,k.online)}% media online): ${isi.filter(x=>x.kategori==="nasional").length} nasional, ${isi.filter(x=>x.kategori==="amatir").length} amatir.</p><p>Judul-judul di samping adalah judul pemberitaan media, dikutip apa adanya dari bahan terpilih.</p></div>
       <div class="card"><span class="tag">Batas kesimpulan</span><p>Frekuensi menunjukkan kepadatan bahan, bukan dampak, jangkauan audiens, atau sentimen publik. Isi lengkap tiap tautan tidak diringkas di halaman ini; tautan lengkap ada di lampiran.</p></div>
@@ -1024,9 +1088,23 @@ h2{font-size:30px;margin:14px 0 18px;color:#5d0d18}
 .lamp{font-size:12.5px;line-height:1.5;margin:5px 0;word-break:break-word}.lamp a{color:#14665a}
 h4{margin:16px 0 6px;color:#5d0d18;font-family:system-ui,sans-serif;font-size:14px}
 ul{margin:8px 0;padding-left:20px}
+.foto{margin:0}.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto figcaption{font-family:system-ui,sans-serif;font-size:12px;line-height:1.45}
+.foto-sampul{position:absolute;inset:0;z-index:0}
+.foto-sampul img{filter:brightness(.72)}
+.foto-sampul figcaption{position:absolute;left:34px;bottom:14px;max-width:58%;color:#fff;background:rgba(0,0,0,.55);border-radius:8px;padding:7px 10px}
+.cover>*{position:relative;z-index:1}.cover .foto-sampul{z-index:0}
+.foto-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(600px 300px at 50% 30%,#9c4a55,transparent 70%),linear-gradient(150deg,#5d0d18,#7c303c);color:#f3d3a7}
+.foto-logo img{width:150px;height:150px;object-fit:contain}
+.foto-bedah{height:190px;border-radius:14px;overflow:hidden;margin:0 0 16px;position:relative}
+.foto-bedah figcaption{position:absolute;left:0;right:0;bottom:0;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));padding:22px 14px 9px}
+.foto-bedah.foto-logo{height:150px}
+.foto-gagal img{display:none}
+@media(max-width:700px){.cover .fokus{max-width:100%}.cakupan{position:static;width:auto;margin-top:22px}.foto-sampul figcaption{max-width:calc(100% - 68px)}.grid2,.grid3{grid-template-columns:1fr}.foto-bedah{height:170px}}
 </style></head><body>
 <div class="petunjuk">Infografis ${esc(namaFormat(f))} seperti contoh: pada jendela cetak pilih tujuan <strong>Simpan sebagai PDF</strong>, kertas A4 mendatar (landscape). Di HP: Bagikan/Cetak lalu Simpan ke berkas.</div>
 <section class="page cover">
+  ${blokFoto(fotoSampul,"foto-sampul",logo)}
   <div class="koplembaga">${logo?`<img src="${logo}" alt="Logo Kementerian Pertahanan">`:""}<div><b>Kementerian Pertahanan</b><br>Republik Indonesia</div></div>
   <h1>Laporan Monitoring<br>Berita Kemhan-TNI</h1>
   <div class="fokus"><b>Fokus:</b> ${esc(fokus)}</div>
@@ -1065,15 +1143,20 @@ ${lampiranKelompok}${lampiranSosial}
 <div class="sumber">Sumber: bahan monitoring piket terpilih, ${esc(periode)}. Jumlah tautan di lampiran sama dengan jumlah tautan unik setelah deduplikasi.</div></section>
 </body></html>`;
 }
-$("buatInfografis").onclick=()=>{
+$("buatInfografis").onclick=async()=>{
   if(formatAktif()==="laporan3"){perbaruiTombolInfografis();return notice("Laporan 3 tidak memakai infografis.");}
   const SInfo=stateLaporan();if(!SInfo.links.length&&!SInfo.sosial.length)return notice("Belum ada berita dalam rentang laporan ini. "+teksInfoLawas(SInfo));
-  const html=htmlInfografisPdf();
-  if(!html)return notice("Laporan 3 tidak memakai infografis.");
   const w=window.open("","_blank");
   if(!w)return notice("Jendela cetak diblokir browser. Izinkan pop-up untuk halaman ini lalu coba lagi ya.");
-  w.document.write(html);w.document.close();w.focus();
-  setTimeout(()=>{try{w.print();}catch(e){}},450);
+  w.document.write("<p style='font-family:system-ui;padding:24px'>Menyiapkan infografis dan foto berita terpilih…</p>");
+  try{const dTv=await apiGet({action:"tv"}).catch(()=>({tv:[]}));
+    (dTv.tv||[]).forEach(x=>{const e=entryDariTvDb(x);if(screenshotTv(e)&&!state.tv.some(y=>y.title===e.title&&y.station===e.station))state.tv.push(e);});
+  }catch(e){}
+  const berfoto=await ambilFotoInfografis(stateLaporan());
+  const html=htmlInfografisPdf(berfoto);
+  if(!html){w.close();return notice("Laporan 3 tidak memakai infografis.");}
+  w.document.open();w.document.write(html);w.document.close();w.focus();
+  setTimeout(()=>{try{w.print();}catch(e){}},1400);
   notice("Infografis "+namaFormat(formatAktif())+" dibuka. Simpan sebagai PDF A4 mendatar ya.");
 };
 $("buatInfografisPng").onclick=()=>{
@@ -1413,7 +1496,7 @@ async function masukkanDbKeLaporan(){
   dipilih.forEach(x=>{
     const item={id:uid(),url:x.tautan,media:x.media||mediaName(x.tautan),
       kategori:kategoriDbKeApp(x.kategori),
-      isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan),tgl:x.waktu_terbit_wib||""};
+      isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan),tgl:x.waktu_terbit_wib||"",gambar:x.gambar||x.image||x.thumbnail||x.foto||x.og_image||""};
     if(state.links.some(y=>beritaSamaPersis(y,item))){dup++;return;}
     state.links.push(item);
     added++;
@@ -1540,7 +1623,7 @@ function dalamRentangEpaper(v,r){
 }
 function entryDariEpaperDb(x){
   return {id:x.id,url:x.tautan||x.url||"",title:x.judul||x.title||"",
-    media:x.media||mediaName(x.tautan||x.url||""),tgl:x.waktu_terbit_wib||""};
+    media:x.media||mediaName(x.tautan||x.url||""),tgl:x.waktu_terbit_wib||"",gambar:x.gambar||x.image||x.thumbnail||x.foto||x.og_image||x.screenshot_url||""};
 }
 function renderEpaperDb(){
   $("epaperDbInfo").textContent=epaperDbItems.length?
@@ -1808,7 +1891,7 @@ async function otomatisGabung(){
     (dBerita.berita||[]).forEach(x=>{
       const item={id:uid(),url:x.tautan,media:x.media||mediaName(x.tautan),
         kategori:kategoriDbKeApp(x.kategori),
-        isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan),tgl:x.waktu_terbit_wib||""};
+        isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan),tgl:x.waktu_terbit_wib||"",gambar:x.gambar||x.image||x.thumbnail||x.foto||x.og_image||""};
       if(state.links.some(y=>beritaSamaPersis(y,item)))return;
       state.links.push(item);addB++;
     });
@@ -1857,7 +1940,7 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
     berita.forEach(x=>{
       const item={id:uid(),url:x.tautan,media:x.media||mediaName(x.tautan),
         kategori:kategoriDbKeApp(x.kategori),
-        isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan),tgl:x.waktu_terbit_wib||""};
+        isu:x.kelompok_isu||"Berita Kemhan-TNI",judul:x.judul||titleFromUrl(x.tautan),tgl:x.waktu_terbit_wib||"",gambar:x.gambar||x.image||x.thumbnail||x.foto||x.og_image||""};
       if(state.links.some(y=>beritaSamaPersis(y,item)))return;
       state.links.push(item);addB++;
     });
