@@ -8,7 +8,7 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
 ## Fitur
 
 - Jam WIB berjalan dan jadwal piket 06.00–08.00 esok harinya.
-- Tiga format laporan baru 18 Desember 2026 (versi 2026.12.18-format-baru),
+- Tiga format laporan baru 18 Desember 2026 (versi 2026.12.18-tanggal-jam),
   mengikuti contoh Bang Best produk pertama Defense Media Insight (DMI)
   dari Digivla:
   - **LAPORAN 1 (Online & Medsos)** 08.00–18.00, selamat sore ke Karo
@@ -25,7 +25,18 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
     (Laporan 2); dua isu utama, risiko, hitungan entri dan tautan unik,
     saran dua paragraf (Laporan 3). Angka dihitung dari bahan dalam
     rentang laporan saja; nama Pawas/petugas input manual.
-  - Jam bebas tetap bisa dipakai.
+  - Pengaturan tanggal & jam tepat di atas tombol Laporan 1/2/3:
+    Tanggal laporan, Jam mulai, Jam selesai, Tanggal selesai, plus
+    panel hijau rentang aktif (mis. 17 Desember 2026 pukul
+    08.00–18.00 WIB). Klik tanggal 17 menyaring otomatis hanya
+    berita tanggal 17 sesuai jam terpilih. Jam bawaan Laporan 1
+    08.00–18.00, Laporan 2 18.00–21.00, Laporan 3 08.00–06.00
+    esoknya; bila jam diubah pengguna, preset yang diklik memakai
+    jam pilihan itu (teks laporan dan infografis menyebut periode
+    tanggal + jam pilihan persis), tombol Pakai jam bawaan laporan
+    mengembalikan jam bawaan. Ganti tanggal/jam memuat ulang
+    database dengan parameter dari/sampai persis rentang baru dan
+    mengeluarkan berita di luar rentang.
   - **Anti-lawas:** hanya item dengan tanggal + jam terbit/tayang di
     dalam rentang laporan terpilih yang masuk hitungan, rangkuman,
     dan infografis. Pemuatan berita dari database mengirim parameter
@@ -36,7 +47,8 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
     item lawas/di luar rentang dan tanpa tanggal dilewati dengan
     pemberitahuan jumlahnya di bagian 8. Laporan otomatis satu klik
     mulai dari bersih (state lama dikosongkan), mengganti
-    format/tanggal/jam bebas mengeluarkan item di luar rentang baru,
+    format/tanggal/jam mengeluarkan item di luar rentang baru dan
+    memuat ulang database pada rentang itu,
     dan jalur masukkan tercentang memeriksa ulang tanggalnya. Item
     manual tanpa tanggal ditandai `manualSengaja` dan hanya dipakai
     manual, tidak ikut laporan otomatis.
@@ -145,8 +157,9 @@ buka bagian **2. Database Berita (Google Spreadsheet)**:
    repo/aplikasi; token hanya tersimpan di localStorage browser
    petugas yang memasukkannya.
 3. Klik **Muat berita dari database**, saring menurut status,
-   pencarian, dan jam bebas di bagian 1 bila pimpinan meminta berita
-   jam tertentu.
+   pencarian, dan pengaturan tanggal & jam laporan di bagian 1
+   (panel di atas tombol Laporan 1/2/3) bila pimpinan meminta
+   berita tanggal/jam tertentu.
 4. Centang berita, lalu ketik **Judul Berita / kelompok isu tujuan**
    secara manual (misalnya "Menhan ke Wamena") atau pilih judul yang
    sudah ada dari daftar, kemudian klik **Masukkan tercentang ke
@@ -249,7 +262,7 @@ pengguna) yang membuka panel chat bantuan seputar aplikasi:
 1. Klik pertanyaan cepat atau ketik pertanyaan, misalnya cara
    memasukkan berita ke laporan, membuat judul berita dan kelompok
    isu (contoh kelompok "Kemhan - TNI", judul "Menhan ke Wamena"),
-   jam bebas, lupa kata sandi, arsip PDF, atau kelola akun. Dek M
+   atur tanggal dan jam laporan, lupa kata sandi, arsip PDF, atau kelola akun. Dek M
    menjawab langsung dari basis pengetahuan aplikasi.
 2. Judul berita dan kelompok isu tiap berita di bagian **4. Berita
    online** bisa diedit langsung pada kolomnya; perubahan tersimpan
@@ -275,7 +288,7 @@ Di aplikasi, bagian **5. Media elektronik / TV**:
 
 1. Klik **Muat berita TV dari database** untuk melihat hasil
    pengambilan (stasiun, jam tayang, jenis berita/running text,
-   judul/teks, program, dan sumber Vidio/YouTube). Filter jam bebas
+   judul/teks, program, dan sumber Vidio/YouTube). Filter tanggal dan jam laporan
    di bagian 1 ikut berlaku bila diisi.
 2. Centang item yang mau dipakai, lalu **Masukkan TV tercentang ke
    laporan**; yang dobel dengan catatan TV yang sudah ada otomatis

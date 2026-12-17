@@ -59,12 +59,15 @@ footer{color:var(--muted);text-align:center;padding:20px;font-size:13px}
 .tanya-kirim{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:rgba(0,0,0,.18)}
 .tanya-kirim input{flex:1}
 .tanya-kirim button{flex:0 0 auto}
+.pengaturan-rentang{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.pengaturan-rentang label{font-weight:700;color:var(--text)}
+.rentang-aktif{background:#e7f5ec;border:1px solid #37b26d;color:#1e5c3a;border-radius:10px;padding:10px 12px;font-weight:800;margin:8px 0}
 .laporan-otomatis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .laporanOtomatisBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:104px;padding:16px 12px;border-radius:14px;text-align:center;line-height:1.3}
 .laporanOtomatisBtn .lap-jenis{display:block;font-size:14px;font-weight:700;opacity:.92}.laporanOtomatisBtn .lap-judul{display:block;font-size:20px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
 .laporanOtomatisBtn .lap-jam{display:block;font-size:16px;font-weight:800;white-space:nowrap}
 .laporanOtomatisBtn .lap-tujuan{display:block;font-size:14px;font-weight:700;opacity:.85;white-space:nowrap}
-@media(max-width:640px){h1{font-size:24px}.row>*{flex:1 1 100%}.row button{flex:1}.laporan-otomatis{grid-template-columns:1fr}.laporanOtomatisBtn{min-height:96px;padding:14px 12px}.laporanOtomatisBtn .lap-judul{font-size:19px}.laporanOtomatisBtn .lap-jam{font-size:16px}}
+@media(max-width:640px){.pengaturan-rentang{grid-template-columns:1fr 1fr}h1{font-size:24px}.row>*{flex:1 1 100%}.row button{flex:1}.laporan-otomatis{grid-template-columns:1fr}.laporanOtomatisBtn{min-height:96px;padding:14px 12px}.laporanOtomatisBtn .lap-judul{font-size:19px}.laporanOtomatisBtn .lap-jam{font-size:16px}}
 a{color:#8a3a44}a:visited{color:#8a3a44}
 .lipat>h2{cursor:pointer}.lipat.tertutup>*:not(h2){display:none}.lipat>h2::after{content:" ▾";float:right}.lipat.tertutup>h2::after{content:" ▸"}/* kilau-mengkilat */header{position:relative;overflow:hidden}header::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.45) 45%,transparent 62%);pointer-events:none}button{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -8px 16px rgba(0,0,0,.12),0 6px 16px rgba(124,48,60,.28)}section{box-shadow:0 12px 30px rgba(124,48,60,.16),inset 0 1px 0 #fff}
 .kembali-portal{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:12px;padding:10px 16px;background:linear-gradient(180deg,#f3d3a7,#d9a05b 55%,#c98a45);color:#1a1405!important;border:2px solid rgba(255,255,255,.75);border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.28);position:relative;z-index:1}
@@ -164,25 +167,28 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
         <option value="laporan2">LAPORAN 2 (Online &amp; Medsos) — 18.00–21.00 (Karo Infohan)</option>
         <option value="laporan3">LAPORAN 3 (Elektronik, Online, Medsos, E-Paper) — 08.00–06.00 esoknya (Kabag Opini)</option>
       </select></div>
-    <div><label for="tglMulai">Tanggal mulai</label><input type="date" id="tglMulai"></div>
-    <div><label for="tglSelesai">Tanggal selesai</label><input type="date" id="tglSelesai"></div>
     <div><label for="pawas">Nama Pawas (input manual)</label><input id="pawas" placeholder="Contoh: Pembina IV/a Nama, S.Ikom., M.AP"></div>
     <div><label for="petugas1">Petugas piket 1 (input manual)</label><input id="petugas1" placeholder="Nama petugas piket 1"></div>
     <div><label for="petugas2">Petugas piket 2 (input manual)</label><input id="petugas2" placeholder="Nama petugas piket 2"></div>
     <div><label for="petugas3">Petugas piket 3 (bila ada)</label><input id="petugas3" placeholder="Nama petugas piket 3"></div>
-    <div><label for="bebasMulai">Jam bebas mulai (bila pimpinan minta jam tertentu)</label><input type="datetime-local" id="bebasMulai"></div>
-    <div><label for="bebasSelesai">Jam bebas selesai</label><input type="datetime-local" id="bebasSelesai"></div>
   </div>
-  <p class="small">Bila jam bebas mulai dan selesai diisi, filter database dan periode pada kepala laporan mengikuti rentang itu. Kosongkan untuk kembali ke preset format laporan di atas. <b>LAPORAN 1 (Online &amp; Medsos)</b> (08.00–18.00, selamat sore) dan <b>LAPORAN 2 (Online &amp; Medsos)</b> (18.00–21.00, selamat malam) ke Karo Infohan, memuat berita online dan media sosial beserta infografis PDF. <b>LAPORAN 3 (Elektronik, Online, Medsos, E-Paper)</b> (08.00–06.00 esoknya, selamat pagi) adalah rangkuman dan saran ke Kabag Opini, memuat media elektronik, online, media sosial, dan e-paper; dikirim ke Group Pawas malam hari dan Group Besar pagi hari. Memilih format otomatis memuat berita berstatus dipilih pada rentangnya. <b>Anti-lawas:</b> hanya berita dengan waktu terbit/tayang di dalam rentang laporan yang masuk hitungan, rangkuman, dan infografis; berita lawas/di luar rentang dan berita tanpa tanggal dikeluarkan otomatis dan diberitahukan jumlahnya. Laporan otomatis satu klik selalu mulai dari bersih.</p>
-  <div class="row"><button id="kosongkanRentang" type="button" class="secondary">Kosongkan jam bebas</button>
-</div>
-  <p class="small" style="margin:12px 0 6px"><b>⚡ Laporan otomatis (satu klik)</b> — pilih jenisnya:</p>
+  <p class="small">Atur <b>tanggal laporan dan jam mulai/selesai</b> pada panel di bawah, tepat di atas tombol Laporan 1/2/3. Klik tanggal 17 misalnya, berita yang kesaring otomatis hanya berita tanggal 17 sesuai jam yang dipilih. Jam bawaan: Laporan 1 pukul 08.00–18.00, Laporan 2 pukul 18.00–21.00, Laporan 3 pukul 08.00–06.00 esoknya. Bila jam diubah sendiri, tombol Laporan 1/2/3 yang diklik memakai jam pilihan itu; klik <b>Pakai jam bawaan laporan</b> untuk kembali ke jam bawaan. <b>LAPORAN 1 (Online &amp; Medsos)</b> (08.00–18.00, selamat sore) dan <b>LAPORAN 2 (Online &amp; Medsos)</b> (18.00–21.00, selamat malam) ke Karo Infohan, memuat berita online dan media sosial beserta infografis PDF. <b>LAPORAN 3 (Elektronik, Online, Medsos, E-Paper)</b> (08.00–06.00 esoknya, selamat pagi) adalah rangkuman dan saran ke Kabag Opini, memuat media elektronik, online, media sosial, dan e-paper; dikirim ke Group Pawas malam hari dan Group Besar pagi hari. Memilih format otomatis memuat berita berstatus dipilih pada rentangnya. <b>Anti-lawas:</b> hanya berita dengan waktu terbit/tayang di dalam rentang laporan yang masuk hitungan, rangkuman, dan infografis; berita lawas/di luar rentang dan berita tanpa tanggal dikeluarkan otomatis dan diberitahukan jumlahnya. Laporan otomatis satu klik selalu mulai dari bersih.</p>
+  <p class="small" style="margin:12px 0 6px"><b>📅 Pengaturan tanggal &amp; jam laporan</b> — berlaku untuk tombol Laporan 1/2/3 di bawahnya:</p>
+  <div class="pengaturan-rentang">
+    <div><label for="tglMulai">Tanggal laporan</label><input type="date" id="tglMulai"></div>
+    <div><label for="jamMulai">Jam mulai (WIB)</label><input type="time" id="jamMulai" value="08:00"></div>
+    <div><label for="jamSelesai">Jam selesai (WIB)</label><input type="time" id="jamSelesai" value="18:00"></div>
+    <div><label for="tglSelesai">Tanggal selesai</label><input type="date" id="tglSelesai"></div>
+  </div>
+  <p id="rentangAktifInfo" class="rentang-aktif" aria-live="polite">Rentang aktif: —</p>
+  <div class="row"><button id="pakaiJamBawaan" type="button" class="secondary">Pakai jam bawaan laporan</button></div>
+  <p class="small" style="margin:12px 0 6px"><b>⚡ Laporan otomatis (satu klik)</b> — pilih jenisnya, sesuai tanggal dan jam di atas:</p>
   <div class="laporan-otomatis">
     <button type="button" class="laporanOtomatisBtn" data-format-otomatis="laporan1"><span class="lap-judul">📰 LAPORAN 1</span><span class="lap-jenis">(Online &amp; Medsos)</span><span class="lap-jam">08.00–18.00 WIB</span><span class="lap-tujuan">Karo Infohan</span></button>
     <button type="button" class="laporanOtomatisBtn" data-format-otomatis="laporan2"><span class="lap-judul">📰 LAPORAN 2</span><span class="lap-jenis">(Online &amp; Medsos)</span><span class="lap-jam">18.00–21.00 WIB</span><span class="lap-tujuan">Karo Infohan</span></button>
     <button type="button" class="laporanOtomatisBtn" data-format-otomatis="laporan3"><span class="lap-judul">📰 LAPORAN 3</span><span class="lap-jenis">(Elektronik, Online, Medsos, E-Paper)</span><span class="lap-jam">08.00–06.00 WIB esoknya</span><span class="lap-tujuan">Kabag Opini</span></button>
   </div>
-  <p class="small">Satu klik: Laporan 1/2 memuat berita online + media sosial dari database (tanpa TV/e-paper otomatis) dan menyusun rangkuman infografis; Laporan 3 memuat berita TV/running text, online, media sosial, dan e-paper lalu menyusun uraian dan saran. Laporan otomatis selalu mulai dari bersih (berita lama di aplikasi dikosongkan dulu) dan hanya memuat berita dalam rentang formatnya. Laporan jadi dan tersimpan ke database. Tinggal periksa, buat infografisnya di bagian 8, lalu Kirim ke WhatsApp.</p>
+  <p class="small">Satu klik: Laporan 1/2 memuat berita online + media sosial dari database (tanpa TV/e-paper otomatis) dan menyusun rangkuman infografis; Laporan 3 memuat berita TV/running text, online, media sosial, dan e-paper lalu menyusun uraian dan saran. Laporan otomatis selalu mulai dari bersih (berita lama di aplikasi dikosongkan dulu) dan hanya memuat berita dalam tanggal dan jam yang dipilih di atas. Laporan jadi dan tersimpan ke database. Tinggal periksa, buat infografisnya di bagian 8, lalu Kirim ke WhatsApp.</p>
 </section>
 
 
@@ -195,7 +201,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
       <select id="dbStatus"><option value="">Semua status</option><option value="baru">Baru</option><option value="dipilih">Dipilih</option><option value="ditolak">Ditolak</option></select></div>
     <div><label for="dbCari">Cari judul / media / kata kunci</label><input id="dbCari" placeholder="Contoh: Menhan, Antara, Papua"></div>
   </div>
-  <p class="small">Biasanya petugas cukup login dengan akunnya; token API hanya jalan masuk cadangan. Token tidak ditulis di aplikasi/repo dan hanya tersimpan di localStorage browser ini. Filter jam mengikuti jam bebas di bagian 1 bila diisi.</p>
+  <p class="small">Biasanya petugas cukup login dengan akunnya; token API hanya jalan masuk cadangan. Token tidak ditulis di aplikasi/repo dan hanya tersimpan di localStorage browser ini. Filter tanggal dan jam mengikuti pengaturan tanggal &amp; jam laporan di bagian 1.</p>
   <div class="row">
     <button id="muatDb" type="button">Muat berita dari database</button>
     <button id="pilihSemuaDb" type="button" class="secondary">Centang semua yang tampil</button>
@@ -430,7 +436,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <button id="btnKirimTanya" type="button">Kirim</button>
   </div>
 </div>
-<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual • Versi 2026.12.18-format-baru</footer>
+<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual • Versi 2026.12.18-tanggal-jam</footer>
 <script>
 const $=id=>document.getElementById(id);
 const NASIONAL=["antaranews.com", "antarafoto.com", "antarayogya.com", "antaranews.co", "kompas.com", "kompas.id", "detik.com", "20.detik.com", "cnnindonesia.com", "tempo.co", "liputan6.com", "republika.co.id", "mediaindonesia.com", "tribunnews.com", "merdeka.com", "sindonews.com", "okezone.com", "inews.id", "tvonenews.com", "metrotvnews.com", "kumparan.com", "cnbcindonesia.com", "beritasatu.com", "viva.co.id", "idntimes.com", "suara.com", "jpnn.com", "pikiran-rakyat.com", "voi.id", "garuda.tv", "tvrinews.com", "tvri.go.id", "rctiplus.com", "rri.co.id", "jawapos.com", "bisnis.com", "kontan.co.id", "thejakartapost.com", "katadata.co.id", "tirto.id", "kemhan.go.id", "tni.mil.id", "tni-ad.mil.id", "tnial.mil.id", "tni-au.mil.id", "polri.go.id", "msn.com", "idxchannel.com", "investor.id", "wartaekonomi.co.id", "hukumonline.com", "elshinta.com", "sonora.co.id", "kbr.id", "rm.id", "rmol.id", "inilah.com", "akurat.co", "gelora.co", "poskota.co.id", "poskota.co", "solopos.com", "suaramerdeka.com", "krjogja.com", "harianjogja.com", "fajar.co.id", "serambinews.com", "waspada.id", "analisadaily.com", "banjarmasinpost.co.id", "prokal.co", "sripoku.com", "lampost.co", "ceposonline.com", "tabloidjubi.com", "indonesiadefense.com", "angkasa.co.id", "tribunjateng.com", "tribun-timur.com", "tribunpekanbaru.com", "tribunpontianak.co.id", "tribunsumsel.com", "tribunmedan.com", "tribunlampung.co.id", "tribunbatam.id", "tribunkaltim.co", "tribunbali.com", "tribunmakassar.com", "tribunjogja.com", "tribunmanado.co.id", "tribunsolo.com", "tribunjabar.id", "radarbanten.co.id", "bantennews.co.id", "kabarbanten.com", "jakartaglobe.id", "validnews.id", "alinea.id", "narasi.tv", "magdalene.co", "projectmultatuli.org", "betahita.id", "mongabay.co.id", "kabar24.bisnis.com"];
@@ -552,6 +558,8 @@ function todayWIB(offset=0){const d=new Date(Date.now()+offset*864e5);return new
 const FORMAT_LAMA_KE_BARU={sore:"laporan1",online:"laporan2",whatsapp:"laporan2",pagi:"laporan3","1":"laporan1","2":"laporan2","3":"laporan3"};
 function normalisasiFormat(f){f=String(f||"").trim().toLowerCase();return ["laporan1","laporan2","laporan3"].includes(f)?f:(FORMAT_LAMA_KE_BARU[f]||"laporan1");}
 function formatAktif(){return normalisasiFormat($("format").value);}
+var jamDiubahPengguna=false;var selisihHariRentang=0;
+const JAM_BAWAAN_LAPORAN={laporan1:["08:00","18:00"],laporan2:["18:00","21:00"],laporan3:["08:00","06:00"]};
 function namaFormat(f){return{ laporan1:"LAPORAN 1 (Online & Medsos)",laporan2:"LAPORAN 2 (Online & Medsos)",laporan3:"LAPORAN 3 (Elektronik, Online, Medsos, E-Paper)"}[normalisasiFormat(f)];}
 function groupBy(arr,key){const m=new Map();arr.forEach(x=>{const k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x);});return m;}
 function namaMediaRapi(m){
@@ -895,20 +903,18 @@ function footer(f){
 function generate(){
   const S=perbaruiInfoLawas();
   const f=formatAktif();$("format").value=f;
-  const mulai=fmtDate($("tglMulai").value),selesai=fmtDate($("tglSelesai").value);
-  const bebas=rentangBebas();
-  const perBebas=bebas?`hari ${fmtDateTimeLocal(bebas.mulai)} WIB s.d. ${fmtDateTimeLocal(bebas.selesai)} WIB`:null;
+  const periode=periodeTeksLaporan();
   const uraian=$("analisa").value.trim()||uraianOtomatis(f);
   let r="";
   if(f==="laporan1"){
-    r=`*LAPORAN 1 (Online & Medsos)*\n\nKepada \nYth. Karo Infohan Setjen Kemhan.\n\nSelamat sore, mohon izin melaporkan hasil Monitoring Berita Media Online Kemhan-TNI periode *${perBebas||`${mulai}, pukul 08.00 s.d. 18.00 WIB`}.*\n\n${uraian}\n`;
+    r=`*LAPORAN 1 (Online & Medsos)*\n\nKepada \nYth. Karo Infohan Setjen Kemhan.\n\nSelamat sore, mohon izin melaporkan hasil Monitoring Berita Media Online Kemhan-TNI periode *${periode}.*\n\n${uraian}\n`;
   }else if(f==="laporan2"){
-    r=`*LAPORAN 2 (Online & Medsos)*\n\nKepada \nYth. Karo Infohan Setjen Kemhan\n\nSelamat malam, \nmohon izin melaporkan hasil Monitoring Berita Media Online Kemhan - TNI, hari *${perBebas||`${mulai}, pukul 18.00 s.d. 21.00 WIB`}*, dengan rangkuman sebagai berikut :\n\n${uraian}\n`;
+    r=`*LAPORAN 2 (Online & Medsos)*\n\nKepada \nYth. Karo Infohan Setjen Kemhan\n\nSelamat malam, \nmohon izin melaporkan hasil Monitoring Berita Media Online Kemhan - TNI, hari *${periode}*, dengan rangkuman sebagai berikut :\n\n${uraian}\n`;
   }else{
     const saran=$("saran").value.trim()||saranOtomatis();
-    r=`*LAPORAN 3 (Elektronik, Online, Medsos, E-Paper)*\n\nKepada\nYth. Kabag Opini Biro Infohan Setjen Kemhan\n\nSelamat pagi,\nizin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (E-Paper) Kemhan-TNI, ${perBebas||`${mulai}, pukul 08.00 WIB s.d. ${selesai}, pukul 06.00 WIB`}, dengan *rangkuman* sebagai berikut :\n\n${uraian}\n\n*Saran :*\n\n${saran}\n`;
+    r=`*LAPORAN 3 (Elektronik, Online, Medsos, E-Paper)*\n\nKepada\nYth. Kabag Opini Biro Infohan Setjen Kemhan\n\nSelamat pagi,\nizin melaporkan hasil Monitoring Berita Media Elektronik, Online dan Cetak (E-Paper) Kemhan-TNI, ${periode}, dengan *rangkuman* sebagai berikut :\n\n${uraian}\n\n*Saran :*\n\n${saran}\n`;
   }
-  r+=footer(f);$("preview").value=r;perbaruiTombolInfografis();return r;
+  r+=footer(f);$("preview").value=r;perbaruiTombolInfografis();perbaruiRentangAktifInfo();return r;
 }
 function normalJudulApp(j){return String(j||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 // Duplikat hanya bila judul, media, DAN tautan sama persis.
@@ -1482,7 +1488,7 @@ $("buatInfografis").onclick=async()=>{
   const w=window.open("","_blank");
   if(!w)return notice("Jendela cetak diblokir browser. Izinkan pop-up untuk halaman ini lalu coba lagi ya.");
   w.document.write("<p style='font-family:system-ui;padding:24px'>Menyiapkan infografis dan foto berita terpilih…</p>");
-  try{const dTv=await apiGet({action:"tv"}).catch(()=>({tv:[]}));
+  try{const dTv=await apiGet({action:"tv",...paramsRentangBerita(rentangAktif())}).catch(()=>({tv:[]}));
     (dTv.tv||[]).forEach(x=>{const e=entryDariTvDb(x);if(screenshotTv(e)&&!state.tv.some(y=>y.title===e.title&&y.station===e.station))state.tv.push(e);});
   }catch(e){}
   const berfoto=await ambilFotoInfografis(stateLaporan());
@@ -1550,14 +1556,11 @@ $("download").onclick=()=>{if(!$("preview").value)generate();
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("preview").value],{type:"text/plain"}));
   a.download="laporan-piket-online.txt";a.click();URL.revokeObjectURL(a.href);};
 function judulPeriodeLaporan(){
-  const f=formatAktif(),bebas=rentangBebas();
+  const f=formatAktif();
   const judul=f==="laporan3"
     ?"Laporan 3 — Monitoring Berita Media Elektronik, Online dan Cetak (E-Paper) Kemhan-TNI"
     :namaFormat(f)+" — Monitoring Berita Kemhan-TNI";
-  const periode=bebas?`${fmtDateTimeLocal(bebas.mulai)} WIB s.d. ${fmtDateTimeLocal(bebas.selesai)} WIB`
-    :f==="laporan1"?`${fmtDate($("tglMulai").value)}, pukul 08.00 s.d. 18.00 WIB`
-    :f==="laporan2"?`${fmtDate($("tglMulai").value)}, pukul 18.00 s.d. 21.00 WIB`
-    :`${fmtDate($("tglMulai").value)}, pukul 08.00 WIB s.d. ${fmtDate($("tglSelesai").value)}, pukul 06.00 WIB`;
+  const periode=periodeTeksLaporan();
   return{judul,periode};
 }
 $("unduhPdf").onclick=()=>{
@@ -1596,19 +1599,55 @@ $("chips").innerHTML=KELOMPOK_KATA_KUNCI.map(([grup,daftar])=>
 // ===== Database Berita (Google Spreadsheet via Apps Script) =====
 let dbItems=[];
 let dbHidden=new Set(JSON.parse(localStorage.getItem("jaketDbHidden")||"[]"));
-function rentangBebas(){
-  const a=$("bebasMulai").value,b=$("bebasSelesai").value;
-  return (a&&b)?{mulai:a,selesai:b}:null;
+function tambahHari(tgl,n){
+  if(!tgl)return tgl;const d=new Date(tgl+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);
+  return d.toISOString().slice(0,10);
+}
+function selisihHari(a,b){
+  if(!a||!b)return 0;
+  return Math.round((new Date(b+"T00:00:00Z")-new Date(a+"T00:00:00Z"))/864e5);
+}
+function sesuaikanTanggalSelesai(){
+  const a=$("tglMulai").value,jm=$("jamMulai").value,js=$("jamSelesai").value;
+  if(!a||!jm||!js)return;
+  selisihHariRentang=js<=jm?1:0;
+  $("tglSelesai").value=tambahHari(a,selisihHariRentang);
+}
+function terapkanJamBawaan(f){
+  const jam=JAM_BAWAAN_LAPORAN[normalisasiFormat(f||formatAktif())];
+  $("jamMulai").value=jam[0];$("jamSelesai").value=jam[1];
+  jamDiubahPengguna=false;sesuaikanTanggalSelesai();perbaruiRentangAktifInfo();
+}
+function rentangDariPengaturan(){
+  const a=$("tglMulai").value,b=$("tglSelesai").value,jm=$("jamMulai").value,js=$("jamSelesai").value;
+  if(!a||!b||!jm||!js)return null;
+  const r={mulai:a+"T"+jm,selesai:b+"T"+js};
+  return r.selesai>r.mulai?r:null;
 }
 function rentangPreset(){
-  const f=formatAktif(),a=$("tglMulai").value,b=$("tglSelesai").value;
+  const f=formatAktif(),a=$("tglMulai").value;
   if(!a)return null;
-  if(f==="laporan1")return{mulai:a+"T08:00",selesai:a+"T18:00"};
-  if(f==="laporan2")return{mulai:a+"T18:00",selesai:a+"T21:00"};
-  if(f==="laporan3")return{mulai:a+"T08:00",selesai:(b||a)+"T06:00"};
-  return null;
+  const jam=JAM_BAWAAN_LAPORAN[f];
+  return{mulai:a+"T"+jam[0],selesai:tambahHari(a,jam[1]<=jam[0]?1:0)+"T"+jam[1]};
 }
-function rentangAktif(){return rentangBebas()||rentangPreset();}
+// Rentang pilihan sendiri (jam diubah pengguna) untuk penanda periode
+// tersimpan; rentang aktif selalu tanggal + jam pada panel pengaturan.
+function rentangBebas(){return jamDiubahPengguna?rentangDariPengaturan():null;}
+function rentangAktif(){return rentangDariPengaturan()||rentangPreset();}
+function periodeTeksLaporan(){
+  const r=rentangAktif();if(!r)return"-";
+  const [tglA,jamA]=r.mulai.split("T"),[tglB,jamB]=r.selesai.split("T");
+  const ja=jamA.replace(":","."),jb=jamB.replace(":",".");
+  return tglA===tglB
+    ?`${fmtDate(tglA)}, pukul ${ja} s.d. ${jb} WIB`
+    :`${fmtDate(tglA)}, pukul ${ja} WIB s.d. ${fmtDate(tglB)}, pukul ${jb} WIB`;
+}
+function perbaruiRentangAktifInfo(){
+  const el=$("rentangAktifInfo");if(!el)return;
+  el.textContent="Rentang aktif: "+namaFormat(formatAktif())+" — "+periodeTeksLaporan()
+    +(jamDiubahPengguna?" (jam pilihan sendiri)":" (jam bawaan laporan)")
+    +". Berita di luar rentang ini tidak masuk laporan.";
+}
 function epochWibLocal(v){return new Date(v+":00Z").getTime()-7*3600*1000;}
 function dalamRentang(iso,r){
   if(!r)return true;
@@ -1749,7 +1788,7 @@ function paramsRentangBerita(r){
   const f=v=>String(v).replace("T"," ")+":00";
   return{dari:f(r.mulai),sampai:f(r.selesai)};
 }
-async function muatDb(){
+async function muatDb(tanpaNotice){
   try{
     $("dbInfo").textContent="Memuat berita dari database…";
     const bebas=rentangAktif();
@@ -1757,8 +1796,9 @@ async function muatDb(){
     const st=$("dbStatus").value;if(st)params.status=st;
     const d=await apiGet(params);
     dbItems=(d.berita||[]).filter(x=>dalamRentang(x.waktu_terbit_wib,bebas));renderDb();
-    notice(`${dbItems.length} berita dimuat dari database.`);
-  }catch(e){$("dbInfo").textContent="Gagal memuat: "+e.message;notice("Gagal memuat database: "+e.message);}
+    if(!tanpaNotice)notice(`${dbItems.length} berita dimuat dari database untuk rentang ${periodeTeksLaporan()}.`);
+    return dbItems;
+  }catch(e){$("dbInfo").textContent="Gagal memuat: "+e.message;if(!tanpaNotice)notice("Gagal memuat database: "+e.message);throw e;}
 }
 function dbCheckedIds(){
   return [...document.querySelectorAll("[data-db-check]:checked")].map(c=>c.dataset.dbCheck);
@@ -1898,15 +1938,16 @@ function renderTvDb(){
   </div>`).join(""):'<div class="empty">Belum ada berita TV database yang tampil.</div>';
   document.querySelectorAll("[data-tvdb-simpan]").forEach(b=>b.onclick=()=>simpanTvDbItem(b.dataset.tvdbSimpan));
 }
-async function muatTvDb(){
+async function muatTvDb(tanpaNotice){
   try{
     $("tvDbInfo").textContent="Memuat berita TV dari database…";
     const params={action:"tv"};
     const bebas=rentangAktif();
     const d=await apiGet(params);
     tvDbItems=(d.tv||[]).filter(x=>dalamRentang(x.jam_tayang_wib,bebas));renderTvDb();
-    notice(`${tvDbItems.length} item TV dimuat dari database.`);
-  }catch(e){$("tvDbInfo").textContent="Gagal memuat TV: "+e.message;notice("Gagal memuat database TV: "+e.message);}
+    if(!tanpaNotice)notice(`${tvDbItems.length} item TV dimuat dari database.`);
+    return tvDbItems;
+  }catch(e){$("tvDbInfo").textContent="Gagal memuat TV: "+e.message;if(!tanpaNotice)notice("Gagal memuat database TV: "+e.message);throw e;}
 }
 function tvDbCheckedIds(){
   return [...document.querySelectorAll("[data-tvdb-check]:checked")].map(c=>c.dataset.tvdbCheck);
@@ -2011,7 +2052,7 @@ function renderEpaperDb(){
 async function muatEpaperDb(tanpaNotice){
   try{
     $("epaperDbInfo").textContent="Memuat e-paper dari database…";
-    const d=await apiGet({action:"epaper"});
+    const d=await apiGet({action:"epaper",...paramsRentangBerita(rentangAktif())});
     const bebas=rentangAktif();
     epaperDbItems=(d.epaper||[]).filter(x=>dalamRentangEpaper(x.waktu_terbit_wib,bebas));
     renderEpaperDb();
@@ -2134,7 +2175,7 @@ function renderSosialDb(){
 async function muatSosialDb(tanpaNotice){
   try{
     $("sosialDbInfo").textContent="Memuat media sosial dari database…";
-    const d=await apiGet({action:"sosial"});
+    const d=await apiGet({action:"sosial",...paramsRentangBerita(rentangAktif())});
     const bebas=rentangAktif();
     sosialDbItems=urutSosialDb((d.sosial||[])
       .filter(x=>dalamRentangEpaper(x.waktu_terbit_wib,bebas)));
@@ -2211,17 +2252,19 @@ function gabungSosialDbOtomatis(items,r){
 // text dan e-paper dari database.
 async function otomatisGabung(){
   const f=formatAktif();$("format").value=f;
+  if(!jamDiubahPengguna)terapkanJamBawaan(f);else if(!rentangDariPengaturan())sesuaikanTanggalSelesai();
+  perbaruiRentangAktifInfo();
   const dibersihkan=bersihkanLawas();saringDaftarDb();
   try{
     notice(f==="laporan3"
-      ?"Memuat otomatis Laporan 3: berita online tersimpan + TV/running text + media sosial + e-paper pukul 08.00-06.00 esoknya…"
+      ?"Memuat otomatis Laporan 3: berita online tersimpan + TV/running text + media sosial + e-paper "+periodeTeksLaporan()+"…"
       :`Memuat otomatis ${namaFormat(f)}: berita online tersimpan + media sosial (tanpa TV/e-paper otomatis)…`);
     const r=rentangAktif();
     const [dBerita,dTv,dEpaper,dSosial]=await Promise.all([
       apiGet({action:"berita",status:"dipilih",...paramsRentangBerita(r)}),
-      f==="laporan3"?apiGet({action:"tv"}):Promise.resolve({tv:[]}),
-      f==="laporan3"?apiGet({action:"epaper"}).catch(()=>({epaper:[]})):Promise.resolve({epaper:[]}),
-      apiGet({action:"sosial"}).catch(()=>({sosial:[]}))
+      f==="laporan3"?apiGet({action:"tv",...paramsRentangBerita(rentangAktif())}):Promise.resolve({tv:[]}),
+      f==="laporan3"?apiGet({action:"epaper",...paramsRentangBerita(rentangAktif())}).catch(()=>({epaper:[]})):Promise.resolve({epaper:[]}),
+      apiGet({action:"sosial",...paramsRentangBerita(rentangAktif())}).catch(()=>({sosial:[]}))
     ]);
     dBerita.berita=(dBerita.berita||[]).filter(x=>dalamRentang(x.waktu_terbit_wib,r));
     dTv.tv=(dTv.tv||[]).filter(x=>dalamRentang(x.jam_tayang_wib,r));
@@ -2247,17 +2290,55 @@ async function otomatisGabung(){
   }catch(e){notice("Gagal memuat otomatis: "+e.message);}
 }
 $("format").addEventListener("change",()=>{perbaruiTombolInfografis();otomatisGabung();});
-["tglMulai","tglSelesai","bebasMulai","bebasSelesai"].forEach(id=>{
+let timerRentang=null;
+async function muatUlangRentang(){
+  const dibuang=bersihkanLawas();saringDaftarDb();render();generate();perbaruiRentangAktifInfo();
+  notice("Rentang laporan: "+periodeTeksLaporan()+". Memuat ulang berita database pada rentang itu…"
+    +(dibuang?" "+dibuang+" berita lawas/di luar rentang dikeluarkan.":""));
+  const tugas=[muatDb(true),muatSosialDb(true)];
+  if(formatAktif()==="laporan3")tugas.push(muatTvDb(true),muatEpaperDb(true));
+  const hasil=await Promise.allSettled(tugas);
+  saringDaftarDb();render();generate();
+  const gagal=hasil.some(h=>h.status==="rejected");
+  notice(gagal
+    ?"Rentang aktif "+periodeTeksLaporan()+", tetapi sebagian data database gagal dimuat ulang. Periksa login lalu klik Muat berita dari database."
+    :"Berita kesaring rentang "+periodeTeksLaporan()+": "+dbItems.length+" berita online tampil. "+teksInfoLawas());
+}
+function jadwalMuatUlangRentang(){
+  clearTimeout(timerRentang);timerRentang=setTimeout(muatUlangRentang,350);
+}
+$("tglMulai").addEventListener("change",()=>{
+  if(!$("tglMulai").value)return;
+  $("tglSelesai").value=tambahHari($("tglMulai").value,selisihHariRentang);
+  perbaruiRentangAktifInfo();jadwalMuatUlangRentang();
+});
+$("tglSelesai").addEventListener("change",()=>{
+  if(!$("tglSelesai").value)return;
+  selisihHariRentang=selisihHari($("tglMulai").value,$("tglSelesai").value);
+  if(!rentangDariPengaturan()){sesuaikanTanggalSelesai();notice("Tanggal selesai harus sesudah tanggal dan jam mulai, Adek sesuaikan otomatis ya.");}
+  else jamDiubahPengguna=true;
+  perbaruiRentangAktifInfo();jadwalMuatUlangRentang();
+});
+["jamMulai","jamSelesai"].forEach(id=>{
   $(id).addEventListener("change",()=>{
-    const dibuang=bersihkanLawas();saringDaftarDb();render();generate();
-    notice(dibuang?dibuang+" berita lawas/di luar rentang baru dikeluarkan dari laporan. "+teksInfoLawas()
-      :"Rentang laporan diganti. "+teksInfoLawas());
+    if(!$("jamMulai").value||!$("jamSelesai").value){terapkanJamBawaan(formatAktif());}
+    else{
+      const bawaan=JAM_BAWAAN_LAPORAN[formatAktif()];
+      jamDiubahPengguna=!($("jamMulai").value===bawaan[0]&&$("jamSelesai").value===bawaan[1]);
+      sesuaikanTanggalSelesai();
+    }
+    perbaruiRentangAktifInfo();jadwalMuatUlangRentang();
   });
 });
+$("pakaiJamBawaan").onclick=()=>{
+  terapkanJamBawaan(formatAktif());jadwalMuatUlangRentang();
+};
 async function laporanOtomatisPenuh(formatPilihan,btn){
   if(formatPilihan)$("format").value=normalisasiFormat(formatPilihan);
   const fOtomatis=formatAktif();
-  const teksAsli=btn?btn.textContent:"";
+  if(!jamDiubahPengguna)terapkanJamBawaan(fOtomatis);else if(!rentangDariPengaturan())sesuaikanTanggalSelesai();
+  perbaruiRentangAktifInfo();
+  const teksAsli=btn?btn.innerHTML:"";
   if(btn){btn.disabled=true;btn.textContent="⏳ Membuat laporan otomatis…";}
   try{
     // Mulai dari bersih: berita lama/manual di aplikasi tidak ikut.
@@ -2266,7 +2347,7 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
     $("menonjol").value="";$("analisa").value="";$("saran").value="";$("preview").value="";
     save();render();perbaruiInfoLawas();
     const r=rentangAktif();
-    const [dBerita,dTv,dEpaper,dSosial]=await Promise.all([apiGet({action:"berita",...paramsRentangBerita(r)}),fOtomatis==="laporan3"?apiGet({action:"tv"}):Promise.resolve({tv:[]}),fOtomatis==="laporan3"?apiGet({action:"epaper"}).catch(()=>({epaper:[]})):Promise.resolve({epaper:[]}),apiGet({action:"sosial"}).catch(()=>({sosial:[]}))]);
+    const [dBerita,dTv,dEpaper,dSosial]=await Promise.all([apiGet({action:"berita",...paramsRentangBerita(r)}),fOtomatis==="laporan3"?apiGet({action:"tv",...paramsRentangBerita(rentangAktif())}):Promise.resolve({tv:[]}),fOtomatis==="laporan3"?apiGet({action:"epaper",...paramsRentangBerita(rentangAktif())}).catch(()=>({epaper:[]})):Promise.resolve({epaper:[]}),apiGet({action:"sosial",...paramsRentangBerita(rentangAktif())}).catch(()=>({sosial:[]}))]);
     const berita=(dBerita.berita||[])
       .filter(x=>x.status!=="ditolak"&&dalamRentang(x.waktu_terbit_wib,r))
       .sort((a,b)=>(Number(b.skor_relevansi)||0)-(Number(a.skor_relevansi)||0))
@@ -2301,21 +2382,21 @@ async function laporanOtomatisPenuh(formatPilihan,btn){
       ?`Laporan 3 otomatis jadi: ${addB} berita online + ${addT} item TV/running text + ${addE} e-paper + ${addS} media sosial masuk dan laporan tersimpan ke database. Periksa di bagian 8, lalu Kirim ke WhatsApp (Laporan 3 juga berinfografis).`
       :`${namaFormat(fOtomatis)} otomatis jadi: ${addB} berita online + ${addS} media sosial masuk (tanpa TV/e-paper otomatis) dan laporan tersimpan ke database. Periksa di bagian 8, buat infografisnya, lalu Kirim ke WhatsApp.`));
   }catch(e){notice("Gagal membuat laporan otomatis: "+e.message);}
-  if(btn){btn.disabled=false;btn.textContent=teksAsli;}
+  if(btn){btn.disabled=false;btn.innerHTML=teksAsli;}
 }
 document.querySelectorAll(".laporanOtomatisBtn").forEach(b=>
   b.onclick=()=>laporanOtomatisPenuh(b.dataset.formatOtomatis,b));
 
-$("muatTvDb").onclick=muatTvDb;
+$("muatTvDb").onclick=()=>muatTvDb().catch(()=>{});
 $("cariEpaper").onclick=cariEpaperOtomatis;
-$("muatEpaperDb").onclick=()=>muatEpaperDb();
+$("muatEpaperDb").onclick=()=>muatEpaperDb().catch(()=>{});
 $("pilihSemuaEpaperDb").onclick=()=>document.querySelectorAll("[data-epaperdb-check]").forEach(c=>c.checked=true);
 $("masukkanEpaperDb").onclick=masukkanEpaperDbKeLaporan;
 $("tandaiEpaperDipilih").onclick=()=>tandaiEpaperMassal("dipilih");
 $("tandaiEpaperDitolak").onclick=()=>tandaiEpaperMassal("ditolak");
 $("tandaiEpaperBaru").onclick=()=>tandaiEpaperMassal("baru");
 $("cariSosial").onclick=cariSosialOtomatis;
-$("muatSosialDb").onclick=()=>muatSosialDb();
+$("muatSosialDb").onclick=()=>muatSosialDb().catch(()=>{});
 $("pilihSemuaSosialDb").onclick=()=>document.querySelectorAll("[data-sosialdb-check]").forEach(c=>c.checked=true);
 $("masukkanSosialDb").onclick=masukkanSosialDbKeLaporan;
 $("tandaiSosialDipilih").onclick=()=>tandaiSosialMassal("dipilih");
@@ -2326,22 +2407,21 @@ $("masukkanTvDb").onclick=masukkanTvDbKeLaporan;
 $("tandaiTvDipilih").onclick=()=>tandaiTvMassal("dipilih");
 $("tandaiTvDitolak").onclick=()=>tandaiTvMassal("ditolak");
 $("tandaiTvBaru").onclick=()=>tandaiTvMassal("baru");
-$("muatDb").onclick=muatDb;
+$("muatDb").onclick=()=>muatDb().catch(()=>{});
 $("dbCari").oninput=renderDb;
 $("pilihSemuaDb").onclick=()=>document.querySelectorAll("[data-db-check]").forEach(c=>c.checked=true);
 $("masukkanDb").onclick=masukkanDbKeLaporan;
 $("tandaiDipilih").onclick=()=>tandaiMassal("dipilih");
 $("tandaiDitolak").onclick=()=>tandaiMassal("ditolak");
 $("tandaiBaru").onclick=()=>tandaiMassal("baru");
-$("kosongkanRentang").onclick=()=>{$("bebasMulai").value="";$("bebasSelesai").value="";const dibuang=bersihkanLawas();saringDaftarDb();render();generate();notice("Jam bebas dikosongkan, kembali ke preset laporan."+(dibuang?" "+dibuang+" berita lawas/di luar rentang dikeluarkan.":""));};
 async function simpanLaporanDb(){
   try{
     if(!$("preview").value)generate();
-    const f=formatAktif(),bebas=rentangBebas();
-    const jenis={laporan1:"LAPORAN 1 (Online & Medsos) 08.00-18.00",laporan2:"LAPORAN 2 (Online & Medsos) 18.00-21.00",laporan3:"LAPORAN 3 (Elektronik, Online, Medsos, E-Paper) 08.00-06.00 esoknya"}[f];
+    const f=formatAktif(),r=rentangAktif();
+    const jenis=namaFormat(f)+" "+$("jamMulai").value.replace(":",".")+"-"+$("jamSelesai").value.replace(":",".");
     await apiPost({action:"simpanLaporan",jenis_laporan:jenis,
-      periode_mulai_wib:bebas?bebas.mulai.replace("T"," ")+":00":$("tglMulai").value,
-      periode_selesai_wib:bebas?bebas.selesai.replace("T"," ")+":00":$("tglSelesai").value,
+      periode_mulai_wib:r?r.mulai.replace("T"," ")+":00":$("tglMulai").value,
+      periode_selesai_wib:r?r.selesai.replace("T"," ")+":00":$("tglSelesai").value,
       tujuan:f==="laporan3"?"Kabag Opini Biro Infohan Setjen Kemhan (Group Pawas malam hari, Group Besar pagi hari)":"Karo Infohan Setjen Kemhan",
       pawas:$("pawas").value.trim(),
       petugas_piket:[$("petugas1").value,$("petugas2").value,$("petugas3").value].map(s=>s.trim()).filter(Boolean).join(", "),
@@ -2495,7 +2575,7 @@ async function lakukanLogin(){
     }else{
       tampilkanApp(d.pengguna,false);
       notice(`Selamat datang, ${d.pengguna.nama||d.pengguna.username}. Login otomatis aktif di perangkat ini.`);
-      muatDb();
+      muatDb().catch(()=>{});
     }
   }catch(e){$("loginInfo").textContent="Gagal masuk: "+e.message;}
   finally{btn.disabled=false;}
@@ -2529,7 +2609,7 @@ async function lakukanGantiSandi(){
     $("sandiLama").value=$("sandiBaru").value=$("sandiBaru2").value="";
     tampilkanApp(d.pengguna,false);
     notice(d.pesan||"Kata sandi berhasil diganti.");
-    muatDb();
+    muatDb().catch(()=>{});
   }catch(e){$("gantiInfo").textContent="Gagal mengganti: "+e.message;}
   finally{btn.disabled=false;}
 }
@@ -2593,7 +2673,7 @@ $("btnBatalReset").onclick=()=>{tokenReset="";tampilkanLogin();};
         tampilkanGanti(true);
       }else{
         tampilkanApp(d.pengguna,false);
-        setTimeout(()=>muatDb(),400);
+        setTimeout(()=>muatDb().catch(()=>{}),400);
       }
       return;
     }catch(e){
@@ -2602,14 +2682,14 @@ $("btnBatalReset").onclick=()=>{tokenReset="";tampilkanLogin();};
       if(!token){tampilkanLogin("Sesi sudah berakhir, silakan login lagi.");return;}
     }
   }
-  if(token){tampilkanApp(null,true);setTimeout(()=>muatDb(),400);}
+  if(token){tampilkanApp(null,true);setTimeout(()=>muatDb().catch(()=>{}),400);}
   else tampilkanLogin();
 })();
 
 function tick(){const now=new Date();
   $("clock").textContent=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now)+" WIB";}
 setInterval(tick,1000);tick();
-$("tglMulai").value=todayWIB(0);$("tglSelesai").value=todayWIB(1);
+$("tglMulai").value=todayWIB(0);terapkanJamBawaan(formatAktif());
 render();
 
 // ===== Tanya Dek M =====
@@ -2619,7 +2699,7 @@ render();
 const TANYA_CEPAT=[
   "Cara memasukkan berita ke laporan?",
   "Cara membuat judul berita?",
-  "Cara pakai jam bebas?",
+  "Cara atur tanggal dan jam laporan?",
   "Lupa kata sandi bagaimana?",
   "Cara unduh PDF arsip?",
   "Siapa yang bisa kelola akun?"
@@ -2630,9 +2710,9 @@ const BASIS_TANYA=[
  {kata:["judul berita","buat judul","membuat judul","mengubah judul","edit judul","ganti judul","kelompok isu","nama isu","kemhan - tni","menhan ke wamena"],
   jawab:"Judul dan kelompok isu bisa dibuat/diubah langsung di aplikasi:\n1. Masukkan beritanya dulu, dari Database Berita (centang lalu \u201cMasukkan tercentang ke laporan\u201d) atau tempel tautan di bagian 4.\n2. Di daftar berita bagian 4, tiap berita ada kolom \u201cJudul berita\u201d dan \u201cKelompok isu\u201d. Tinggal ketik judulnya, misalnya kelompok isunya \u201cKemhan - TNI\u201d dan judulnya \u201cMenhan ke Wamena\u201d.\n3. Perubahan tersimpan otomatis dan langsung dipakai saat klik \u201cBuat laporan\u201d: berita dikelompokkan menurut kelompok isunya, dan judulnya ikut jadi kandidat Berita menonjol di bagian 7.\nTips membuat judul: singkat, sebut siapa dan kegiatannya, misalnya \u201cMenhan ke Wamena\u201d, \u201cWamenhan Terima Dubes Jerman\u201d, atau \u201cPanglima TNI Pimpin Sertijab\u201d."},
  {kata:["jam bebas","jam tertentu","periode bebas","tanggal dan jam","pimpinan minta"],
-  jawab:"Selain preset, jamnya bisa dipilih bebas kok. Di bagian 1 Data laporan ada kolom tanggal dan jam mulai serta selesai. Isi keduanya, maka filter berita di Database Berita dan periode pada kepala laporan mengikuti rentang itu. Bila dikosongkan lagi (ada tombol kosongkan), laporan kembali ke preset: Laporan 1 pukul 08.00\u201318.00, Laporan 2 pukul 18.00\u201321.00, atau Laporan 3 pukul 08.00\u201306.00 esoknya."},
+  jawab:"Di bagian 1, tepat di atas tombol Laporan 1/2/3, ada pengaturan Tanggal laporan, Jam mulai, Jam selesai, dan Tanggal selesai. Klik tanggal 17 misalnya, berita otomatis kesaring hanya berita tanggal 17 sesuai jam yang dipilih, dan rentang aktifnya tampil di panel hijau. Jam bawaan Laporan 1 pukul 08.00\u201318.00, Laporan 2 pukul 18.00\u201321.00, Laporan 3 pukul 08.00\u201306.00 esoknya. Bila jam diubah sendiri, tombol laporan yang diklik memakai jam pilihan itu; klik Pakai jam bawaan laporan untuk kembali."},
  {kata:["preset","format laporan","laporan 1","laporan 2","laporan 3","laporan sore","laporan pagi","laporan whatsapp"],
-  jawab:"Ada tiga format laporan baru 18 Desember 2026 di bagian 1:\n\u2022 LAPORAN 1 (Online & Medsos): 08.00\u201318.00 selamat sore ke Karo Infohan, beserta infografis PDF seperti contoh DMI Digivla.\n\u2022 LAPORAN 2 (Online & Medsos): 18.00\u201321.00 selamat malam ke Karo Infohan, beserta infografis.\n\u2022 LAPORAN 3 (Elektronik, Online, Medsos, E-Paper): 08.00\u201306.00 esoknya selamat pagi ke Kabag Opini, rangkuman dan saran, juga berinfografis lengkap timeline media elektronik dan analisis e-paper; dikirim ke Group Pawas malam hari dan Group Besar pagi hari.\nDi luar itu bisa pakai jam bebas sesuai permintaan pimpinan."},
+  jawab:"Ada tiga format laporan baru 18 Desember 2026 di bagian 1:\n\u2022 LAPORAN 1 (Online & Medsos): 08.00\u201318.00 selamat sore ke Karo Infohan, beserta infografis PDF seperti contoh DMI Digivla.\n\u2022 LAPORAN 2 (Online & Medsos): 18.00\u201321.00 selamat malam ke Karo Infohan, beserta infografis.\n\u2022 LAPORAN 3 (Elektronik, Online, Medsos, E-Paper): 08.00\u201306.00 esoknya selamat pagi ke Kabag Opini, rangkuman dan saran, juga berinfografis lengkap timeline media elektronik dan analisis e-paper; dikirim ke Group Pawas malam hari dan Group Besar pagi hari.\nTanggal dan jamnya bisa diatur di panel di atas tombol Laporan 1/2/3 sesuai permintaan pimpinan."},
  {kata:["lupa kata sandi","lupa password","reset kata sandi","reset password","kata sandi lupa"],
   jawab:"Klik \u201cLupa kata sandi?\u201d di layar login, isi username atau email akunnya, lalu kirim. Tautan reset akan masuk ke email dan berlaku 1 jam; klik tautan itu untuk membuat kata sandi baru. Cek juga folder spam ya. Bila emailnya tidak bisa diakses, hubungi Administrator untuk meresetkan."},
  {kata:["login","masuk aplikasi","tidak bisa masuk","gagal masuk","akun petugas"],
@@ -2658,7 +2738,7 @@ const BASIS_TANYA=[
  {kata:["hubungi administrator","hubungi admin","kontak","minta dibuatkan akun","minta akun"],
   jawab:"Untuk urusan akun dan kendala aplikasi, hubungi Administrator (Bang Best). Atau tulis saja pertanyaannya di panel ini: bila Dek M belum bisa menjawab langsung, pertanyaan bisa dikirim dan akan dijawab Administrator, jawabannya tampil kembali di panel ini."},
  {kata:["halo","hai","assalamualaikum","selamat pagi","selamat siang","selamat sore","selamat malam"],
-  jawab:"Halo juga! Dek M siap membantu seputar Piket Online. Silakan tanya, misalnya cara memasukkan berita ke laporan, jam bebas, lupa kata sandi, atau arsip PDF. Klik pertanyaan cepat di bawah juga bisa."}
+  jawab:"Halo juga! Dek M siap membantu seputar Piket Online. Silakan tanya, misalnya cara memasukkan berita ke laporan, atur tanggal dan jam laporan, lupa kata sandi, atau arsip PDF. Klik pertanyaan cepat di bawah juga bisa."}
 ];
 let tanyaTerakhirBelumTerjawab="";
 function gelembungTanya(siapa,teks,kelas){
@@ -2729,7 +2809,7 @@ async function muatPertanyaanSaya(){
 function bukaPanelTanya(){
   $("panelTanya").hidden=false;
   if(!$("tanyaChat").children.length){
-    gelembungTanya("Dek M","Halo, Dek M di sini. Tanya apa saja seputar aplikasi Piket Online ya, misalnya cara memasukkan berita ke laporan, jam bebas, lupa kata sandi, atau arsip PDF.","dekm");
+    gelembungTanya("Dek M","Halo, Dek M di sini. Tanya apa saja seputar aplikasi Piket Online ya, misalnya cara memasukkan berita ke laporan, atur tanggal dan jam laporan, lupa kata sandi, atau arsip PDF.","dekm");
   }
   $("tanyaInput").focus();
 }
