@@ -8,7 +8,7 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
 ## Fitur
 
 - Jam WIB berjalan dan jadwal piket 06.00–08.00 esok harinya.
-- Tiga format laporan baru (versi 2026.12.17-awal-laporan):
+- Tiga format laporan baru (versi 2026.12.17-digivla-infografis):
   - **Laporan 1** 08.00–18.00, selamat sore ke Karo Infohan: Infografis +
     Laporan Pawas (rangkuman infografis), memuat
     berita online + media sosial.
@@ -81,9 +81,19 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   Best: tombol **Buat Infografis (PDF)** membuka infografis
   multi-halaman A4 mendatar (sampul berkop Kementerian Pertahanan,
   ringkasan pimpinan, basis data dan batas interpretasi, analisis
-  kuantitatif grafik batang + donat tema, peta sinyal isu, bedah isu,
-  kesimpulan pimpinan, lampiran tautan unik terkelompok), tanpa bagian
-  rekomendasi/saran. Sampul menampilkan foto kegiatan menonjol
+  kuantitatif grafik batang kanal + donat tema + grafik batang
+  tonalitas Digivla bila ada bahan Digivla, peta sinyal isu, bedah
+  isu berfoto dengan cuplikan isi artikel dan tonalitas per isu,
+  kronologi bahan terpilih urut jam WIB, matriks prioritas isu,
+  kesimpulan pimpinan, lampiran tautan unik terkelompok), bernomor
+  halaman "Halaman X dari Y" di tiap halaman, tanpa bagian
+  rekomendasi/saran (Laporan 1/2 hanya uraian). Tonalitas dibaca
+  dari field `tonalitas`/`sentimen` atau catatan lama
+  "Sumber: Digivla; tonalitas X; ...", dihitung hanya dari item
+  ber-tonalitas di dalam rentang laporan, dan selalu diberi catatan
+  bahwa tonalitas Digivla bukan sentimen publik. Cakupan Bahan di
+  sampul menyebut jumlah entri Digivla dan rincian tonalitasnya,
+  dan sumber bahan menyebut Digivla bila ada. Sampul menampilkan foto kegiatan menonjol
   (prioritas Menhan, lalu Wamenhan, lalu Karo Infohan) dan halaman bedah
   isu menampilkan foto pendukung, lengkap keterangan judul + media + jam.
   Sumber foto hanya dari bahan terpilih dalam rentang laporan: kolom
@@ -133,6 +143,30 @@ buka bagian **2. Database Berita (Google Spreadsheet)**:
    tidak diubah otomatis masuk kelompok **Berita Kemhan-TNI**.
 5. Setelah laporan terbentuk, **Simpan laporan ke database**
    menyimpannya sebagai draf di tab Laporan.
+
+## Bahan Digivla (tonalitas, isi artikel)
+
+Bahan Digivla (export CSV Formal Media: Tanggal, Kategori, Judul,
+Media, Halaman, Tonalitas Positif/Netral/Negatif, Jurnalis,
+Tipe media, Tautan, Isi artikel — tanpa foto/reach) disimpan di tab
+**Berita A:U**: kolom lama A:O tetap, kolom baru **P:U**
+(`tonalitas`, `kategori_digivla`, `jurnalis`, `tipe_media`,
+`isi_artikel`, `gambar`) menampung field Digivla; `gambar` diisi
+dari og:image tautan/screenshot karena export tidak membawa foto.
+Backend Apps Script memastikan header P:U ada (`setupPemicu()`, API
+`berita`, `updateBerita`) tanpa menggeser kolom lama, API `berita`
+mengembalikan field itu (tonalitas baris lama dibaca dari catatan
+"Sumber: Digivla; tonalitas X; ..." bila kolom P masih kosong), dan
+`updateBerita` boleh mengubah field P:U. Aplikasi membawa field itu
+ke state laporan dan menandai badge "Digivla · tonalitas ..." di
+daftar database. **Perlu deploy backend versi baru** (tempel kode,
+jalankan `setupPemicu()` sekali, buat versi deployment baru pada
+deployment yang sama) agar kolom P:U aktif di API; sebelum deploy,
+infografis tetap membaca tonalitas dari catatan lama. Panduan
+penarikan lengkap ada di berkas internal
+`digivla-field-infografis.md` (folder hidden_files goal Piket
+Online): pemetaan field CSV → kolom A:U, tonalitas jangan hanya di
+catatan, foto dari og:image/screenshot, anti-lawas tanggal + jam.
 
 ## Arsip PDF + clear bulanan otomatis
 
