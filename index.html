@@ -89,7 +89,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
   <div class="sub"><strong>Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual.</strong>
   Cari berita online dan TV, kelompokkan per isu, lalu hasilkan laporan monitoring siap salin ke WhatsApp.</div>
   <div class="clock" id="clock">Memuat jam WIB…</div>
-  <div class="sub" id="appVersion">Versi aplikasi: 2026.12.18-label-jam-tombol</div>
+  <div class="sub" id="appVersion">Versi aplikasi: 2026.12.18-infografis-dmi</div>
   <div class="sub">Jadwal piket: pukul 06.00 sampai 08.00 esok harinya.</div>
   <a class="kembali-portal" href="https://jaket-berita.github.io/JAKET-BERITA/portal.html">← Kembali ke Portal</a>
   <div class="userbar" id="userBar" hidden>
@@ -443,7 +443,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
     <button id="btnKirimTanya" type="button">Kirim</button>
   </div>
 </div>
-<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual • Versi 2026.12.18-label-jam-tombol</footer>
+<footer>Jaket-Berita — Jaga Kantor Ekstra Tahan Begadang &amp; Rangkum Informasi Terkini Aktual • Versi 2026.12.18-infografis-dmi</footer>
 <script>
 const $=id=>document.getElementById(id);
 const NASIONAL=["antaranews.com", "antarafoto.com", "antarayogya.com", "antaranews.co", "kompas.com", "kompas.id", "detik.com", "20.detik.com", "cnnindonesia.com", "tempo.co", "liputan6.com", "republika.co.id", "mediaindonesia.com", "tribunnews.com", "merdeka.com", "sindonews.com", "okezone.com", "inews.id", "tvonenews.com", "metrotvnews.com", "kumparan.com", "cnbcindonesia.com", "beritasatu.com", "viva.co.id", "idntimes.com", "suara.com", "jpnn.com", "pikiran-rakyat.com", "voi.id", "garuda.tv", "tvrinews.com", "tvri.go.id", "rctiplus.com", "rri.co.id", "jawapos.com", "bisnis.com", "kontan.co.id", "thejakartapost.com", "katadata.co.id", "tirto.id", "kemhan.go.id", "tni.mil.id", "tni-ad.mil.id", "tnial.mil.id", "tni-au.mil.id", "polri.go.id", "msn.com", "idxchannel.com", "investor.id", "wartaekonomi.co.id", "hukumonline.com", "elshinta.com", "sonora.co.id", "kbr.id", "rm.id", "rmol.id", "inilah.com", "akurat.co", "gelora.co", "poskota.co.id", "poskota.co", "solopos.com", "suaramerdeka.com", "krjogja.com", "harianjogja.com", "fajar.co.id", "serambinews.com", "waspada.id", "analisadaily.com", "banjarmasinpost.co.id", "prokal.co", "sripoku.com", "lampost.co", "ceposonline.com", "tabloidjubi.com", "indonesiadefense.com", "angkasa.co.id", "tribunjateng.com", "tribun-timur.com", "tribunpekanbaru.com", "tribunpontianak.co.id", "tribunsumsel.com", "tribunmedan.com", "tribunlampung.co.id", "tribunbatam.id", "tribunkaltim.co", "tribunbali.com", "tribunmakassar.com", "tribunjogja.com", "tribunmanado.co.id", "tribunsolo.com", "tribunjabar.id", "radarbanten.co.id", "bantennews.co.id", "kabarbanten.com", "jakartaglobe.id", "validnews.id", "alinea.id", "narasi.tv", "magdalene.co", "projectmultatuli.org", "betahita.id", "mongabay.co.id", "kabar24.bisnis.com"];
@@ -1042,7 +1042,7 @@ function perbaruiTombolInfografis(){
     if(!b)return;b.disabled=false;b.style.opacity="1";b.title="";
   });
   const info=$("infografisInfo");
-  if(info)info.textContent="Infografis PDF multi-halaman seperti contoh DMI Digivla untuk Laporan 1, 2, dan 3 (sampul berfoto, ringkasan eksekutif, lanskap bahan, peta isu strategis, berita menonjol, tren media sosial per platform, isu strategis berfoto, matriks sentimen dan risiko, kesimpulan, lampiran A/B/C; Laporan 3 ditambah timeline media elektronik, analisis e-paper, dan lampiran D/E; bernomor halaman), lengkap foto berita menonjol terpilih beserta keterangan sumbernya; gambar PNG juga tersedia.";
+  if(info)info.textContent="Infografis PDF multi-halaman seperti contoh DMI Digivla untuk Laporan 1, 2, dan 3 (sampul berfoto, ringkasan eksekutif, lanskap bahan, peta isu strategis, berita menonjol, tren media sosial per platform pada Laporan 1; isu strategis 1-3, isu lainnya & dinamika reputasi, matriks sentimen dan risiko, kesimpulan pada Laporan 2/3; lampiran A media online nasional, B media online lainnya, C media sosial berbentuk tabel 10 baris per halaman; Laporan 3 ditambah timeline media elektronik, analisis isi elektronik, analisis cetak/e-paper, dan lampiran D/E; bernomor halaman), sampul foto berita menonjol terpilih beserta keterangan sumbernya; gambar PNG juga tersedia.";
   
 }
 function persenInfo(n,d){return d?(n/d*100).toFixed(1).replace(".",","):"0,0";}
@@ -1216,303 +1216,628 @@ function blokFoto(x,kelas,logo){
   return `<figure class="foto foto-logo ${kelas}">${logo?`<img src="${logo}" alt="Logo Kementerian Pertahanan">`:""}<figcaption>Kementerian Pertahanan Republik Indonesia</figcaption></figure>`;
 }
 function htmlInfografisPdf(berfoto){
+  // Infografis persis contoh DMI Digivla (Laporan 1/2/3 Bang Best
+  // 18 Des 2026): sampul foto penuh, Ringkasan Eksekutif, Lanskap
+  // Bahan, Peta Isu, (Laporan 3: Timeline + Analisis Elektronik),
+  // Berita Menonjol, (Laporan 1: Analisis Media Sosial;
+  // Laporan 2/3: Isu Strategis 1-3, Isu Lainnya & Dinamika Reputasi,
+  // Laporan 3: Analisis Cetak/E-Paper, Matriks, Kesimpulan),
+  // Lampiran A/B/C (+D/E Laporan 3) tabel 10 baris per halaman.
+  // Seluruh isi dari bahan dalam rentang tanggal+jam pilihan
+  // (stateLaporan anti-lawas); kanal kosong disebut belum ada bahan.
   const S=stateLaporan();
   const f=formatAktif();
+  const r=rentangAktif();
   const k=hitungKanal();
-  const tautanSet=new Set();
-  [...S.links,...S.sosial].forEach(x=>{const u=String(x.url||"").trim();if(u)tautanSet.add(u);});
-  const tautanUnik=tautanSet.size;
   const komp=komposisiSemuaKanal();
-  const totalEntri=f==="laporan3"?k.totalEntri:komp.total;
-  const kelompok=kelompokIsuTerurut();
-  const onlineLinks=S.links.filter(x=>x.kategori!=="sosial");
-  const temaMap=groupBy(onlineLinks,x=>x.isu||"Berita Kemhan-TNI");
-  const tema=[...temaMap.entries()].sort((a,b)=>(a[0]==="Berita Kemhan-TNI")-(b[0]==="Berita Kemhan-TNI")||b[1].length-a[1].length);
-  const dominan=tema.filter(([isu])=>isu!=="Berita Kemhan-TNI");
-  const menonjol=$("menonjol").value.trim()||(dominan.length?dominan[0][0]:(S.links[0]?S.links[0].judul:"Berita Kemhan-TNI"));
-  const fokus=dominan.length?dominan.slice(0,2).map(([isu])=>isu).join("; "):menonjol;
   const periode=judulPeriodeLaporan().periode;
-  const tglLaporan=(rentangAktif()&&rentangAktif().mulai?rentangAktif().mulai.slice(0,10):"")||($("tglMulai")?$("tglMulai").value:"");
+  const tglLaporan=(r&&r.mulai?r.mulai.slice(0,10):"")||($("tglMulai")?$("tglMulai").value:"");
   const namaBerkasPdf="Laporan-Monitoring-Berita"+(tglLaporan?"-"+tglLaporan:"");
-  const risiko=risikoInfografis();
-  const ton=hitungTonalitas([...S.links,...S.sosial]);
-  const adaDigivla=ton.digivla>0;
-  const sumberBahan=adaDigivla
-    ?"bahan monitoring piket terpilih, termasuk bahan Digivla"
-    :"bahan monitoring piket terpilih";
-  const catatanTonalitas="Tonalitas adalah klasifikasi pemberitaan dari Digivla yang dikoreksi konteks judul/isi (penyelamatan dan bantuan kemanusiaan TNI/Kemhan dihitung positif), bukan sentimen publik.";
+  const periodeSingkat=(()=>{
+    if(!r)return periode;
+    const d=new Date(r.mulai.slice(0,10)+"T00:00:00Z");
+    const bln=["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"];
+    return `${d.getUTCDate()} ${bln[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  })();
   berfoto=Array.isArray(berfoto)?berfoto:[];
   const fotoSampul=berfoto[0]||null;
-  const fotoIsu={};
-  tema.slice(0,4).forEach(([isu,isi])=>{
-    fotoIsu[isu]=berfoto.find(x=>x!==fotoSampul&&isi.some(y=>y.url&&y.url===x.url))
-      ||berfoto.find(x=>x!==fotoSampul&&(x.isu||"")===isu)||null;
-  });
   const logoEl=document.querySelector("img.logo");
   const logo=logoEl?logoEl.src:"";
-  const warna=["#7c303c","#14665a","#c98a45","#5b8fd6","#8a5a14","#9c4a55","#3aa96c","#5b4a8a"];
-  const barKanal=[["Media online nasional",k.nasional],["Media online amatir",k.amatir],["Media sosial",k.sosial]];
-  const maksBar=Math.max(1,...barKanal.map(x=>x[1]));
-  const bars=barKanal.map(([label,n],i)=>`<div class="barrow"><span>${esc(label)}</span><div class="bartrack"><div class="barfill" style="width:${Math.round(n/maksBar*100)}%;background:${warna[i%warna.length]}"></div></div><b>${n}</b></div>`).join("");
-  let acc=0;const segmen=tema.slice(0,6).map(([isu,isi],i)=>{
-    const p=k.online?isi.length/k.online*100:0;const dari=acc;acc+=p;
-    return{isu,n:isi.length,p,dari,ke:acc,warna:warna[i%warna.length]};
-  });
-  const sisaTema=tema.slice(6).reduce((s,[,isi])=>s+isi.length,0);
-  if(sisaTema>0){const p=k.online?sisaTema/k.online*100:0;segmen.push({isu:"Tema lain",n:sisaTema,p,dari:acc,ke:acc+p,warna:"#b9a7a4"});}
-  const donutBg=segmen.length?`conic-gradient(${segmen.map(s=>`${s.warna} ${s.dari.toFixed(1)}% ${s.ke.toFixed(1)}%`).join(",")})`:"#e3c8c4";
-  const legenda=segmen.map(s=>`<div class="legend"><i style="background:${s.warna}"></i>${esc(s.isu)} ${s.n} (${persenInfo(s.n,k.online)}%)</div>`).join("");
-  const maksTon=Math.max(1,ton.Positif,ton.Netral,ton.Negatif);
-  const barTonalitas=[["Positif",ton.Positif,"#3aa96c"],["Netral",ton.Netral,"#c98a45"],["Negatif",ton.Negatif,"#d95f57"]]
-    .map(([label,n,warnaTon])=>`<div class="barrow"><span>${label}</span><div class="bartrack"><div class="barfill" style="width:${Math.round(n/maksTon*100)}%;background:${warnaTon}"></div></div><b>${n}</b></div>`).join("");
-  const blokTonalitas=ton.total
-    ?`${barTonalitas}<p>Tonalitas pemberitaan dalam rentang laporan: Positif ${ton.Positif} (${persenInfo(ton.Positif,ton.total)} persen), Netral ${ton.Netral} (${persenInfo(ton.Netral,ton.total)} persen), Negatif ${ton.Negatif} (${persenInfo(ton.Negatif,ton.total)} persen). ${catatanTonalitas}</p>`
-    :`<p>Belum ada data tonalitas dalam rentang laporan ini, sehingga grafik tonalitas tidak ditampilkan. ${catatanTonalitas}</p>`;
-  const kartuIsu=(isu,isi)=>`<div class="card"><span class="tag">Tercatat</span><h3>${esc(isu)}</h3><p>${isi.length} tautan media online (${persenInfo(isi.length,k.online)}% dari ${k.online} tautan online). Antara lain: ${esc([...new Set(isi.map(x=>x.judul).filter(Boolean))].slice(0,3).join("; ")||"-")}.</p></div>`;
-  const bedahPages=tema.slice(0,4).map(([isu,isi])=>{
-    const fakta=isi.slice(0,6).map(x=>`<li><b>${esc(namaGrupBerita(x))}</b> — ${esc(x.judul||x.url)}</li>`).join("");
-    const tonIsu=hitungTonalitas(isi);
-    const barisTonalitas=tonIsu.total
-      ?`<p>Tonalitas Digivla pada isu ini: Positif ${tonIsu.Positif}, Netral ${tonIsu.Netral}, Negatif ${tonIsu.Negatif}. ${catatanTonalitas}</p>`
-      :"";
-    const itemCuplikan=isi.find(x=>cuplikanIsi(x));
-    const blokCuplikan=itemCuplikan
-      ?`<blockquote class="cuplikan">“${esc(cuplikanIsi(itemCuplikan))}”<cite>— cuplikan isi artikel ${esc(namaGrupBerita(itemCuplikan))}${itemCuplikan.jurnalis?", jurnalis "+esc(itemCuplikan.jurnalis):""}</cite></blockquote>`
-      :"";
-    const sumberIsu=tonIsu.digivla
-      ?"bahan monitoring piket terpilih, termasuk bahan Digivla":sumberBahan;
-    return `<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Isu Strategis:  ${esc(isu)}</h2>${blokFoto(fotoIsu[isu],"foto-bedah",logo)}<div class="grid2">
-      <div class="card"><span class="tag">Fakta dari bahan terpilih</span><ul>${fakta||"<li>Belum ada judul terpilih.</li>"}</ul>${blokCuplikan}</div>
-      <div class="card"><span class="tag">Cakupan</span><p>${isi.length} tautan (${persenInfo(isi.length,k.online)}% media online): ${isi.filter(x=>x.kategori==="nasional").length} nasional, ${isi.filter(x=>x.kategori==="amatir").length} amatir.</p>${barisTonalitas}<p>Judul-judul di samping adalah judul pemberitaan media, dikutip apa adanya dari bahan terpilih.</p></div>
-      <div class="card"><span class="tag">Batas kesimpulan</span><p>Frekuensi menunjukkan kepadatan bahan, bukan dampak, jangkauan audiens, atau sentimen publik. Isi lengkap tiap tautan tidak diringkas di halaman ini; tautan lengkap ada di lampiran.</p></div>
-      <div class="card risiko"><span class="tag">Risiko: ${esc(risiko.tingkat)} · Pesan kunci</span><p>${esc(menonjol)}</p></div>
-      </div><div class="sumber">Sumber: ${esc(sumberIsu)}, ${esc(periode)}.</div></section>`;
-  });
-  const lampiranKelompok=kelompok.map(([isu,isi])=>{
-    const perKat=[["nasional","Lampiran A: Media Online Nasional"],["amatir","Lampiran B: Media Online Lainnya"],["sosial","Lampiran C: Media Sosial"]].map(([kat,label])=>{
-      const sub=isi.filter(x=>x.kategori===kat);
-      if(!sub.length)return "";
-      return `<h4>${esc(isu)} — ${label} · ${sub.length}</h4>`+sub.map(x=>`<div class="lamp"><b>${esc(namaGrupBerita(x))}</b> — ${esc(x.judul||"")} <a href="${esc(x.url)}">${esc(String(x.url||"").replace(/^https?:\/\//,"").slice(0,64))}</a></div>`).join("");
-    }).join("");
-    return perKat;
-  }).join("");
-  const urlDiLinks=new Set(S.links.map(x=>String(x.url||"").trim()));
-  const sosialLain=S.sosial.filter(x=>x.url&&!urlDiLinks.has(String(x.url).trim()));
-  const lampiranSosial=sosialLain.length?`<h4>Lampiran C: Media Sosial · ${sosialLain.length}</h4>`+sosialLain.map(x=>`<div class="lamp"><b>${esc(x.platform||"Media sosial")}</b> — ${esc(x.judul||"Unggahan media sosial")} <a href="${esc(x.url)}">${esc(String(x.url).replace(/^https?:\/\//,"").slice(0,64))}</a></div>`).join(""):"";
-
-  // Kronologi bahan terpilih: urut waktu terbit WIB, maks 15 baris.
-  const MAKS_KRONOLOGI=15;
-  const bahanKronologi=[
-    ...S.links.map(x=>({x,jam:waktuItem(x),media:namaGrupBerita(x),
-      jenis:(x.kategori==="nasional"?"Media online nasional":"Media online amatir")
-        +(x.tipe_media?" · "+x.tipe_media:""),judul:x.judul||x.url||""})),
-    ...S.sosial.map(x=>({x,jam:waktuItem(x),media:x.platform||"Media sosial",
-      jenis:"Media sosial",judul:x.judul||x.url||""}))
-  ].sort((a,b)=>{
-    const ta=epochItemWib(a.jam),tb=epochItemWib(b.jam);
-    if(isNaN(ta)&&isNaN(tb))return 0;
-    if(isNaN(ta))return 1;
-    if(isNaN(tb))return -1;
-    return ta-tb;
-  });
-  const jamWibTeks=v=>{
-    const m=String(v||"").match(/(\d{1,2})[:.](\d{2})/);
-    return m?m[1].padStart(2,"0")+"."+m[2]+" WIB":"—";
+  const dalamRentang=arr=>(arr||[]).filter(x=>["dalam","manual"].includes(statusRentangItem(x,r)));
+  const tvDalam=dalamRentang(state.tv),epaperDalam=dalamRentang(state.epaper);
+  const online=S.links.filter(x=>x.kategori!=="sosial");
+  const sosialSemua=(()=>{const seen=new Set(),out=[];
+    [...S.sosial,...S.links.filter(x=>x.kategori==="sosial")].forEach(x=>{
+      const u=String(x.url||"").trim();if(u&&seen.has(u))return;if(u)seen.add(u);out.push(x);});
+    return out;})();
+  const tautanUnik=new Set([...S.links,...sosialSemua,...tvDalam,...epaperDalam]
+    .map(x=>String(x.url||"").trim()).filter(Boolean)).size;
+  const ton=hitungTonalitas([...online,...sosialSemua]);
+  const potong=(t,n)=>{t=String(t||"").trim();return t.length>n?t.slice(0,n-1).trimEnd()+"…":t;};
+  const domainDari=u=>{try{return new URL(u).hostname.replace(/^www\./,"");}catch(e){return "";}};
+  const tanggalTabel=x=>{
+    const v=String(waktuItem(x)||"");
+    const m=v.match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})/);
+    if(m)return `${m[1]}-${m[2]}-${m[3]} ${m[4].padStart(2,"0")}:${m[5]}`;
+    const jam=String(x.time||"").match(/(\d{1,2})[:.](\d{2})/);
+    if(jam&&tglLaporan)return `${tglLaporan} ${jam[1].padStart(2,"0")}:${jam[2]}`;
+    return v.slice(0,16)||"—";
   };
-  const barisKronologi=bahanKronologi.slice(0,MAKS_KRONOLOGI).map(b=>
-    `<tr><td>${esc(jamWibTeks(b.jam))}</td><td>${esc(b.media)}</td><td>${esc(b.jenis)}</td><td>${esc(b.judul)}</td></tr>`).join("");
-  const sisaKronologi=bahanKronologi.length-MAKS_KRONOLOGI;
-  const catatanKronologi=sisaKronologi>0
-    ?`Menampilkan ${MAKS_KRONOLOGI} bahan terpilih terawal dari ${bahanKronologi.length} bahan terpilih; ${sisaKronologi} bahan berikutnya tercatat lengkap di lampiran tautan sumber.`
-    :`Menampilkan seluruh ${bahanKronologi.length} bahan terpilih dalam rentang laporan, urut waktu terbit.`;
-  const kategoriReputasi=[
-    ["Kapabilitas & Modernisasi",/alutsista|s-?400|f-?35|industri pertahanan|kerja sama pertahanan|yonif|modernisasi|kapabilitas/i],
-    ["Kebijakan & Strategi",/kemhan|menhan|wamenhan|panglima|mabes|asrenum|program dan anggaran|kebijakan|strategi|palestina/i],
-    ["Reputasi & Disiplin",/disiplin|oknum|korupsi|makar|narkotika|perkara|pelanggaran|penganiayaan|tabrak/i]
-  ].map(([nama,rx])=>{
-    const isi=tema.filter(([isu,items])=>rx.test(isu+" "+items.map(x=>x.judul||"").join(" ")));
-    return `<div class="card"><h3>${esc(nama)}</h3>${isi.length?isi.slice(0,4).map(([isu,items])=>`<p><b>${esc(isu)}</b> — ${items.length} tautan online.</p>`).join(""):"<p>Belum ada bahan terpilih pada kelompok ini.</p>"}</div>`;
-  }).join("");
-  const halamanReputasi=`<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Isu Lainnya &amp; Dinamika Reputasi</h2><div class="grid3">${kategoriReputasi}</div><p>Pengelompokan mengikuti halaman Isu Lainnya &amp; Dinamika Reputasi pada infografis DMI Digivla. Frekuensi menunjukkan kepadatan bahan terpilih, bukan sentimen publik.</p><div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}.</div></section>`;
-  const halamanKronologi=`<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Kronologi bahan terpilih</h2>
-  <table class="tabel"><thead><tr><th>Jam (WIB)</th><th>Media</th><th>Jenis/Kanal</th><th>Judul</th></tr></thead>
-  <tbody>${barisKronologi||'<tr><td colspan="4">Belum ada bahan terpilih dalam rentang laporan ini.</td></tr>'}</tbody></table>
-  <p>${esc(catatanKronologi)}</p>
-  <div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}. Jam adalah waktu terbit bahan menurut catatan monitoring.</div></section>`;
-  // Matriks prioritas isu: uraian kepadatan dan risiko saja.
-  const kataSensitif=/s-?400|audit|kecelakaan|gugur|rudal|konflik|kerusuhan|demonstrasi|korupsi|serangan|ledakan|jatuh|tenggelam|hilang|sandera|teror/i;
-  const barisMatriks=tema.slice(0,8).map(([isu,isi])=>{
-    const n=isi.length;
-    const kepadatan=n>=5?"Kuat":n>=3?"Sedang":"Tersebar";
-    const sensitif=isi.filter(x=>kataSensitif.test((x.judul||"")+" "+(x.isu||""))).length;
-    const risikoIsu=sensitif?"Sedang":"Rendah";
-    const tonIsu=hitungTonalitas(isi);
-    const alasan=`${n} tautan online (${persenInfo(n,k.online)}% media online)`
-      +(sensitif?`; ${sensitif} judul memuat kata sensitif`:"; tidak ada judul berkata sensitif")
-      +(tonIsu.total?`; tonalitas Digivla Positif ${tonIsu.Positif}, Netral ${tonIsu.Netral}, Negatif ${tonIsu.Negatif}`:"")
-      +".";
-    return `<tr><td>${esc(isu)}</td><td>${n}</td><td>${kepadatan}</td><td>${risikoIsu}</td><td>${esc(alasan)}</td></tr>`;
-  }).join("");
-  const halamanMatriks=`<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Matriks Sentimen dan Risiko Komunikasi</h2>
-  <table class="tabel"><thead><tr><th>Isu</th><th>Jumlah</th><th>Kategori kepadatan</th><th>Risiko</th><th>Alasan</th></tr></thead>
-  <tbody>${barisMatriks||'<tr><td colspan="5">Belum ada isu dari bahan terpilih dalam rentang laporan ini.</td></tr>'}</tbody></table>
-  <p>Kategori kepadatan dari jumlah tautan online per isu (Kuat 5 ke atas, Sedang 3–4, Tersebar 1–2). Risiko adalah penilaian risiko komunikasi dari judul terpilih, bukan sentimen publik. ${catatanTonalitas}</p>
-  <div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}.</div></section>`;
-  const sinyal=(judul,daftar)=>`<div class="card"><h3>${esc(judul)}</h3>${daftar.length?daftar.map(([isu,isi])=>`<p><b>${esc(isu)}</b> — ${isi.length} tautan online.</p>`).join(""):"<p>Belum ada bahan terpilih pada kelompok ini.</p>"}</div>`;
-  // Analisis tren media sosial per platform (contoh DMI Digivla).
-  const platformData=hitungPlatform();
-  const barPlatform=platformData.map(([pl,n],i)=>`<div class="barrow"><span>${esc(pl)}</span><div class="bartrack"><div class="barfill" style="width:${Math.round(n/Math.max(1,...platformData.map(x=>x[1]))*100)}%;background:${warna[i%warna.length]}"></div></div><b>${persenInfo(n,k.sosial)}%</b></div><p style="margin:0 0 8px">${esc(pl)}: ${fmtAngka(n)} unggahan (${persenInfo(n,k.sosial)}% dari ${fmtAngka(k.sosial)} unggahan media sosial).</p>`).join("");
-  const halamanMedsos=`<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Analisis Tren dan Implikasi Media Sosial</h2><div class="grid2">
-  <div class="card"><h3>Sebaran Platform</h3>${barPlatform||"<p>Belum ada unggahan media sosial terpilih dalam rentang laporan ini, sehingga sebaran platform tidak ditampilkan.</p>"}</div>
-  <div class="card"><h3>Implikasi &amp; Risiko Narasi</h3><p>${platformData.length?`Tercatat ${fmtAngka(k.sosial)} unggahan media sosial; platform terbesar ${esc(platformData[0][0])} (${persenInfo(platformData[0][1],k.sosial)}%)${platformData[1]?`, diikuti ${esc(platformData[1][0])} (${persenInfo(platformData[1][1],k.sosial)}%)`:""}. Narasi di platform dominan cepat membentuk persepsi publik dan berisiko diamplifikasi akun tidak autentik.`:"Belum ada bahan media sosial terpilih untuk dianalisis pada periode ini."}</p><h3>Strategi Respon Medsos</h3><p>Konten klarifikasi singkat dan visual di platform dominan. Libatkan akun resmi satuan untuk amplifikasi pesan positif.</p></div>
-  </div><div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}. Persentase platform dari n = ${fmtAngka(k.sosial)} unggahan media sosial terpilih.</div></section>`;
-  // Khusus Laporan 3: timeline media elektronik + analisis e-paper + lampiran D/E.
-  const barisTv=[...S.tv].sort((a,b)=>String(waktuItem(a)||a.time).localeCompare(String(waktuItem(b)||b.time)))
-    .map(x=>`<tr><td>${esc(jamWibTeks(waktuItem(x)||x.time))}</td><td>${esc(x.station||"")}</td><td>${esc(x.kind==="running"?"Running text":"Berita TV")}</td><td>${esc(x.title||"")}</td></tr>`).join("");
-  const halamanElektronik=f==="laporan3"?`<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Timeline Publikasi Media Elektronik</h2>
-  <table class="tabel"><thead><tr><th>Jam (WIB)</th><th>Stasiun</th><th>Jenis</th><th>Judul/Running Text</th></tr></thead>
-  <tbody>${barisTv||'<tr><td colspan="4">Belum ada tayangan media elektronik terpilih dalam rentang laporan ini.</td></tr>'}</tbody></table>
-  <p>Analisis isi utama media elektronik: tercatat ${fmtAngka(k.elektronik)} tayangan/running text terpilih. ${esc(risiko.alasan)}</p>
-  <div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}.</div></section>`:"";
-  const barisEpaper=S.epaper.map(x=>`<tr><td>${esc(x.media||"E-Paper")}</td><td>${esc(x.title||x.judul||"")}</td><td>${esc(jamWibTeks(waktuItem(x)))}</td></tr>`).join("");
-  const halamanEpaper=f==="laporan3"?`<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Analisis Media Cetak dan E-Paper</h2>
-  <p>Tercatat ${fmtAngka(k.epaper)} pemberitaan cetak/e-paper terpilih pada periode ini.</p>
-  <table class="tabel"><thead><tr><th>Media</th><th>Judul</th><th>Jam (WIB)</th></tr></thead>
-  <tbody>${barisEpaper||'<tr><td colspan="3">Belum ada e-paper terpilih dalam rentang laporan ini.</td></tr>'}</tbody></table>
-  <div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}.</div></section>`:"";
-  const lampiranDE=f==="laporan3"
-    ?`<h4>Lampiran D: Media Elektronik (TV &amp; Radio) · ${S.tv.length}</h4>`+S.tv.map(x=>`<div class="lamp"><b>${esc(x.station||"TV")}</b> — ${esc(x.title||"")} ${x.url?`<a href="${esc(x.url)}">${esc(String(x.url).replace(/^https?:\/\//,"").slice(0,64))}</a>`:""}</div>`).join("")
-     +`<h4>Lampiran E: E-Paper / Media Cetak · ${S.epaper.length}</h4>`+S.epaper.map(x=>`<div class="lamp"><b>${esc(x.media||"E-Paper")}</b> — ${esc(x.title||x.judul||"")} ${x.url?`<a href="${esc(x.url)}">${esc(String(x.url).replace(/^https?:\/\//,"").slice(0,64))}</a>`:""}</div>`).join("")
-    :"";
-  const isiHtml=`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(namaBerkasPdf)}</title><style>
-@page{size:A4 landscape;margin:10mm}
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;color:#2c1c20;background:#f7f1ee}
-.petunjuk{background:#fff7e0;border:1px solid #d9a05b;border-radius:8px;padding:10px 12px;font-family:system-ui,sans-serif;font-size:13px;margin:10px}
-@media screen{body{padding-bottom:128px}}
-.tombol-cetak-wrap{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(58,35,40,.88) 38%);font-family:system-ui,sans-serif}
-.tombol-cetak{appearance:none;border:2px solid #f3d3a7;border-radius:999px;background:linear-gradient(180deg,#9c4a55,#5d0d18);color:#fff;font-family:system-ui,sans-serif;font-size:19px;font-weight:800;line-height:1.2;padding:16px 30px;min-height:56px;min-width:min(92vw,420px);box-shadow:0 10px 28px rgba(0,0,0,.38);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.tombol-cetak:active{transform:scale(.98)}
-.petunjuk-cetak{color:#fff;font-size:13px;line-height:1.4;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.7);max-width:92vw}
-@media print{.petunjuk,.tombol-cetak-wrap{display:none!important}.page{page-break-after:always}}
-.page{background:linear-gradient(160deg,#fffaf8,#f9efec);padding:26px 34px;position:relative;overflow:hidden}
-@media print{.page{min-height:170mm}}
-.cover{padding:0;min-height:640px;color:#fff;background:linear-gradient(120deg,#042e27,#075243 55%,#0a3d34);isolation:isolate}
-.cover,.cover *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#d71920;z-index:4}
-.cover-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
-.cover-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,43,36,.94) 0%,rgba(3,58,48,.82) 46%,rgba(3,43,36,.34) 100%),linear-gradient(0deg,rgba(2,32,27,.72),transparent 46%)}
-.cover-fallback{position:absolute;inset:0;z-index:0;display:none;align-items:center;justify-content:flex-end;padding-right:7%;background:radial-gradient(700px 420px at 82% 42%,rgba(217,160,91,.34),transparent 68%),linear-gradient(120deg,#042e27,#075243 58%,#123f38)}
-.cover-fallback img{width:min(36vw,330px);height:auto;object-fit:contain;opacity:.94;filter:drop-shadow(0 16px 34px rgba(0,0,0,.45))}
-.cover-tanpa-foto .cover-fallback,.cover-foto-gagal .cover-fallback{display:flex}
-.cover-foto-gagal .cover-foto{display:none}
-.cover-isi{position:relative;z-index:2;min-height:640px;max-width:820px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:15px;padding:34px 56px 60px 64px;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:left}
-.cover-kop{display:flex;gap:12px;align-items:center;font-size:13px;line-height:1.35;letter-spacing:.4px}
-.cover-kop img{width:46px;height:46px;object-fit:contain}
-.cover-kop small{display:block;letter-spacing:2px;font-size:11px;color:#f3d3a7}
-.cover h1{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:clamp(40px,5.6vw,64px);font-weight:900;margin:0;line-height:1.02;letter-spacing:-.5px;color:#fff;text-transform:uppercase}
-.cover-sub{font-size:clamp(17px,2.2vw,22px);line-height:1.4;color:#eef7f3;max-width:640px}
-.cover-periode{background:rgba(0,84,66,.94);border:1px solid rgba(191,227,216,.42);border-radius:14px;padding:15px 20px 16px;max-width:600px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.28)}
-.cover-periode span{display:block;font-size:12px;font-weight:800;letter-spacing:2.2px;color:#bfe3d8;margin-bottom:5px}
-.cover-periode b{display:block;font-size:19px;line-height:1.4;color:#fff}
-.cover-periode small{display:block;margin-top:5px;font-size:12.5px;color:#d8efe7}
-.cover-ditujukan{line-height:1.45}
-.cover-ditujukan span{display:block;font-size:12px;font-weight:800;letter-spacing:2.2px;color:#f5c542;margin-bottom:5px}
-.cover-ditujukan b{font-size:19px;color:#fff}
-.cover-keterangan-foto{position:absolute;z-index:3;right:24px;bottom:42px;max-width:min(440px,72vw);margin:0;padding:7px 10px;border-radius:8px;background:rgba(0,0,0,.48);color:#fff;font-family:system-ui,sans-serif;font-size:11.5px;line-height:1.45;text-align:right}
-.cakupan{background:#fff;border:1px solid #e3c8c4;border-radius:14px;padding:18px;font-size:15px;line-height:1.6;box-shadow:0 6px 18px rgba(93,13,24,.12)}
-.cakupan h3{margin:0 0 8px;font-size:19px;color:#5d0d18}
-.kop{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:2px;color:#a96324;border-bottom:2px solid #d9a05b;padding-bottom:6px}
-h2{font-size:30px;margin:14px 0 18px;color:#5d0d18}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
-.card{background:#fff;border:1px solid #e3c8c4;border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(93,13,24,.12);font-size:15px;line-height:1.55}
-.card h3{margin:6px 0 8px;font-size:19px;color:#5d0d18}
-.tag{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;background:#dcefe2;color:#256644;border-radius:999px;padding:3px 10px}
-.risiko{background:#fdf3e0}.sumber{margin-top:18px;font-family:system-ui,sans-serif;font-size:12px;color:#7a6568}
-.barrow{display:grid;grid-template-columns:170px 1fr 40px;gap:10px;align-items:center;margin:12px 0;font-family:system-ui,sans-serif;font-size:14px}
-.bartrack{background:#f3dedd;border-radius:999px;height:20px;overflow:hidden}.barfill{height:100%;border-radius:999px}
-.donut{width:230px;height:230px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center}
-.donut .tengah{width:128px;height:128px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:system-ui,sans-serif}
-.donut .tengah b{font-size:34px;color:#5d0d18}
-.legend{font-family:system-ui,sans-serif;font-size:13px;margin:6px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
-.lamp{font-size:12.5px;line-height:1.5;margin:5px 0;word-break:break-word}.lamp a{color:#14665a}
-h4{margin:16px 0 6px;color:#5d0d18;font-family:system-ui,sans-serif;font-size:14px}
-ul{margin:8px 0;padding-left:20px}
-.foto{margin:0}.foto img{width:100%;height:100%;object-fit:cover;display:block}
-.foto figcaption{font-family:system-ui,sans-serif;font-size:12px;line-height:1.45}
-.foto-gagal{background:radial-gradient(600px 300px at 50% 30%,#9c4a55,transparent 70%),linear-gradient(150deg,#5d0d18,#7c303c)}
-.foto-gagal figcaption{position:absolute;left:0;right:0;bottom:0}
-.foto-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(600px 300px at 50% 30%,#9c4a55,transparent 70%),linear-gradient(150deg,#5d0d18,#7c303c);color:#f3d3a7}
-.foto-logo img{width:150px;height:150px;object-fit:contain}
-.foto-bedah{height:190px;border-radius:14px;overflow:hidden;margin:0 0 16px;position:relative}
-.foto-bedah figcaption{position:absolute;left:0;right:0;bottom:0;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));padding:22px 14px 9px}
-.foto-bedah.foto-logo{height:150px}
-.foto-gagal img{display:none}
-.tabel{width:100%;border-collapse:collapse;background:#fff;font-family:system-ui,sans-serif;font-size:13.5px}
-.tabel th{background:#5d0d18;color:#f3d3a7;text-align:left;padding:9px 10px}
-.tabel td{border-bottom:1px solid #e3c8c4;padding:8px 10px;vertical-align:top;line-height:1.45}
-.tabel tr:nth-child(even) td{background:#f9efec}
-.cuplikan{margin:12px 0 0;border-left:4px solid #d9a05b;background:#fdf3e0;border-radius:0 10px 10px 0;padding:10px 12px;font-size:14px;line-height:1.55}
-.cuplikan cite{display:block;margin-top:6px;font-family:system-ui,sans-serif;font-size:12px;font-style:normal;color:#7a6568}
-.nomor-halaman{position:absolute;right:34px;bottom:14px;font-family:system-ui,sans-serif;font-size:12px;color:#7a6568;z-index:2}
-.cover .nomor-halaman{color:#f3d3a7}
-@media(max-width:700px){.page{padding:20px 16px}.cover{padding:0;min-height:600px}.cover::before{width:6px}.cover-isi{min-height:600px;gap:16px;padding:38px 22px 92px 30px}.cover-kop img{width:44px;height:44px}.cover h1{font-size:40px}.cover-sub{font-size:17px}.cover-periode{padding:13px 15px}.cover-periode b{font-size:16.5px}.cover-ditujukan b{font-size:17px}.cover-keterangan-foto{left:30px;right:22px;bottom:40px;max-width:none;text-align:left}.cover-fallback{justify-content:center;padding:0 0 0 18%}.cover-fallback img{width:min(62vw,260px);opacity:.5}.grid2,.grid3{grid-template-columns:1fr}.foto-bedah{height:170px}h2{font-size:24px}.barrow{grid-template-columns:110px 1fr 34px;font-size:12.5px}.tabel{font-size:12px}.donut{width:190px;height:190px}}
-@media print{.cover{height:170mm;min-height:170mm}.cover-isi{min-height:170mm}}
-</style></head><body>
-<div class="petunjuk">Infografis ${esc(namaFormat(f))} seperti contoh. Di HP maupun komputer, ketuk tombol <strong>🖨️ Cetak / Simpan PDF</strong> di bawah, lalu pilih tujuan <strong>Simpan sebagai PDF</strong>, kertas A4 mendatar (landscape). Nama berkasnya ${esc(namaBerkasPdf)}.pdf.</div>
-<div class="tombol-cetak-wrap"><button type="button" class="tombol-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button><div class="petunjuk-cetak">Di HP: ketuk tombol ini, lalu pilih <strong>Simpan sebagai PDF</strong>.</div></div>
-<section class="page cover${fotoSampul&&fotoSampul.gambar?"":" cover-tanpa-foto"}">
+  const jamSaja=x=>{const m=String(waktuItem(x)||x.time||"").match(/(\d{1,2})[:.](\d{2})/);
+    return m?m[1].padStart(2,"0")+":"+m[2]:"—";};
+  const urutTerbaru=arr=>[...arr].sort((a,b)=>
+    (epochItemWib(waktuItem(b)||(tglLaporan+" "+(b.time||"00:00")))||0)-
+    (epochItemWib(waktuItem(a)||(tglLaporan+" "+(a.time||"00:00")))||0));
+
+  // --- Pengelompokan isu dari judul bahan terpilih (seperti Top Issue DMI) ---
+  const STOP=new Set("yang dan di ke dari untuk pada dengan ini itu adalah dalam akan telah juga atau sebagai oleh tidak ada para saat usai jelang terkait soal jadi bisa lebih tahun hari kota kabupaten provinsi indonesia berita".split(" "));
+  const tokenJudul=t=>[...new Set(String(t||"").toLowerCase().replace(/[^a-z0-9à-ÿ\s-]/g," ")
+    .split(/\s+/).filter(w=>w.length>2&&!STOP.has(w)))];
+  const klaster=[];
+  urutTerbaru(online).forEach(x=>{
+    const tok=tokenJudul(x.judul);
+    let cocok=null,skorTerbaik=0;
+    klaster.forEach(c=>{
+      const sama=tok.filter(w=>c.token.has(w)).length;
+      const skor=sama/Math.max(1,Math.min(tok.length,c.token.size));
+      const isuSama=x.isu&&x.isu!=="Berita Kemhan-TNI"&&x.isu===c.isu;
+      if((sama>=3&&skor>=0.4)||(isuSama&&sama>=2)){
+        if(skor>skorTerbaik){skorTerbaik=skor;cocok=c;}
+      }
+    });
+    if(cocok){cocok.items.push(x);tok.forEach(w=>cocok.token.add(w));}
+    else klaster.push({judul:x.judul||x.isu||"Berita Kemhan-TNI",isu:x.isu||"",items:[x],token:new Set(tok)});
+  });
+  const isuList=klaster.map(c=>{
+    const t=hitungTonalitas(c.items);
+    const media=[...new Set(c.items.map(x=>domainDari(x.url)||namaGrupBerita(x)).filter(Boolean))];
+    const hitungKata={};
+    c.items.forEach(x=>tokenJudul(x.judul).forEach(w=>{hitungKata[w]=(hitungKata[w]||0)+1;}));
+    const kataKunci=Object.entries(hitungKata).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([w])=>w);
+    return{judul:c.judul,items:c.items,n:c.items.length,media,
+      pos:t.Positif,net:t.Netral,neg:t.Negatif,tonTotal:t.total,kataKunci};
+  }).sort((a,b)=>b.n-a.n||b.media.length-a.media.length);
+  const totalArtikelIsu=isuList.reduce((s,x)=>s+x.n,0);
+  const persenDari=(n,d)=>d?persenInfo(n,d):"0,0";
+  const porsiPos=x=>x.tonTotal?x.pos/x.tonTotal*100:0;
+  const porsiNeg=x=>x.tonTotal?x.neg/x.tonTotal*100:0;
+  const isuMenonjol=isuList.length?[...isuList].sort((a,b)=>
+    (b.n*(0.3+porsiPos(b)/100))-(a.n*(0.3+porsiPos(a)/100)))[0]:null;
+  const isuRisiko=isuList.filter(x=>x.neg>0).sort((a,b)=>b.neg-a.neg||porsiNeg(b)-porsiNeg(a))[0]||null;
+  const menonjolManual=$("menonjol").value.trim();
+  const kepala=(judul,catatan)=>`<div class="kepala"><h2>${esc(judul)}</h2>
+    <div class="kepala-sub">MONITORING BERITA KEMHAN-TNI | PERIODE ${esc(periodeSingkat)}</div></div>
+    ${catatan?`<div class="catatan-kaki">${esc(catatan)}</div>`:""}`;
+  const kakiSumber=teks=>`<div class="sumber">${esc(teks)}</div>`;
+  const halaman=(judul,isi,catatan)=>`<section class="page">${kepala(judul)}${isi}${catatan?kakiSumber(catatan):""}</section>`;
+
+  // --- Sampul foto penuh seperti contoh DMI ---
+  const sampul=`<section class="page cover${fotoSampul&&fotoSampul.gambar?"":" cover-tanpa-foto"}">
   ${fotoSampul&&fotoSampul.gambar?`<img class="cover-foto" src="${esc(fotoSampul.gambar)}" alt="${esc(fotoSampul.judul||"Foto berita terpilih")}" onerror="this.closest('.cover').classList.add('cover-foto-gagal')">`:""}
   <div class="cover-fallback" aria-hidden="true">${logo?`<img src="${logo}" alt="">`:""}</div>
   <div class="cover-overlay"></div>
   <div class="cover-isi">
-    <div class="cover-kop">${logo?`<img src="${logo}" alt="Logo Kementerian Pertahanan">`:""}<div><b>Kementerian Pertahanan Republik Indonesia</b><small>BIRO INFOHAN SETJEN KEMHAN</small></div></div>
+    <div class="cover-kop">${logo?`<img src="${logo}" alt="Logo Kementerian Pertahanan">`:""}<span>BIRO INFOHAN SETJEN KEMHAN</span></div>
     <h1>LAPORAN<br>MONITORING BERITA<br>KEMHAN-TNI</h1>
     <div class="cover-sub">${f==="laporan3"?"Analisis Strategis Media Elektronik, Media Online, Media Sosial dan E-Paper":"Analisis Strategis Media Online dan Media Sosial"}</div>
-    <div class="cover-periode"><span>PERIODE PELAPORAN</span><b>${esc(periode)}</b><small>${esc(namaFormat(f))}</small></div>
+    <div class="cover-periode"><span>PERIODE PELAPORAN</span><b>${esc(periode)}</b></div>
     <div class="cover-ditujukan"><span>DITUJUKAN KEPADA:</span><b>Yth. Kepala Biro Infohan Setjen Kemhan</b></div>
   </div>
-  ${fotoSampul&&fotoSampul.gambar?`<p class="cover-keterangan-foto">${esc(keteranganFoto(fotoSampul))}</p>`:`<p class="cover-keterangan-foto">Kementerian Pertahanan Republik Indonesia</p>`}
-</section>
-<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Fokus Isu dan Cakupan Bahan</h2><div class="grid2">
-  <div class="card"><span class="tag">Fokus isu</span><p><b>${esc(fokus)}</b></p><p>Berita menonjol periode ini: ${esc(menonjol)}</p></div>
-  <div class="cakupan"><h3>Cakupan Bahan</h3>${fmtAngka(komp.online)} media online, ${fmtAngka(komp.elektronik)} media elektronik/televisi, ${fmtAngka(komp.epaper)} e-paper/cetak, dan ${fmtAngka(komp.sosial)} unggahan media sosial. Total ${fmtAngka(totalEntri)} bahan berita, tautan unik ${fmtAngka(tautanUnik)}.${adaDigivla?`<br>Termasuk ${ton.digivla} entri Digivla (Positif ${ton.Positif}, Netral ${ton.Netral}, Negatif ${ton.Negatif}).`:""}<br><small>Komposisi tautan bukan ukuran jangkauan audiens, sentimen, atau kinerja media.${adaDigivla?" "+catatanTonalitas:""}</small></div>
-</div><div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}.</div></section>
-<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Ringkasan Eksekutif:  ${esc(fokus)}</h2><div class="grid2">
-  ${dominan.slice(0,2).map(([isu,isi])=>kartuIsu(isu,isi)).join("")||kartuIsu("Berita Kemhan-TNI",onlineLinks)}
-  <div class="card risiko"><span class="tag">Tingkat risiko keseluruhan: ${esc(risiko.tingkat)}</span><p>${esc(risiko.alasan)}</p></div>
-  <div class="card"><span class="tag">Berita menonjol</span><p>${esc(menonjol)}</p><p>Agenda terpadat: ${k.amatir>=k.nasional?"media online amatir":"media online nasional"} (${Math.max(k.amatir,k.nasional)} entri), berbanding ${k.amatir>=k.nasional?"nasional":"amatir"} ${Math.min(k.amatir,k.nasional)} entri dan media sosial ${k.sosial} entri.</p></div>
-</div><div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}. Frekuensi menunjukkan kepadatan bahan, bukan dampak.</div></section>
-<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Lanskap Bahan Monitoring Media</h2><div class="grid2">
-  <div class="card"><h3>Cakupan dan metode</h3><p>Bahan berasal dari berita terpilih pada aplikasi Jaket-Berita periode ${esc(periode)}${adaDigivla?", termasuk bahan Digivla (Formal Media) yang masuk database":""}. Setiap catatan diberi satu kelompok isu utama; cara menghitung dipisah per kanal. Duplikat hanya bila judul, media, dan tautan sama. Hanya bahan dengan waktu terbit di dalam rentang laporan yang dihitung.</p></div>
-  <div class="card"><h3>Jumlah entri</h3><p>${totalEntri} entri: ${k.online} media online (${k.nasional} nasional dan ${k.amatir} amatir) dan ${k.sosial} media sosial. Seluruh ${tautanUnik} tautan tercatat unik.${adaDigivla?` Dari bahan itu, ${ton.digivla} entri berasal dari Digivla.`:""}</p></div>
-  <div class="card"><h3>Pemeriksaan yang dilakukan</h3><p>Hitungan dihitung dari daftar bahan terpilih saat infografis dibuat. Judul dikutip apa adanya dari pemberitaan media.</p></div>
-  <div class="card"><h3>Yang tidak ditunjukkan data</h3><p>Data tidak menunjukkan jumlah pembaca, tren dari waktu ke waktu, sentimen publik, dan kredibilitas media. Tonalitas Digivla adalah klasifikasi pemberitaan dari Digivla yang dikoreksi konteks judul/isi, bukan sentimen publik. Angka antarmedia disajikan teratribusi, tidak digabung atau dirata-rata.</p></div>
-</div><div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}.</div></section>
-<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Peta Isu Strategis</h2><div class="grid2">
-  <div class="card"><h3>Entri per kanal</h3>${bars}<p>Media online amatir menyumbang ${k.amatir} dari ${totalEntri} entri (${persenInfo(k.amatir,totalEntri)} persen), media online nasional ${k.nasional} entri (${persenInfo(k.nasional,totalEntri)} persen), dan media sosial ${k.sosial} entri (${persenInfo(k.sosial,totalEntri)} persen).</p></div>
-  <div class="card"><h3>Komposisi tema media online</h3><div class="donut" style="background:${donutBg}"><div class="tengah"><b>${k.online}</b><span>tautan online</span></div></div>${legenda}</div>
-</div><div class="card" style="margin-top:16px"><h3>Tonalitas Digivla</h3>${blokTonalitas}</div><p>Frekuensi ini menunjukkan kepadatan bahan, bukan dampak, jangkauan, atau sentimen.</p><div class="sumber">Sumber: hitungan dari ${esc(sumberBahan)}, ${esc(periode)}. Persentase kanal dari n = ${totalEntri} entri; persentase tema dari n = ${k.online} tautan online; persentase tonalitas dihitung dari bahan yang memiliki data tonalitas.</div></section>
-<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Berita Menonjol</h2><div class="grid3">
-  ${sinyal("Sinyal kuat",tema.slice(0,1))}${sinyal("Sinyal sedang",tema.slice(1,3))}${sinyal("Sinyal tersebar",tema.slice(3,6))}
-</div><div class="card" style="margin-top:16px"><h3>Keterkaitan</h3><p>Isu terpadat periode ini adalah ${esc(fokus)}. Berita menonjol yang terpantau: ${esc(menonjol)}. Sinyal dinilai dari kepadatan dan substansi bahan, bukan dari sentimen publik.</p></div>
-<div class="sumber">Sumber: hitungan dan substansi ${esc(sumberBahan)}, ${esc(periode)}.</div></section>
-${halamanMedsos}
-${halamanReputasi}
-${bedahPages.join("")}
-${halamanKronologi}
-${halamanMatriks}
-${halamanElektronik}
-${halamanEpaper}
-<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Kesimpulan</h2><div class="grid2">
-  <div class="card"><h3>Sintesis uraian</h3><p>${esc($("analisa").value.trim()||uraianOtomatis(f))}</p></div>
-  <div class="card"><h3>Batasan data</h3><p>Uraian bersandar pada bahan terpilih periode ${esc(periode)}: ${totalEntri} entri dan ${tautanUnik} tautan unik. Frekuensi menunjukkan kepadatan bahan, bukan dampak atau sentimen.</p></div>
-  <div class="card"><h3>Isu yang terpantau</h3>${tema.slice(0,4).map(([isu,isi])=>`<p><b>${esc(isu)}</b> — ${isi.length} tautan online.</p>`).join("")||"<p>Belum ada bahan terpilih.</p>"}</div>
-  <div class="card risiko"><span class="tag">Risiko: ${esc(risiko.tingkat)} · Pesan kunci</span><p>${esc(menonjol)}</p></div>
-</div><div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}. Laporan ini disusun untuk Karo Infohan Biro Infohan Setjen Kemhan.</div></section>
-<section class="page"><div class="kop">LAPORAN MONITORING KEMHAN-TNI</div><h2>Lampiran A: Media Online Nasional · B: Media Online Lainnya · C: Media Sosial${f==="laporan3"?" · D: Media Elektronik · E: E-Paper":""}</h2>
-<p>${tautanUnik} tautan unik. Tautan tampil singkat; klik mengarah ke tautan lengkap.</p>
-${lampiranKelompok}${lampiranSosial}${lampiranDE}
-<div class="sumber">Sumber: ${esc(sumberBahan)}, ${esc(periode)}. Jumlah tautan di lampiran sama dengan jumlah tautan unik setelah deduplikasi.</div></section>
+  ${fotoSampul&&fotoSampul.gambar?`<p class="cover-keterangan-foto">${esc(keteranganFoto(fotoSampul))}</p>`:""}
+  </section>`;
+
+  // --- Ringkasan Eksekutif 01/02/03 ---
+  const tigaTeratas=isuList.slice(0,3);
+  const jumlahTiga=tigaTeratas.reduce((s,x)=>s+x.n,0);
+  const narasiDominan=isuList.length
+    ?`Narasi pemberitaan didominasi isu ${tigaTeratas.map(x=>`"${potong(x.judul,110)}"`).join(", ")}. Tiga isu teratas menghimpun ${fmtAngka(jumlahTiga)} dari ${fmtAngka(totalArtikelIsu)} artikel isu (${persenDari(jumlahTiga,totalArtikelIsu)}%). Secara keseluruhan tercatat ${fmtAngka(komp.total)} bahan berita${ton.total?` dengan tonalitas cenderung ${ton.Positif>=ton.Netral&&ton.Positif>=ton.Negatif?"positif":ton.Negatif>ton.Netral?"negatif":"netral"}: ${persenDari(ton.Positif,ton.total)}% positif, ${persenDari(ton.Netral,ton.total)}% netral, dan ${persenDari(ton.Negatif,ton.total)}% negatif`:"; tonalitas belum tercatat pada bahan periode ini"}.`
+    :`Belum ada bahan berita online terpilih pada periode ${periode}, sehingga narasi dominan belum dapat disusun.`;
+  const narasiMenonjol=isuMenonjol
+    ?`Isu "${potong(isuMenonjol.judul,110)}" menonjol dengan ${fmtAngka(isuMenonjol.n)} artikel dari ${fmtAngka(isuMenonjol.media.length)} media${isuMenonjol.tonTotal?` dan porsi positif ${persenDari(isuMenonjol.pos,isuMenonjol.tonTotal)}%`:""}. Diberitakan antara lain oleh ${isuMenonjol.media.slice(0,3).join(", ")||"-"}. Momentum ini dapat diperkuat sebagai narasi kapabilitas dan kerja sama strategis.${menonjolManual?` Berita menonjol yang dipilih petugas: "${potong(menonjolManual,110)}".`:""}`
+    :"Belum ada isu menonjol dari bahan terpilih pada periode ini.";
+  const narasiRisiko=(isuRisiko
+    ?`Risiko: isu "${potong(isuRisiko.judul,110)}" memuat ${fmtAngka(isuRisiko.neg)} artikel negatif (${persenDari(isuRisiko.neg,isuRisiko.tonTotal)}%) dan perlu dipantau. `
+    :"Risiko: belum tercatat isu bernuansa negatif pada bahan periode ini. ")
+    +(isuMenonjol?`Peluang: isu "${potong(isuMenonjol.judul,90)}" diberitakan ${fmtAngka(isuMenonjol.n)} artikel dan dapat diisi pesan resmi KEMHAN-TNI.`:"Peluang: belum ada isu positif menonjol pada periode ini.");
+  const barisEksekutif=(no,judul,isi,chip)=>`<div class="exec-row"><div class="exec-no">${no}</div>
+    <div><h3>${esc(judul)}</h3>${chip||""}<p>${esc(isi)}</p></div></div>`;
+  const chipsIsu=tigaTeratas.length?`<div class="chip-row">${tigaTeratas.map(x=>
+    `<span class="chip-isu">${esc(potong(x.judul,52))}</span>`).join("")}</div>`:"";
+  const ringkasan=halaman("Ringkasan Eksekutif",
+    barisEksekutif("01","Narasi Dominan",narasiDominan,chipsIsu)+
+    barisEksekutif("02","Berita Menonjol & Kerja Sama Strategis",narasiMenonjol)+
+    barisEksekutif("03","Identifikasi Risiko & Peluang Komunikasi",narasiRisiko));
+
+  // --- Lanskap Bahan Monitoring Media ---
+  const kanalData=[
+    ["Online",komp.online,"#004d3a","🌐"],
+    ["Elektronik/TV",komp.elektronik,"#f2a007","📺"],
+    ["Media Sosial",komp.sosial,"#c81e1e","💬"],
+    ["E-Paper/Cetak",komp.epaper,"#5b6b7a","📰"]];
+  let accDonat=0;
+  const segDonat=kanalData.filter(([,n])=>n>0).map(([label,n,warna])=>{
+    const p=komp.total?n/komp.total*100:0;const dari=accDonat;accDonat+=p;
+    return{label,n,warna,p,dari,ke:accDonat};});
+  const donatBg=segDonat.length?`conic-gradient(${segDonat.map(s=>`${s.warna} ${s.dari.toFixed(1)}% ${s.ke.toFixed(1)}%`).join(",")})`:"#e5e0d5";
+  const lanskap=halaman("Lanskap Bahan Monitoring Media",`<div class="lanskap-grid">
+    <div>
+      <div class="stat-besar"><span>TOTAL ITEM MONITORING</span><div><b>${fmtAngka(komp.total)}</b><small>Bahan Berita</small></div></div>
+      <div class="stat-url"><b>${fmtAngka(tautanUnik)}</b><span>Total URL unik</span></div>
+      <h4 class="label-kecil">DISTRIBUSI SUMBER UTAMA</h4>
+      <div class="kanal-grid">${kanalData.map(([label,n,warna,ikon])=>
+        `<div class="kanal-card"><i style="background:${warna}">${ikon}</i><div><span>${esc(label)}</span><b>${fmtAngka(n)}</b></div></div>`).join("")}</div>
+    </div>
+    <div class="card donat-card"><h4 class="label-kecil tengah">KOMPOSISI JENIS MEDIA</h4>
+      <div class="donat" style="background:${donatBg}"><div class="donat-tengah"><b>${fmtAngka(komp.total)}</b><span>item</span></div></div>
+      <div class="legenda">${kanalData.map(([label,n,warna])=>
+        `<span><i style="background:${warna}"></i>${esc(label)} ${persenDari(n,komp.total)}%</span>`).join("")}</div>
+      ${komp.total?"":`<p class="kosong">Belum ada bahan pada periode ini.</p>`}
+    </div></div>`,
+    `Sumber: bahan monitoring terpilih sesuai tanggal dan jam laporan (${periode}). Menampilkan ${fmtAngka(online.length)} media online, ${fmtAngka(sosialSemua.length)} media sosial, ${fmtAngka(tvDalam.length)} elektronik/TV, dan ${fmtAngka(epaperDalam.length)} e-paper/cetak.`);
+
+  // --- Peta Isu Strategis ---
+  const maksIsu=Math.max(1,...isuList.slice(0,8).map(x=>x.n));
+  const barIsu=isuList.slice(0,8).map((x,i)=>{
+    const warnaBar=isuRisiko&&x===isuRisiko?"#c81e1e":i<2?"#004d3a":"#64748b";
+    return `<div class="isu-row"><span>${esc(potong(x.judul,72))}</span>
+      <div class="isu-track"><div class="isu-fill" style="width:${Math.round(x.n/maksIsu*100)}%;background:${warnaBar}"></div></div>
+      <b>${fmtAngka(x.n)}</b></div>`;}).join("");
+  const duaTeratas=isuList.slice(0,2).reduce((s,x)=>s+x.n,0);
+  const peta=halaman("Peta Isu Strategis",`<div class="peta-grid">
+    <div class="card"><h4 class="label-kecil">Distribusi Berita Berdasarkan Tema</h4>
+      ${barIsu||`<p class="kosong">Belum ada bahan media online terpilih pada periode ini.</p>`}</div>
+    <div class="panel-hijau"><h4>DOMINANSI ISU UTAMA</h4>
+      <div class="dominansi-angka">${fmtAngka(duaTeratas)} / ${fmtAngka(totalArtikelIsu)}</div>
+      <p>Artikel dua isu teratas dari total artikel isu</p>
+      <ul>
+        <li>Dua isu teratas menghimpun ${persenDari(duaTeratas,totalArtikelIsu)}% dari ${fmtAngka(totalArtikelIsu)} artikel.</li>
+        ${isuList[0]?`<li>Isu terbesar: "${esc(potong(isuList[0].judul,80))}" (${fmtAngka(isuList[0].n)} artikel).</li>`:""}
+        ${isuRisiko?`<li>Isu berisiko: "${esc(potong(isuRisiko.judul,80))}" dengan porsi negatif ${persenDari(isuRisiko.neg,isuRisiko.tonTotal)}%.</li>`:"<li>Belum tercatat isu berisiko bernuansa negatif.</li>"}
+        <li>${Math.min(8,isuList.length)} isu ditampilkan.</li>
+      </ul></div></div>`,
+    "Isu dibentuk dari judul bahan media online terpilih dalam rentang tanggal dan jam laporan.");
+
+  // --- Berita Menonjol ---
+  const beritaMenonjol=halaman("Berita Menonjol",isuMenonjol?`<div class="menonjol-grid">
+    <div>
+      <div class="card menonjol-card"><span class="tag-merah">ISU MENONJOL</span>
+        <h3>${esc(isuMenonjol.judul)}</h3>
+        <p>Isu "${esc(potong(isuMenonjol.judul,110))}" diberitakan ${fmtAngka(isuMenonjol.n)} artikel dari ${fmtAngka(isuMenonjol.media.length)} media${isuMenonjol.tonTotal?` dengan ${persenDari(isuMenonjol.pos,isuMenonjol.tonTotal)}% positif dan ${persenDari(isuMenonjol.neg,isuMenonjol.tonTotal)}% negatif`:""}.${isuMenonjol.kataKunci.length?` Kata kunci: ${esc(isuMenonjol.kataKunci.join(", "))}.`:""}</p></div>
+      <div class="card sumber-card"><h4 class="label-kecil">VERIFIKASI SUMBER TERPILIH</h4>
+        <div class="chip-row">${isuMenonjol.media.slice(0,8).map(m=>`<span class="chip-sumber">${esc(m)}</span>`).join("")||"—"}</div></div>
+    </div>
+    <div>
+      <div class="stat-dua">
+        <div class="stat-hijau"><b>${fmtAngka(isuMenonjol.n)}</b><span>Artikel pemberitaan</span></div>
+        <div class="stat-hijau"><b>${fmtAngka(isuMenonjol.media.length)}</b><span>Media pemberita</span></div>
+      </div>
+      <div class="card protokol"><h4>Protokol Komunikasi Risiko</h4><ul>
+        <li>Verifikasi fakta dan angka sebelum dikutip juru bicara.</li>
+        <li>Satu pesan kunci yang konsisten lintas KEMHAN-TNI.</li>
+        <li>Amplifikasi capaian melalui kanal resmi dan media mitra.</li>
+        <li>Pantau respons publik di media sosial 24 jam setelah publikasi.</li>
+      </ul></div>
+    </div></div>`
+    :`<div class="card"><p class="kosong">Belum ada berita menonjol dari bahan terpilih pada periode ini.</p></div>`);
+
+  // --- Analisis Tren Media Sosial (Laporan 1) ---
+  const platformData=hitungPlatform();
+  const warnaPlatform={TikTok:"#0e7c86",Instagram:"#c2187a",X:"#111827",Facebook:"#1877f2",YouTube:"#c81e1e",Threads:"#374151"};
+  let accPlat=0;
+  const segPlat=platformData.map(([pl,n])=>{
+    const p=k.sosial?n/k.sosial*100:0;const dari=accPlat;accPlat+=p;
+    return{pl,n,p,dari,ke:accPlat,warna:warnaPlatform[pl]||"#64748b"};});
+  const donatPlat=segPlat.length?`conic-gradient(${segPlat.map(s=>`${s.warna} ${s.dari.toFixed(1)}% ${s.ke.toFixed(1)}%`).join(",")})`:"#e5e0d5";
+  const halamanMedsos=halaman("Analisis Tren dan Implikasi Media Sosial",`<div class="medsos-grid">
+    <div class="card donat-card"><h4 class="label-kecil tengah">SEBARAN PLATFORM<br><span>${esc(periodeSingkat)}</span></h4>
+      <div class="donat" style="background:${donatPlat}"><div class="donat-tengah"><b>${fmtAngka(k.sosial)}</b><span>unggahan</span></div></div>
+      <div class="legenda">${segPlat.map(s=>`<span><i style="background:${s.warna}"></i>${esc(s.pl)}</span>`).join("")||"Belum ada bahan media sosial"}</div></div>
+    <div class="platform-grid">${platformData.length?platformData.map(([pl,n])=>
+      `<div class="platform-card"><span>${esc(pl)}</span><b>${fmtAngka(n)}</b><small>${persenDari(n,k.sosial)}% dari total</small></div>`).join("")
+      :`<div class="card"><p class="kosong">Belum ada unggahan media sosial terpilih pada periode ini.</p></div>`}</div>
+    <div>
+      <div class="card implikasi"><h4>IMPLIKASI &amp; RISIKO NARASI</h4>
+        <p>${platformData.length?`Tercatat ${fmtAngka(k.sosial)} unggahan pada periode ini; platform terbesar ${esc(platformData[0][0])} (${persenDari(platformData[0][1],k.sosial)}%)${platformData[1]?`, diikuti ${esc(platformData[1][0])} (${persenDari(platformData[1][1],k.sosial)}%)`:""}. Narasi di platform dominan cepat membentuk persepsi publik dan berisiko diamplifikasi akun tidak autentik.`:"Belum ada bahan media sosial untuk dianalisis pada periode ini."}</p></div>
+      <div class="card strategi"><h4>STRATEGI RESPON MEDSOS</h4><ul>
+        <li>Konten klarifikasi singkat dan visual${platformData.length?` di ${esc(platformData.slice(0,2).map(x=>x[0]).join(" dan "))}`:" di platform dominan"}.</li>
+        <li>Libatkan akun resmi satuan untuk amplifikasi pesan positif.</li>
+        <li>Periksa indikasi akun bot sebelum merespons percakapan negatif.</li>
+      </ul></div>
+    </div></div>`);
+
+  // --- Isu Strategis 1-3 (Laporan 2/3) ---
+  const halamanIsuStrategis=[0,1,2].map(i=>{
+    const x=isuList[i];
+    if(!x)return halaman(`Isu Strategis ${i+1}`,
+      `<div class="card"><p class="kosong">Belum ada isu strategis ${i+1} dari bahan terpilih pada periode ini.</p></div>`);
+    const framing=x.tonTotal
+      ?`Framing cenderung ${porsiPos(x)>=porsiNeg(x)?"positif":"negatif"}: ${persenDari(x.pos,x.tonTotal)}% positif, ${persenDari(x.neg,x.tonTotal)}% negatif.`
+      :"Tonalitas isu ini belum tercatat pada bahan periode ini.";
+    return halaman(`Isu Strategis ${i+1}: ${potong(x.judul,76)}`,`<div class="isu-strategis-grid">
+      <div>
+        <div class="stat-hijau besar"><b>${fmtAngka(x.n)}</b><span>ARTIKEL PEMBERITAAN</span></div>
+        <div class="card sentimen-isu">
+          <div><span>Media pemberita</span><b>${fmtAngka(x.media.length)}</b></div>
+          <div><span>Positif</span><b class="hijau">${x.tonTotal?persenDari(x.pos,x.tonTotal)+"%":"—"}</b></div>
+          <div><span>Negatif</span><b class="merah">${x.tonTotal?persenDari(x.neg,x.tonTotal)+"%":"—"}</b></div>
+        </div>
+      </div>
+      <div>
+        <div class="card"><h4 class="label-kecil">Dinamika Framing Media</h4>
+          <p>Isu ini diberitakan ${fmtAngka(x.n)} artikel oleh ${fmtAngka(x.media.length)} media, terutama ${esc(x.media.slice(0,3).join(", ")||"-")}. ${esc(framing)}${x.kataKunci.length?` Kata kunci: ${esc(x.kataKunci.join(", "))}.`:""}</p></div>
+        <h4 class="label-kecil pesan-label">Pesan Strategis &amp; Implikasi</h4>
+        <div class="pesan-grid">
+          <div class="pesan-card"><h5>PESAN UTAMA</h5><p>Tegaskan komitmen KEMHAN-TNI terkait isu ini dengan data resmi.</p></div>
+          <div class="pesan-card"><h5>JANGKAUAN</h5><p>${fmtAngka(x.n)} artikel dari ${fmtAngka(x.media.length)} media.</p></div>
+          <div class="pesan-card"><h5>SENTIMEN</h5><p>${x.tonTotal?`${persenDari(x.pos,x.tonTotal)}% positif, ${persenDari(x.neg,x.tonTotal)}% negatif.`:"Belum tercatat."}</p></div>
+          <div class="pesan-card"><h5>IMPLIKASI</h5><p>${porsiNeg(x)>porsiPos(x)?"Isu berisiko; tanggapi dengan fakta dan proses yang transparan.":"Isu positif; respons cepat memperbesar dampak positif."}</p></div>
+        </div>
+      </div></div>
+      <div class="rekomendasi"><b>REKOMENDASI</b><span>${porsiNeg(x)>porsiPos(x)
+        ?"Siapkan klarifikasi berbasis fakta, satu pesan kunci lintas satuan, dan pemantauan lanjutan."
+        :"Amplifikasi capaian melalui kanal resmi, media mitra, dan akun satuan."}</span></div>`);
+  });
+
+  // --- Isu Lainnya & Dinamika Reputasi (Laporan 2/3) ---
+  const kelompokReputasi=[
+    ["Kapabilitas & Modernisasi","#004d3a",/alutsista|s-?400|f-?35|industri pertahanan|kerja sama|yonif|modernisasi|kapabilitas|rudal|pesawat tempur/i],
+    ["Kebijakan & Strategi","#64748b",/kemhan|menhan|wamenhan|panglima|mabes|asrenum|anggaran|kebijakan|strategi|palestina|nataru|pengamanan|angkutan/i],
+    ["Reputasi & Disiplin","#c81e1e",/disiplin|oknum|korupsi|makar|narkotika|perkara|pelanggaran|penganiayaan|tabrak|sidang/i]];
+  const reputasiIsi=kelompokReputasi.map(([nama,warna,rx])=>{
+    const isi=isuList.filter(x=>rx.test(x.judul+" "+x.items.map(y=>y.judul||"").join(" ")));
+    return{nama,warna,isi};});
+  const halamanReputasi=halaman("Isu Lainnya & Dinamika Reputasi",`<div class="reputasi-grid">
+    ${reputasiIsi.map(g=>`<div class="card reputasi-card"><h4 style="background:${g.warna}">${esc(g.nama.toUpperCase())}</h4>
+      ${g.isi.length?g.isi.slice(0,4).map(x=>`<div class="reputasi-item"><b>${esc(potong(x.judul,86))}</b><span>${fmtAngka(x.n)} artikel</span></div>`).join("")
+        :`<p class="kosong">Tidak ada isu pada kelompok ini.</p>`}</div>`).join("")}
+    </div><div class="reputasi-bawah">
+      <div class="card implikasi-hijau"><h4>IMPLIKASI STRATEGIS</h4><p>Isu kapabilitas dan kebijakan menjadi ruang penguatan narasi positif dan kepercayaan publik.</p></div>
+      <div class="card implikasi-merah"><h4>RISIKO KOMUNIKASI</h4><p>${reputasiIsi[2].isi.length?`${fmtAngka(reputasiIsi[2].isi.length)} isu reputasi/disiplin perlu dipantau; tanggapi dengan fakta dan proses hukum yang transparan.`:"Belum tercatat isu reputasi/disiplin pada periode ini."}</p></div>
+    </div>`);
+
+  // --- Timeline + Analisis Elektronik (Laporan 3) ---
+  const slotTv=[["PAGI","04.00-10.59",4,11],["SIANG","11.00-14.59",11,15],
+    ["SORE","15.00-17.59",15,18],["MALAM","18.00-03.59",18,28]];
+  const jamTv=x=>{const m=String(waktuItem(x)||x.time||"").match(/(\d{1,2})[:.](\d{2})/);
+    return m?+m[1]+(+m[2])/60:NaN;};
+  const tvUrut=[...S.tv].sort((a,b)=>(jamTv(a)||0)-(jamTv(b)||0));
+  const stasiunTv=[...new Set(S.tv.map(x=>x.station).filter(Boolean))];
+  const running=S.tv.filter(x=>x.kind==="running");
+  const slotTerisi=slotTv.map(([nama,rentang,a,b])=>({nama,rentang,
+    items:tvUrut.filter(x=>{const j=jamTv(x);const jj=j<4?j+24:j;return jj>=a&&jj<b;})}));
+  const slotTersibuk=[...slotTerisi].sort((a,b)=>b.items.length-a.items.length)[0];
+  const stasiunTeraktif=(()=>{const h={};S.tv.forEach(x=>{if(x.station)h[x.station]=(h[x.station]||0)+1;});
+    return Object.entries(h).sort((a,b)=>b[1]-a[1])[0];})();
+  const halamanTimeline=halaman("Timeline Publikasi Media Elektronik",`<div class="timeline-grid">
+    <div class="card timeline-card">${S.tv.length?slotTerisi.map(s=>`<div class="slot-row">
+      <div class="slot-nama"><b>${s.nama}</b><span>${s.rentang}</span></div>
+      <div>${s.items.slice(0,4).map(x=>`<p><b>${esc(jamSaja(x))}</b> ${esc(x.station||"TV")} : ${esc(potong(x.title||"",86))}</p>`).join("")
+        ||`<p class="kosong">Belum ada tayangan pada slot ini.</p>`}</div></div>`).join("")
+      :`<p class="kosong">Belum ada bahan media elektronik terpilih pada periode ini.</p>`}</div>
+    <div>
+      <div class="card"><h4 class="label-kecil merah">HIGHLIGHT NARASI</h4>
+        <p>${S.tv.length?`Tercatat ${fmtAngka(S.tv.length)} item berita elektronik dari ${fmtAngka(stasiunTv.length)} stasiun. Slot tersibuk ${esc((slotTersibuk?slotTersibuk.nama:"-").toLowerCase())} (${fmtAngka(slotTersibuk?slotTersibuk.items.length:0)} item).${stasiunTeraktif?` Stasiun teraktif ${esc(stasiunTeraktif[0])} (${fmtAngka(stasiunTeraktif[1])} item).`:""}`
+          :"Belum ada bahan media elektronik pada periode ini."}</p></div>
+      <div class="panel-gelap"><h4>RUNNING TEXT HIGHLIGHTS</h4>
+        ${running.length?running.slice(0,4).map(x=>`<p>• ${esc(x.station||"TV")}: ${esc(potong(x.title||"",92))}</p>`).join("")
+          :`<p>Belum ada running text terpilih pada periode ini.</p>`}</div>
+    </div></div>`);
+  const temaTv=[
+    ["Pertahanan Indonesia",/pertahanan|kemhan|menhan|panglima|alutsista|apel gelar|makar/i],
+    ["Peran TNI di Papua",/papua|wamena|habema|satgas/i],
+    ["Piket Harian",/korupsi|oknum|sidang|tabrak|perkara/i],
+    ["Alutsista TNI",/alutsista|rudal|senjata|pesawat|kapal|karya bakti/i]];
+  const tonTv=hitungTonalitas(S.tv.map(x=>({judul:x.title,media:x.station,url:x.url,tonalitas:x.tonalitas,catatan:x.catatan})));
+  const halamanAnalisisTv=halaman("Analisis Isi Utama Media Elektronik",`<div class="elektronik-grid">
+    <div class="tema-tv-grid">${temaTv.map(([nama,rx])=>{
+      const isi=S.tv.filter(x=>rx.test(x.title||""));
+      return `<div class="card tema-tv"><div class="tema-tv-kepala"><h4>${esc(nama.toUpperCase())}</h4><span>${fmtAngka(isi.length)} item</span></div>
+        ${isi.length?isi.slice(0,3).map(x=>`<p>• ${esc(potong(x.title||"",86))}</p>`).join("")
+          :`<p class="kosong">Belum ada bahan pada tema ini.</p>`}</div>`;}).join("")}</div>
+    <div>
+      <div class="card"><h4 class="label-kecil">SENTIMEN UTAMA</h4>
+        ${tonTv.total?`<div class="sentimen-bar"><i style="width:${tonTv.Positif/tonTv.total*100}%;background:#004d3a"></i><i style="width:${tonTv.Netral/tonTv.total*100}%;background:#94a3b8"></i><i style="width:${tonTv.Negatif/tonTv.total*100}%;background:#c81e1e"></i></div>
+        <p>Sentimen pemberitaan elektronik: ${fmtAngka(tonTv.Positif)} positif, ${fmtAngka(tonTv.Netral)} netral, dan ${fmtAngka(tonTv.Negatif)} negatif dari ${fmtAngka(tonTv.total)} item.</p>`
+        :`<p>Sentimen media elektronik belum tercatat pada bahan periode ini (${fmtAngka(S.tv.length)} item).</p>`}</div>
+      <div class="panel-hijau implikasi-tv"><h4>IMPLIKASI STRATEGIS</h4>
+        <p>${S.tv.length?`Tema yang paling sering tampil di layar kaca perlu disiapkan juru bicara untuk liputan lanjutan, terutama tayangan bernuansa negatif.`:"Belum ada bahan media elektronik untuk dianalisis pada periode ini."}</p></div>
+    </div></div>`);
+
+  // --- Analisis Media Cetak dan E-Paper (Laporan 3) ---
+  const epaperUrut=urutTerbaru(S.epaper);
+  const halamanEpaper=halaman("Analisis Media Cetak dan E-Paper",`<div class="epaper-grid">
+    <div class="card epaper-card">
+      <div class="epaper-angka"><b>${fmtAngka(S.epaper.length)}</b><span>Pemberitaan cetak / e-paper</span></div>
+      <h4 class="label-kecil">HEADLINE UTAMA</h4>
+      ${epaperUrut.length?epaperUrut.slice(0,5).map(x=>`<div class="headline-item">
+        <b>${esc(x.title||x.judul||"")}</b><span>${esc(x.media||"E-Paper")}</span></div>`).join("")
+        :`<p class="kosong">Belum ada bahan e-paper/cetak terpilih pada periode ini.</p>`}
+    </div>
+    <div>
+      <div class="card"><h4 class="label-kecil merah">CATATAN MEDIA CETAK</h4>
+        <p>${epaperUrut.length?`Tercatat ${fmtAngka(S.epaper.length)} pemberitaan cetak/e-paper pada periode ini; judul utama "${esc(potong(epaperUrut[0].title||epaperUrut[0].judul||"",90))}" (${esc(epaperUrut[0].media||"E-Paper")}).`
+          :"Belum ada bahan e-paper/cetak pada periode ini."}</p></div>
+      <div class="panel-hijau nilai-epaper"><h4>NILAI STRATEGIS</h4><ul>
+        <li>Media cetak menjadi rujukan pengambil kebijakan dan arsip resmi.</li>
+        <li>Liputan mendalam memperkuat kredibilitas pesan institusi.</li>
+        <li>Kliping e-paper mendukung evaluasi kinerja kehumasan.</li>
+      </ul></div>
+    </div></div>`);
+
+  // --- Matriks Sentimen dan Risiko (Laporan 2/3) ---
+  const maksMedia=Math.max(1,...isuList.map(x=>x.media.length));
+  const titikMatriks=isuList.slice(0,7).map((x,i)=>{
+    const urgensi=Math.min(96,Math.max(6,Math.round(18+porsiNeg(x)*0.62+Math.min(x.n,20))));
+    const dampak=Math.min(96,Math.max(8,Math.round(22+(x.n/maksIsu)*48+(x.media.length/maksMedia)*26)));
+    const kuadran=urgensi>=50&&dampak>=50?"KRISIS / STRATEGIS":dampak>=50?"STRATEGIS":urgensi>=50?"TAKTIS / PELUANG":"RUTIN";
+    return{x,i,urgensi,dampak,kuadran};});
+  const halamanMatriks=halaman("Matriks Sentimen dan Risiko Komunikasi",`<div class="matriks-grid">
+    <div class="matriks-plot">
+      <span class="kuadran q1">STRATEGIS</span><span class="kuadran q2">KRISIS / STRATEGIS</span>
+      <span class="kuadran q3">RUTIN</span><span class="kuadran q4">TAKTIS / PELUANG</span>
+      <span class="sumbu-y">DAMPAK</span><span class="sumbu-x">URGENSI →</span>
+      ${titikMatriks.map(t=>`<span class="titik" style="left:${t.urgensi}%;bottom:${t.dampak}%">${t.i+1}</span>`).join("")}
+      ${titikMatriks.length?"":`<p class="kosong tengah-plot">Belum ada isu dari bahan terpilih pada periode ini.</p>`}
+    </div>
+    <div class="matriks-list">${titikMatriks.map(t=>`<div class="matriks-item">
+      <span class="matriks-no">${t.i+1}</span><div><b>${esc(potong(t.x.judul,88))}</b>
+      <div><span class="badge-strategis">${esc(t.kuadran)}</span><small>Urgensi ${t.urgensi} · Dampak ${t.dampak}</small></div></div></div>`).join("")
+      ||`<div class="card"><p class="kosong">Belum ada isu untuk dipetakan.</p></div>`}</div>
+    </div>`,
+    "Urgensi = porsi negatif dan volume isu; Dampak = volume artikel dan jangkauan media (skor 0-100 dari bahan terpilih). Garis 50 membagi kuadran.");
+
+  // --- Kesimpulan (Laporan 2/3) ---
+  const halamanKesimpulan=halaman("Kesimpulan",`
+    <p class="kesimpulan-utama">Pemberitaan KEMHAN-TNI periode ini ${ton.total?`cenderung ${ton.Positif>=ton.Netral&&ton.Positif>=ton.Negatif?"positif":ton.Negatif>ton.Netral?"negatif":"netral"}`:"tercatat"} dengan ${fmtAngka(komp.total)} bahan berita${isuList[0]?`; isu "${esc(potong(isuList[0].judul,90))}" paling dominan`:""}.</p>
+    <div class="kesimpulan-grid">
+      <div class="card kesimpulan-card hijau-atas"><h4>PELUANG STRATEGIS</h4>
+        <p>${isuMenonjol?`Capaian "${esc(potong(isuMenonjol.judul,90))}" dan kerja sama strategis dapat dijadikan narasi utama kapabilitas pertahanan.`:"Belum ada peluang strategis dari bahan periode ini."}</p></div>
+      <div class="card kesimpulan-card merah-atas"><h4>RISIKO REPUTASI</h4>
+        <p>${isuRisiko?`Isu "${esc(potong(isuRisiko.judul,90))}" (${persenDari(isuRisiko.neg,isuRisiko.tonTotal)}% negatif) berpotensi menggerus kepercayaan publik bila tidak dikelola.`:"Belum tercatat risiko reputasi bernuansa negatif pada periode ini."}</p></div>
+      <div class="card kesimpulan-card abu-atas"><h4>PILAR KOMUNIKASI</h4>
+        <p>Transparansi data, kecepatan respons, dan konsistensi pesan lintas satuan.</p></div>
+    </div>
+    <div class="prinsip">PRINSIP: &nbsp; Cepat, akurat, satu suara.</div>`);
+
+  // --- Lampiran A/B/C (+D/E) tabel seperti contoh DMI ---
+  let nomorLampiran=0;
+  const halamanLampiran=(label,items,kolomMedia,catatan)=>{
+    const perHalaman=10;
+    const jumlahHalaman=Math.max(1,Math.ceil(items.length/perHalaman));
+    const pages=[];
+    for(let p=0;p<jumlahHalaman;p++){
+      const potongan=items.slice(p*perHalaman,(p+1)*perHalaman);
+      const baris=potongan.map(x=>{
+        nomorLampiran++;
+        const judul=x.judul||x.title||"—";
+        const media=kolomMedia(x);
+        const url=String(x.url||"");
+        const urlTampil=url.replace(/^https?:\/\//,"");
+        return `<tr><td class="no">${fmtAngka(nomorLampiran)}</td>
+          <td class="judul-lamp">${esc(potong(judul,96))}</td>
+          <td>${esc(potong(media,30))}</td>
+          <td class="tgl-lamp">${esc(tanggalTabel(x))}</td>
+          <td class="url-lamp">${url?`<a href="${esc(url)}">${esc(potong(urlTampil,46))}</a>`:"—"}</td></tr>`;
+      }).join("");
+      pages.push(halaman(`${label} (${p+1}/${jumlahHalaman})`,
+        `<table class="tabel-lampiran"><thead><tr><th>No</th><th>Judul</th>
+          <th>${label.includes("Media Sosial")?"Akun":"Media"}</th><th>Tanggal</th><th>URL</th></tr></thead>
+          <tbody>${baris||`<tr><td colspan="5" class="kosong">Belum ada bahan pada lampiran ini dalam rentang tanggal dan jam laporan.</td></tr>`}</tbody></table>`,
+        catatan));
+    }
+    return pages;
+  };
+  const lampiranA=halamanLampiran("Lampiran A: Media Online Nasional",
+    urutTerbaru(online.filter(x=>x.kategori==="nasional")),
+    x=>domainDari(x.url)||namaGrupBerita(x),"Media online tier 1-2.");
+  const lampiranB=halamanLampiran("Lampiran B: Media Online Lainnya",
+    urutTerbaru(online.filter(x=>x.kategori==="amatir")),
+    x=>domainDari(x.url)||namaGrupBerita(x),"Media online lainnya.");
+  const lampiranC=halamanLampiran("Lampiran C: Media Sosial",
+    urutTerbaru(sosialSemua),
+    x=>x.akun||platformItem(x)||x.platform||"Media sosial",
+    `Menampilkan ${fmtAngka(sosialSemua.length)} unggahan media sosial terpilih.`);
+  const lampiranD=f==="laporan3"?halamanLampiran("Lampiran D: Media Elektronik (TV & Radio)",
+    urutTerbaru(S.tv),x=>x.station||"TV","Media elektronik terpilih."):[];
+  const lampiranE=f==="laporan3"?halamanLampiran("Lampiran E: E-Paper / Media Cetak",
+    epaperUrut,x=>x.media||"E-Paper","E-paper/media cetak terpilih."):[];
+
+  const urutanHalaman=f==="laporan1"
+    ?[sampul,ringkasan,lanskap,peta,beritaMenonjol,halamanMedsos,...lampiranA,...lampiranB,...lampiranC]
+    :f==="laporan2"
+    ?[sampul,ringkasan,lanskap,peta,beritaMenonjol,...halamanIsuStrategis,halamanReputasi,
+      halamanMatriks,halamanKesimpulan,...lampiranA,...lampiranB,...lampiranC]
+    :[sampul,ringkasan,lanskap,peta,halamanTimeline,halamanAnalisisTv,beritaMenonjol,
+      ...halamanIsuStrategis,halamanReputasi,halamanEpaper,halamanMatriks,halamanKesimpulan,
+      ...lampiranA,...lampiranB,...lampiranC,...lampiranD,...lampiranE];
+
+  const isiHtml=`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(namaBerkasPdf)}</title><style>
+@page{size:A4 landscape;margin:8mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#17251f;background:#ece8df}
+.petunjuk{background:#fff7e0;border:1px solid #d9a05b;border-radius:8px;padding:10px 12px;font-size:13px;margin:10px}
+@media screen{body{padding-bottom:128px}}
+.tombol-cetak-wrap{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(4,46,39,.9) 38%)}
+.tombol-cetak{appearance:none;border:2px solid #f5c542;border-radius:999px;background:linear-gradient(180deg,#00715a,#004d3a);color:#fff;font-size:19px;font-weight:800;padding:16px 30px;min-height:56px;min-width:min(92vw,420px);box-shadow:0 10px 28px rgba(0,0,0,.38);cursor:pointer}
+.petunjuk-cetak{color:#fff;font-size:13px;text-align:center}
+@media print{.petunjuk,.tombol-cetak-wrap{display:none!important}.page{page-break-after:always;height:178mm;min-height:178mm}}
+.page{background:#f7f5ef;padding:26px 36px 44px;position:relative;overflow:hidden;min-height:640px}
+.page,.page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.kepala{border-left:5px solid #c81e1e;padding-left:12px;margin-bottom:20px}
+.kepala h2{margin:0;font-size:25px;font-weight:900;letter-spacing:.2px;text-transform:uppercase;color:#12211c}
+.kepala-sub{font-size:10.5px;font-weight:700;letter-spacing:1.6px;color:#4b5a53;margin-top:3px}
+.card{background:#fff;border:1px solid #ddd8cc;border-radius:12px;padding:18px;font-size:14.5px;line-height:1.55}
+.card h3{margin:4px 0 8px;font-size:19px}
+.card p{margin:6px 0}
+.label-kecil{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#334155;margin:0 0 10px;text-transform:uppercase}
+.label-kecil.tengah{text-align:center}.label-kecil.merah{color:#b91c1c}
+.kosong{color:#64748b}
+.sumber{position:absolute;left:36px;bottom:16px;right:170px;font-size:10.5px;color:#64748b;line-height:1.4}
+.nomor-halaman{position:absolute;right:36px;bottom:16px;font-size:10.5px;color:#64748b;z-index:3}
+.cover{padding:0;color:#fff;background:linear-gradient(120deg,#042e27,#075243 55%,#0a3d34)}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#d71920;z-index:4}
+.cover-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.cover-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,43,36,.94) 0%,rgba(3,58,48,.82) 46%,rgba(3,43,36,.34) 100%),linear-gradient(0deg,rgba(2,32,27,.72),transparent 46%)}
+.cover-fallback{position:absolute;inset:0;z-index:0;display:none;align-items:center;justify-content:flex-end;padding-right:7%}
+.cover-fallback img{width:min(36vw,330px);opacity:.94}
+.cover-tanpa-foto .cover-fallback,.cover-foto-gagal .cover-fallback{display:flex}
+.cover-foto-gagal .cover-foto{display:none}
+.cover-isi{position:relative;z-index:2;min-height:640px;max-width:820px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:15px;padding:34px 56px 60px 64px}
+.cover-kop{display:flex;gap:12px;align-items:center;font-size:12px;font-weight:800;letter-spacing:2px}
+.cover-kop img{width:46px;height:46px;object-fit:contain}
+.cover h1{font-size:clamp(40px,5.6vw,62px);font-weight:900;margin:0;line-height:1.04;color:#fff}
+.cover-sub{font-size:clamp(16px,2vw,21px);line-height:1.4;color:#eef7f3;max-width:640px}
+.cover-periode{background:rgba(0,84,66,.94);border:1px solid rgba(191,227,216,.42);border-radius:12px;padding:14px 20px;max-width:600px;width:100%}
+.cover-periode span{display:block;font-size:11px;font-weight:800;letter-spacing:2.2px;color:#bfe3d8;margin-bottom:5px}
+.cover-periode b{display:block;font-size:18px;line-height:1.4}
+.cover-ditujukan span{display:block;font-size:11px;font-weight:800;letter-spacing:2.2px;color:#f5c542;margin-bottom:5px}
+.cover-ditujukan b{font-size:18px}
+.cover-keterangan-foto{position:absolute;z-index:3;right:24px;bottom:42px;max-width:min(440px,72vw);margin:0;padding:7px 10px;border-radius:8px;background:rgba(0,0,0,.48);font-size:11px;line-height:1.45;text-align:right}
+.cover .nomor-halaman{color:#d8efe7}
+.exec-row{display:grid;grid-template-columns:92px 1fr;gap:18px;background:#fff;border:1px solid #ddd8cc;border-radius:12px;padding:20px 24px;margin-bottom:16px}
+.exec-no{font-size:46px;font-weight:900;color:#d8d2c4;line-height:1}
+.exec-row h3{margin:2px 0 8px;font-size:13px;font-weight:900;letter-spacing:1.4px;color:#b91c1c;text-transform:uppercase}
+.exec-row p{margin:0;font-size:14.5px;line-height:1.6}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 10px}
+.chip-isu{background:#004d3a;color:#fff;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700}
+.chip-sumber{border:1px solid #94a3b8;border-radius:999px;padding:4px 11px;font-size:11.5px;color:#334155;background:#fff}
+.lanskap-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.stat-besar{background:#fff;border:1px solid #ddd8cc;border-left:5px solid #004d3a;border-radius:12px;padding:18px 22px}
+.stat-besar span{font-size:11px;font-weight:800;letter-spacing:1.8px;color:#475569}
+.stat-besar b{font-size:52px;color:#004d3a;line-height:1.1}
+.stat-besar small{font-size:15px;margin-left:10px;color:#334155}
+.stat-url{background:#e9e6dd;border-radius:12px;padding:14px 22px;margin:14px 0 20px;display:flex;gap:14px;align-items:baseline}
+.stat-url b{font-size:30px}.stat-url span{color:#475569;font-size:13px}
+.kanal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kanal-card{background:#fff;border:1px solid #ddd8cc;border-radius:12px;padding:13px 15px;display:flex;gap:12px;align-items:center}
+.kanal-card i{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px}
+.kanal-card span{display:block;font-size:12px;color:#475569}.kanal-card b{font-size:21px}
+.donat-card{display:flex;flex-direction:column;align-items:center}
+.donat{width:250px;height:250px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;flex:none}
+.donat-tengah{width:138px;height:138px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donat-tengah b{font-size:34px;color:#12211c}.donat-tengah span{font-size:12px;color:#64748b}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:11.5px;color:#334155}
+.legenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.peta-grid{display:grid;grid-template-columns:1.55fr .8fr;gap:22px}
+.isu-row{display:grid;grid-template-columns:minmax(190px,1fr) 1.2fr 36px;gap:14px;align-items:center;margin:15px 0;font-size:12.5px;line-height:1.35}
+.isu-track{background:#e7e2d6;border-radius:999px;height:17px;overflow:hidden}
+.isu-fill{height:100%;border-radius:999px}
+.panel-hijau{background:#004d3a;color:#e8f4ef;border-radius:14px;padding:22px;font-size:14px;line-height:1.55}
+.panel-hijau h4{margin:0 0 12px;font-size:11px;letter-spacing:1.8px;color:#bfe3d8}
+.panel-hijau ul{margin:10px 0 0;padding-left:17px}.panel-hijau li{margin:8px 0}
+.dominansi-angka{font-size:46px;font-weight:900;color:#fff;line-height:1}
+.menonjol-grid{display:grid;grid-template-columns:1.5fr .85fr;gap:22px}
+.tag-merah{font-size:11px;font-weight:900;letter-spacing:1.8px;color:#b91c1c}
+.menonjol-card h3{font-size:25px;line-height:1.3;margin:10px 0}
+.sumber-card{margin-top:16px}
+.stat-dua{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-hijau{background:#004d3a;color:#fff;border-radius:12px;padding:18px}
+.stat-hijau b{display:block;font-size:38px;line-height:1}.stat-hijau span{font-size:12px;color:#bfe3d8}
+.stat-hijau.besar b{font-size:54px}.stat-hijau.besar span{letter-spacing:1.4px;font-weight:800;font-size:11px}
+.protokol{margin-top:16px;border-left:4px solid #c81e1e}
+.protokol h4{color:#b91c1c;margin:0 0 8px}.protokol ul{margin:0;padding-left:18px}.protokol li{margin:8px 0}
+.medsos-grid{display:grid;grid-template-columns:.95fr 1fr 1fr;gap:20px}
+.platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.platform-card{background:#fff;border:1px solid #ddd8cc;border-radius:12px;padding:14px 16px}
+.platform-card span{display:block;font-size:12.5px;font-weight:700;color:#334155}
+.platform-card b{display:block;font-size:27px;margin:3px 0}
+.platform-card small{color:#64748b}
+.implikasi{background:#fdecec;border-color:#f3c2c2;margin-bottom:16px}
+.implikasi h4,.strategi h4{font-size:11px;letter-spacing:1.6px;margin:0 0 9px}
+.implikasi h4{color:#b91c1c}.strategi{background:#e6f2ec;border-color:#bcd8cb}.strategi h4{color:#004d3a}
+.strategi ul{margin:0;padding-left:17px}.strategi li{margin:8px 0}
+.isu-strategis-grid{display:grid;grid-template-columns:.62fr 1.7fr;gap:20px}
+.sentimen-isu{margin-top:14px;background:#f1eee5}
+.sentimen-isu div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ddd8cc}
+.sentimen-isu div:last-child{border-bottom:0}
+.hijau{color:#004d3a}.merah{color:#c81e1e}
+.pesan-label{margin:18px 0 10px}
+.pesan-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.pesan-card{background:#f4f1e8;border:1px solid #e2ddd0;border-radius:12px;padding:15px 17px;font-size:14px;line-height:1.5}
+.pesan-card h5{margin:0 0 7px;font-size:11px;letter-spacing:1.6px;color:#475569}
+.pesan-card p{margin:0}
+.rekomendasi{margin-top:18px;background:#12312a;color:#e8f4ef;border-radius:10px;padding:14px 18px;display:flex;gap:18px;font-size:14px}
+.rekomendasi b{color:#f5c542;font-size:11px;letter-spacing:1.6px;padding-top:2px}
+.reputasi-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.reputasi-card{padding:0;overflow:hidden;min-height:300px}
+.reputasi-card h4{margin:0;padding:11px 16px;color:#fff;font-size:11.5px;letter-spacing:1.5px}
+.reputasi-item{padding:13px 16px;border-bottom:1px solid #eee9dc}
+.reputasi-item b{display:block;font-size:13.5px;line-height:1.4}
+.reputasi-item span{font-size:12px;color:#64748b}
+.reputasi-card .kosong{padding:16px}
+.reputasi-bawah{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.implikasi-hijau{background:#e6f2ec}.implikasi-merah{background:#fdecec}
+.implikasi-hijau h4,.implikasi-merah h4{font-size:11px;letter-spacing:1.6px;margin:0 0 8px}
+.timeline-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:20px}
+.slot-row{display:grid;grid-template-columns:105px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid #eee9dc}
+.slot-row:last-child{border-bottom:0}
+.slot-nama b{display:block}.slot-nama span{font-size:11.5px;color:#64748b}
+.slot-row p{margin:4px 0;font-size:13px;line-height:1.45}
+.panel-gelap{background:#12312a;color:#e8f4ef;border-radius:12px;padding:18px;margin-top:16px;font-size:13.5px;line-height:1.55}
+.panel-gelap h4{color:#f5c542;font-size:11px;letter-spacing:1.6px;margin:0 0 10px}
+.elektronik-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:20px}
+.tema-tv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tema-tv-kepala{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee9dc;padding-bottom:8px;margin-bottom:8px}
+.tema-tv-kepala h4{margin:0;font-size:12px;letter-spacing:1.2px}
+.tema-tv-kepala span{font-size:12px;color:#64748b;white-space:nowrap}
+.tema-tv p{font-size:13px}
+.sentimen-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:10px 0}
+.sentimen-bar i{display:block;height:100%}
+.implikasi-tv{margin-top:16px}
+.epaper-grid{display:grid;grid-template-columns:1.45fr .9fr;gap:20px}
+.epaper-angka{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid #eee9dc;padding-bottom:14px;margin-bottom:14px}
+.epaper-angka b{font-size:48px;color:#12211c;line-height:1}
+.headline-item{padding:11px 0;border-bottom:1px solid #eee9dc}
+.headline-item b{display:block;font-size:15px;line-height:1.4}
+.headline-item span{font-size:12px;color:#64748b}
+.nilai-epaper{margin-top:16px}.nilai-epaper ul{margin:0;padding-left:17px}.nilai-epaper li{margin:9px 0}
+.matriks-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.matriks-plot{position:relative;height:440px;background:linear-gradient(90deg,rgba(0,77,58,.10) 50%,rgba(200,30,30,.09) 50%),linear-gradient(0deg,rgba(245,197,66,.13) 50%,transparent 50%);border:1px solid #ddd8cc;border-radius:12px;background-color:#fff}
+.matriks-plot::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed #94a3b8}
+.matriks-plot::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #94a3b8}
+.kuadran{position:absolute;font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:#475569;z-index:1}
+.q1{left:16px;top:14px}.q2{right:16px;top:14px;color:#b91c1c}.q3{left:16px;bottom:34px}.q4{right:16px;bottom:34px}
+.sumbu-y{position:absolute;left:8px;top:50%;transform:rotate(-90deg) translateX(50%);transform-origin:left;font-size:10px;letter-spacing:2px;color:#64748b}
+.sumbu-x{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:10px;letter-spacing:2px;color:#64748b}
+.titik{position:absolute;z-index:2;width:30px;height:30px;margin:0 0 -15px -15px;border-radius:50%;background:#004d3a;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 9px rgba(0,0,0,.25)}
+.tengah-plot{position:absolute;inset:45% 20px auto;text-align:center}
+.matriks-item{display:flex;gap:13px;background:#fff;border:1px solid #ddd8cc;border-radius:12px;padding:13px 15px;margin-bottom:11px;font-size:13.5px;line-height:1.4}
+.matriks-no{flex:none;width:27px;height:27px;border-radius:50%;background:#004d3a;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.badge-strategis{display:inline-block;background:#004d3a;color:#fff;border-radius:5px;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:1px;margin:6px 8px 0 0}
+.matriks-item small{color:#64748b}
+.kesimpulan-utama{font-size:25px;font-weight:800;line-height:1.4;color:#004d3a;margin:4px 0 24px;max-width:1050px}
+.kesimpulan-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.kesimpulan-card{min-height:190px;border-top:5px solid #94a3b8}
+.kesimpulan-card.hijau-atas{border-top-color:#004d3a}
+.kesimpulan-card.merah-atas{border-top-color:#c81e1e}
+.kesimpulan-card h4{font-size:11.5px;letter-spacing:1.7px;margin:0 0 12px}
+.prinsip{margin-top:26px;border-top:2px solid #004d3a;padding-top:13px;text-align:center;font-weight:900;letter-spacing:1.8px;font-size:13px}
+.tabel-lampiran{width:100%;border-collapse:collapse;background:#fff;border:1px solid #ddd8cc;border-radius:12px;overflow:hidden;font-size:12px}
+.tabel-lampiran th{text-align:left;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#475569;background:#f4f1e8;padding:11px 12px;border-bottom:1px solid #ddd8cc}
+.tabel-lampiran td{padding:10px 12px;border-bottom:1px solid #eee9dc;vertical-align:top;line-height:1.4}
+.tabel-lampiran tr:last-child td{border-bottom:0}
+.tabel-lampiran .no{font-weight:700;color:#475569;width:52px}
+.tabel-lampiran .judul-lamp{font-weight:600;min-width:300px}
+.tabel-lampiran .tgl-lamp{white-space:nowrap;color:#475569}
+.tabel-lampiran .url-lamp{word-break:break-all}
+.tabel-lampiran a{color:#004d3a;text-decoration:none}
+@media(max-width:760px){
+.page{padding:20px 16px 48px;min-height:600px}.kepala h2{font-size:20px}
+.cover{padding:0}.cover-isi{min-height:600px;padding:36px 22px 92px 30px}.cover h1{font-size:38px}
+.cover-keterangan-foto{left:30px;right:22px;bottom:40px;max-width:none;text-align:left}
+.exec-row{grid-template-columns:52px 1fr;padding:16px}.exec-no{font-size:32px}
+.lanskap-grid,.peta-grid,.menonjol-grid,.medsos-grid,.isu-strategis-grid,.reputasi-grid,
+.reputasi-bawah,.timeline-grid,.elektronik-grid,.tema-tv-grid,.epaper-grid,.matriks-grid,
+.kesimpulan-grid{grid-template-columns:1fr}
+.isu-row{grid-template-columns:1fr;gap:5px}.donat{width:210px;height:210px}
+.sumber{left:16px;right:120px}.nomor-halaman{right:16px}
+.tabel-lampiran{font-size:10.5px}.tabel-lampiran .judul-lamp{min-width:150px}
+.matriks-plot{height:360px}.kesimpulan-utama{font-size:20px}
+}
+</style></head><body>
+<div class="petunjuk">Infografis ${esc(namaFormat(f))} seperti contoh DMI. Di HP maupun komputer, ketuk tombol <strong>🖨️ Cetak / Simpan PDF</strong> di bawah, lalu pilih tujuan <strong>Simpan sebagai PDF</strong>, kertas A4 mendatar (landscape). Nama berkasnya ${esc(namaBerkasPdf)}.pdf.</div>
+<div class="tombol-cetak-wrap"><button type="button" class="tombol-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button><div class="petunjuk-cetak">Di HP: ketuk tombol ini, lalu pilih <strong>Simpan sebagai PDF</strong>.</div></div>
+${urutanHalaman.join("\n")}
 </body></html>`;
   const totalHalaman=(isiHtml.match(/<section class="page/g)||[]).length;
   let nomorHalaman=0;

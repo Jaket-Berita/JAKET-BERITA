@@ -103,37 +103,33 @@ Bank-Best di repo `Jaket-Berita/JAKET-BERITA`.
   pilihan tetap bisa diubah manual.
 - Uraian rangkuman otomatis dari data berita (jumlah kanal, isu dominan,
   berita menonjol), tetap bisa disunting; saran otomatis hanya Laporan 3.
-- Infografis untuk **Laporan 1, 2, dan 3**, seperti contoh PDF Bang
-  Best: tombol **Buat Infografis (PDF)** membuka infografis
-  multi-halaman A4 mendatar (sampul berkop Kementerian Pertahanan,
-  ringkasan pimpinan, basis data dan batas interpretasi, analisis
-  kuantitatif grafik batang kanal + donat tema + grafik batang
-  tonalitas Digivla bila ada bahan Digivla, peta sinyal isu, bedah
-  isu berfoto dengan cuplikan isi artikel dan tonalitas per isu,
-  kronologi bahan terpilih urut jam WIB, matriks prioritas isu,
-  kesimpulan pimpinan, lampiran tautan unik terkelompok), bernomor
-  halaman "Halaman X dari Y" di tiap halaman, tanpa bagian
-  rekomendasi/saran (Laporan 1/2 hanya uraian). Tonalitas dibaca
-  dari field `tonalitas`/`sentimen` atau catatan lama
-  "Sumber: Digivla; tonalitas X; ...", dihitung hanya dari item
-  yang memiliki data tonalitas di dalam rentang laporan, dan selalu diberi catatan
-  bahwa tonalitas Digivla dikoreksi konteks judul/isi (penyelamatan dan
-  bantuan kemanusiaan TNI/Kemhan dihitung positif walau ada kata
-  musibah/kebakaran; perkara oknum/korupsi/narkotika tetap negatif)
-  dan bukan sentimen publik. Cakupan Bahan di
-  sampul menyebut jumlah entri Digivla dan rincian tonalitasnya,
-  dan sumber bahan menyebut Digivla bila ada. Sampul menampilkan foto kegiatan menonjol
-  (prioritas Menhan, lalu Wamenhan, lalu Karo Infohan) dan halaman bedah
-  isu menampilkan foto pendukung, lengkap keterangan judul + media + jam.
-  Sumber foto hanya dari bahan terpilih dalam rentang laporan: kolom
-  gambar database, screenshot TV, atau og:image tautan berita yang
-  diambil backend Apps Script (action `fotoBerita`); bila backend belum
-  di-deploy, frontend mengambil og:image lewat pembaca publik Microlink
-  (hanya URL berita publik terpilih yang dikirim). Bila foto tidak tersedia/gagal dimuat,
-  tampil panel logo Garuda/kop Kemhan, bukan kotak kosong. **Infografis Gambar (PNG)** tetap tersedia untuk
-  Laporan 1/2/3. **Laporan 3 juga berinfografis** seperti contoh DMI
-  Digivla, ditambah timeline media elektronik, analisis e-paper, dan
-  lampiran D/E.
+- Infografis untuk **Laporan 1, 2, dan 3** persis contoh DMI Digivla
+  Bang Best (18 Desember 2026): tombol **Buat Infografis (PDF)**
+  membuka infografis multi-halaman A4 mendatar hijau gelap/merah/
+  kuning — sampul foto penuh ditujukan kepada Yth. Kepala Biro
+  Infohan Setjen Kemhan, Ringkasan Eksekutif 01/02/03, Lanskap
+  Bahan Monitoring Media (total bahan, URL unik, distribusi sumber,
+  donat komposisi), Peta Isu Strategis (batang isu + dominansi),
+  Berita Menonjol; Laporan 1 ditambah Analisis Tren dan Implikasi
+  Media Sosial (donat platform); Laporan 2/3 ditambah Isu Strategis
+  1-3, Isu Lainnya & Dinamika Reputasi, Matriks Sentimen dan Risiko
+  Komunikasi (plot urgensi/dampak), Kesimpulan; Laporan 3 ditambah
+  Timeline Publikasi Media Elektronik, Analisis Isi Utama Media
+  Elektronik, Analisis Media Cetak dan E-Paper. Lampiran berbentuk
+  tabel No/Judul/Media/Tanggal/URL 10 baris per halaman bernomor
+  urut: **A Media Online Nasional, B Media Online Lainnya, C Media
+  Sosial** untuk Laporan 1/2/3, Laporan 3 ditambah **D Media
+  Elektronik (TV & Radio)** dan **E E-Paper / Media Cetak**. Seluruh
+  isi dari berita sesuai tanggal dan jam yang dipilih (anti-lawas);
+  kanal kosong disebut belum ada bahan, tidak dikarang. Isu
+  dibentuk dari klaster judul bahan terpilih; tonalitas Digivla
+  dikoreksi konteks (penyelamatan/bantuan TNI positif, perkara
+  oknum tetap negatif) dan bukan sentimen publik. Sampul memakai
+  foto kegiatan menonjol terpilih (prioritas Menhan, Wamenhan, Karo
+  Infohan) dari kolom gambar database, screenshot TV, atau og:image
+  tautan terpilih; bila tidak ada tampil panel logo Kemhan. Ada
+  tombol **Cetak / Simpan PDF** di jendela infografis dan
+  **Infografis Gambar (PNG)** sebagai pilihan lain.
 - Hasil laporan bisa disalin ke WhatsApp, diunduh sebagai .txt, atau
   dibuka di jendela cetak rapi lewat **Unduh PDF laporan** untuk
   disimpan sebagai PDF dari browser/HP.
