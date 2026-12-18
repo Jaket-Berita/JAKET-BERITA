@@ -13,6 +13,10 @@ infografisnya memakai nama:
 
 Nama bertumpuk itu tampil di kepala aplikasi, bagian laporan dan
 hasil laporan/infografis, sampul infografis PDF, dan infografis PNG.
+Semua tulisan Jaket-Berita di dalam bagian laporan/infografis
+(termasuk infografis PNG dan nama berkas unduhannya) diganti
+Dek M Insight / DMI (Defense Media Insight); judul aplikasi, menu,
+tautan, dan nama repo GitHub tetap Jaket-Berita.
 
 ## Fitur
 

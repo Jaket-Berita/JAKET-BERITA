@@ -409,7 +409,7 @@ a{color:#8a3a44}a:visited{color:#8a3a44}
   <div id="infografisWrap" hidden style="margin-top:12px">
     <img id="infografisImg" alt="Infografis berita terpilih" style="width:100%;border-radius:14px">
     <div class="row" style="margin-top:10px">
-      <a id="unduhInfografis" href="#" download="infografis-jaket-berita.png" style="background:linear-gradient(180deg,#2e9e63,#177245);color:#fff;border-radius:11px;padding:11px 14px;font-weight:800;text-decoration:none;text-align:center">Unduh Infografis (PNG)</a>
+      <a id="unduhInfografis" href="#" download="infografis-dek-m-insight.png" style="background:linear-gradient(180deg,#2e9e63,#177245);color:#fff;border-radius:11px;padding:11px 14px;font-weight:800;text-decoration:none;text-align:center">Unduh Infografis (PNG)</a>
     </div>
     <p class="sub">Tekan lama gambar untuk membagikannya ke WhatsApp, atau unduh dulu lalu kirim sebagai foto.</p>
   </div>
@@ -1899,7 +1899,7 @@ $("buatInfografisPng").onclick=()=>{
   x.fillStyle=grad;x.fillRect(0,0,1080,1350);
   x.fillStyle="#e8b06e";x.fillRect(0,0,1080,14);x.fillRect(0,1336,1080,14);
   x.fillStyle="#fff";x.font="800 54px system-ui,sans-serif";
-  x.fillText("🧥 JAKET-BERITA",60,92);
+  x.fillText("DMI",60,92);
   x.font="800 31px system-ui,sans-serif";x.fillStyle="#fff";
   x.fillText("DMI (Defense Media Insight)",60,134);
   x.font="800 29px system-ui,sans-serif";x.fillStyle="#f5c542";
@@ -1935,12 +1935,12 @@ $("buatInfografisPng").onclick=()=>{
     y+=16;
   });
   x.fillStyle="#a96324";x.font="600 27px system-ui,sans-serif";
-  x.fillText("Biro Infohan Setjen Kemhan • Piket Online",60,1295);
+  x.fillText("Biro Infohan Setjen Kemhan • Dek M Insight",60,1295);
   const url=c.toDataURL("image/png");
   $("infografisImg").src=url;$("unduhInfografis").href=url;
   $("infografisWrap").hidden=false;
   $("infografisWrap").scrollIntoView({behavior:"smooth"});
-  $("unduhInfografis").download="infografis-"+fInfo+"-jaket-berita.png";
+  $("unduhInfografis").download="infografis-"+fInfo+"-dek-m-insight.png";
   notice("Infografis gambar "+namaFormat(fInfo)+" jadi. Tekan lama gambarnya untuk membagikan ke WhatsApp.");
 };
 perbaruiTombolInfografis();
@@ -3178,7 +3178,7 @@ const BASIS_TANYA=[
  {kata:["berita menonjol","menonjol","prioritas"],
   jawab:"Berita menonjol dipilihkan sistem dengan prioritas Menhan, lalu Wamenhan, lalu Karo Infohan, dari berita yang dicentang/ditandai bintang. Hasilnya tampil di bagian 7 dan tetap bisa diubah manual sebelum laporan dibuat."},
  {kata:["jadwal tv","berita tv","running text","tvone","metro tv","youtube","vidio","database tv","muat berita tv","pengambilan tv","screenshot tv","screenshot","upload screenshot"],
-  jawab:"Database TV sudah aktif. Pengambilan berita TV berjalan pukul 06.00, 10.00, 14.00, 18.00, 20.00, dan 22.00 WIB untuk TVOne, TVRI, RCTI, SCTV, Garuda TV, iNews TV, dan Metro TV dari Vidio, dengan cadangan kanal YouTube resmi, termasuk contoh running text pada jam pemeriksaan. Screenshot TV bukan di-upload pengguna: Dek M mengambil screenshot saat menonton TV pada pengambilan terjadwal lalu memasukkannya otomatis ke Jaket-Berita, tampil di bawah berita TV dan di bawah item running text (screenshot ticker-nya). Bila sumbernya YouTube, yang dimasukkan dan ditampilkan adalah tautan YouTube resminya, termasuk di teks laporan. Cara memakainya: di bagian 5 Media elektronik/TV klik \u201cMuat berita TV dari database\u201d, centang berita atau running text yang mau dipakai, lalu klik tombol hijau \u201cMasukkan TV tercentang ke laporan\u201d. Isi manual juga bisa lewat formulir di bagian 5, termasuk tautan YouTube opsional."},
+  jawab:"Database TV sudah aktif. Pengambilan berita TV berjalan pukul 06.00, 10.00, 14.00, 18.00, 20.00, dan 22.00 WIB untuk TVOne, TVRI, RCTI, SCTV, Garuda TV, iNews TV, dan Metro TV dari Vidio, dengan cadangan kanal YouTube resmi, termasuk contoh running text pada jam pemeriksaan. Screenshot TV bukan di-upload pengguna: Dek M mengambil screenshot saat menonton TV pada pengambilan terjadwal lalu memasukkannya otomatis ke Dek M Insight, tampil di bawah berita TV dan di bawah item running text (screenshot ticker-nya). Bila sumbernya YouTube, yang dimasukkan dan ditampilkan adalah tautan YouTube resminya, termasuk di teks laporan. Cara memakainya: di bagian 5 Media elektronik/TV klik \u201cMuat berita TV dari database\u201d, centang berita atau running text yang mau dipakai, lalu klik tombol hijau \u201cMasukkan TV tercentang ke laporan\u201d. Isi manual juga bisa lewat formulir di bagian 5, termasuk tautan YouTube opsional."},
  {kata:["hubungi administrator","hubungi admin","kontak","minta dibuatkan akun","minta akun"],
   jawab:"Untuk urusan akun dan kendala aplikasi, hubungi Administrator (Bang Best). Atau tulis saja pertanyaannya di panel ini: bila Dek M belum bisa menjawab langsung, pertanyaan bisa dikirim dan akan dijawab Administrator, jawabannya tampil kembali di panel ini."},
  {kata:["halo","hai","assalamualaikum","selamat pagi","selamat siang","selamat sore","selamat malam"],
