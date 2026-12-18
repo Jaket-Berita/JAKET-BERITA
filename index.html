@@ -1684,10 +1684,15 @@ function htmlInfografisPdf(berfoto){
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#17251f;background:#ece8df}
 .petunjuk{background:#fff7e0;border:1px solid #d9a05b;border-radius:8px;padding:10px 12px;font-size:13px;margin:10px}
-@media screen{body{padding-bottom:128px}}
-.tombol-cetak-wrap{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(4,46,39,.9) 38%)}
-.tombol-cetak{appearance:none;border:2px solid #f5c542;border-radius:999px;background:linear-gradient(180deg,#00715a,#004d3a);color:#fff;font-size:19px;font-weight:800;padding:16px 30px;min-height:56px;min-width:min(92vw,420px);box-shadow:0 10px 28px rgba(0,0,0,.38);cursor:pointer}
+@media screen{body{padding-bottom:196px}}
+.tombol-cetak-wrap{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(4,46,39,.92) 34%)}
+.tombol-baris{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
+.tombol-cetak,.tombol-unduh-pdf{appearance:none;border:2px solid #f5c542;border-radius:999px;color:#fff;font-size:19px;font-weight:800;padding:16px 26px;min-height:58px;min-width:min(92vw,340px);flex:0 1 340px;box-shadow:0 10px 28px rgba(0,0,0,.38);cursor:pointer}
+.tombol-cetak{background:linear-gradient(180deg,#00715a,#004d3a)}
+.tombol-unduh-pdf{background:linear-gradient(180deg,#b91c1c,#7f1d1d)}
+.tombol-cetak:disabled,.tombol-unduh-pdf:disabled{opacity:.55;cursor:wait}
 .petunjuk-cetak{color:#fff;font-size:13px;text-align:center}
+.status-pdf{color:#f5c542;font-size:13.5px;font-weight:700;text-align:center;min-height:18px}
 @media print{.petunjuk,.tombol-cetak-wrap{display:none!important}.page{page-break-after:always;height:178mm;min-height:178mm}}
 .page{background:#f7f5ef;padding:26px 36px 44px;position:relative;overflow:hidden;min-height:640px}
 .page,.page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -1866,8 +1871,111 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-se
 .matriks-plot{height:360px}.kesimpulan-utama{font-size:20px}
 }
 </style></head><body>
-<div class="petunjuk">Infografis ${esc(namaFormat(f))} seperti contoh DMI. Di HP maupun komputer, ketuk tombol <strong>🖨️ Cetak / Simpan PDF</strong> di bawah, lalu pilih tujuan <strong>Simpan sebagai PDF</strong>, kertas A4 mendatar (landscape). Nama berkasnya ${esc(namaBerkasPdf)}.pdf.</div>
-<div class="tombol-cetak-wrap"><button type="button" class="tombol-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button><div class="petunjuk-cetak">Di HP: ketuk tombol ini, lalu pilih <strong>Simpan sebagai PDF</strong>.</div></div>
+<div class="petunjuk">Infografis ${esc(namaFormat(f))} seperti contoh DMI. Di HP, ketuk tombol <strong>⬇️ Unduh PDF</strong> di bawah: berkas PDF langsung terunduh tanpa dialog cetak. Di komputer juga bisa memakai <strong>🖨️ Cetak / Simpan PDF</strong> (A4 mendatar/landscape). Nama berkasnya ${esc(namaBerkasPdf)}.pdf.</div>
+<div class="tombol-cetak-wrap"><div class="tombol-baris"><button type="button" class="tombol-unduh-pdf" data-nama="${esc(namaBerkasPdf)}.pdf" onclick="unduhPdfLangsung(this)">⬇️ Unduh PDF</button><button type="button" class="tombol-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF</button></div><div class="petunjuk-cetak">Di HP cukup ketuk <strong>Unduh PDF</strong>, berkasnya langsung tersimpan.</div><div id="statusPdf" class="status-pdf" aria-live="polite"></div></div>
+<script>
+(function(){
+var CDN_CANVAS="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+var CDN_JSPDF="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+function muatSkrip(url){
+  return new Promise(function(resolve,reject){
+    var ada=document.querySelector('script[src="'+url+'"]');
+    if(ada&&ada.dataset.siap){resolve();return;}
+    var sc=ada||document.createElement("script");
+    sc.addEventListener("load",function(){sc.dataset.siap="1";resolve();});
+    sc.addEventListener("error",function(){reject(new Error("Pustaka PDF gagal dimuat. Periksa koneksi internet lalu coba lagi."));});
+    if(!ada){sc.src=url;document.head.appendChild(sc);}
+  });
+}
+function tunggu(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function gambarJadiDataUrl(html){
+  var srcs=[],re=/<img[^>]+src="([^"]+)"/g,m;
+  while((m=re.exec(html))){if(/^https?:\\/\\//i.test(m[1])&&srcs.indexOf(m[1])<0)srcs.push(m[1]);}
+  for(var i=0;i<srcs.length;i++){
+    try{
+      var ctl=new AbortController(),t=setTimeout(function(){ctl.abort();},10000);
+      var r=await fetch(srcs[i],{mode:"cors",signal:ctl.signal});clearTimeout(t);
+      if(!r.ok)continue;
+      var blob=await r.blob();
+      if(!/^image\\//i.test(blob.type))continue;
+      var data=await new Promise(function(resolve,reject){
+        var fr=new FileReader();fr.onload=function(){resolve(fr.result);};
+        fr.onerror=reject;fr.readAsDataURL(blob);
+      });
+      html=html.split(srcs[i]).join(data);
+    }catch(e){/* foto tanpa CORS: html2canvas useCORS dicoba, bila gagal foto itu saja yang kosong */}
+  }
+  return html;
+}
+window.unduhPdfLangsung=async function(btn){
+  var status=document.getElementById("statusPdf");
+  var tombol=document.querySelectorAll(".tombol-cetak,.tombol-unduh-pdf");
+  var nama=(btn&&btn.dataset.nama)||"Laporan-Monitoring-Berita.pdf";
+  function setStatus(teks){if(status)status.textContent=teks;}
+  tombol.forEach(function(b){b.disabled=true;});
+  var iframe=null;
+  try{
+    setStatus("Menyiapkan PDF…");
+    await muatSkrip(CDN_JSPDF);
+    var pages=Array.prototype.slice.call(document.querySelectorAll(".page"));
+    if(!pages.length)throw new Error("Halaman infografis tidak ditemukan.");
+    var css=document.querySelector("style").textContent;
+    var isi=pages.map(function(p){return p.outerHTML;}).join("\\n");
+    isi=await gambarJadiDataUrl(isi);
+    isi=isi.replace(/<img /g,'<img crossorigin="anonymous" ');
+    iframe=document.createElement("iframe");
+    iframe.setAttribute("aria-hidden","true");
+    iframe.style.cssText="position:fixed;left:-12000px;top:0;width:1123px;height:760px;border:0;visibility:hidden";
+    document.body.appendChild(iframe);
+    var doc=iframe.contentDocument;
+    doc.open();
+    doc.write('<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><style>'+css+
+      "body{margin:0;padding:0;background:#f7f5ef}.petunjuk,.tombol-cetak-wrap{display:none!important}"+
+      ".page{width:1123px;height:673px;min-height:673px;max-height:673px;overflow:hidden;margin:0}"+
+      ".cover-isi{min-height:673px}</style>"+
+      '<script src="'+CDN_CANVAS+'"><\\/script></head><body>'+isi+"</body></html>");
+    doc.close();
+    var batas=Date.now()+30000;
+    while(!(iframe.contentWindow&&iframe.contentWindow.html2canvas)){
+      if(Date.now()>batas)throw new Error("Pustaka PDF gagal dimuat. Periksa koneksi internet lalu coba lagi.");
+      await tunggu(200);
+    }
+    try{await iframe.contentDocument.fonts.ready;}catch(e){}
+    var imgs=Array.prototype.slice.call(doc.images);
+    await Promise.all(imgs.map(function(img){
+      if(img.complete)return Promise.resolve();
+      return Promise.race([
+        new Promise(function(r){img.addEventListener("load",r);img.addEventListener("error",r);}),
+        tunggu(8000)
+      ]);
+    }));
+    await tunggu(250);
+    var halaman=Array.prototype.slice.call(doc.querySelectorAll(".page"));
+    var jsPDF=window.jspdf&&window.jspdf.jsPDF;
+    if(!jsPDF)throw new Error("Pustaka PDF gagal dimuat. Periksa koneksi internet lalu coba lagi.");
+    var pdf=new jsPDF({orientation:"landscape",unit:"mm",format:"a4",compress:true});
+    for(var i=0;i<halaman.length;i++){
+      setStatus("Membuat PDF halaman "+(i+1)+" dari "+halaman.length+"…");
+      var canvas=await iframe.contentWindow.html2canvas(halaman[i],{
+        scale:1.5,width:1123,height:673,windowWidth:1123,windowHeight:760,
+        useCORS:true,allowTaint:false,backgroundColor:"#f7f5ef",logging:false
+      });
+      var img=canvas.toDataURL("image/jpeg",0.9);
+      if(i>0)pdf.addPage("a4","landscape");
+      pdf.addImage(img,"JPEG",0,0,297,210,undefined,"FAST");
+      canvas.width=canvas.height=0;
+    }
+    pdf.save(nama);
+    setStatus("PDF "+nama+" terunduh.");
+  }catch(err){
+    setStatus("Unduh PDF gagal: "+(err&&err.message?err.message:err)+" Coba tombol Cetak / Simpan PDF.");
+  }finally{
+    if(iframe&&iframe.parentNode)iframe.parentNode.removeChild(iframe);
+    tombol.forEach(function(b){b.disabled=false;});
+  }
+};
+})();
+<\/script>
 ${urutanHalaman.join("\n")}
 </body></html>`;
   const totalHalaman=(isiHtml.match(/<section class="page/g)||[]).length;
@@ -1887,7 +1995,7 @@ $("buatInfografis").onclick=async()=>{
   const html=htmlInfografisPdf(berfoto);
   if(!html){w.close();return notice("Laporan 3 juga berinfografis seperti contoh DMI Digivla, lengkap timeline media elektronik dan analisis e-paper.");}
   w.document.open();w.document.write(html);w.document.close();w.focus();
-  notice("Infografis "+namaFormat(formatAktif())+" dibuka. Ketuk tombol Cetak / Simpan PDF di bawah infografis, lalu pilih Simpan sebagai PDF A4 mendatar ya.");
+  notice("Infografis "+namaFormat(formatAktif())+" dibuka. Di HP ketuk tombol Unduh PDF di bawah infografis, berkasnya langsung terunduh ya.");
 };
 $("buatInfografisPng").onclick=()=>{
   const SInfo=stateLaporan();if(!SInfo.links.length&&!SInfo.sosial.length)return notice("Belum ada berita dalam rentang laporan ini. "+teksInfoLawas(SInfo));
