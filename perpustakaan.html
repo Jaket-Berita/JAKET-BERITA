@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perpustakaan Best</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(160deg,#4a0d16,#7a1626 55%,#8a1a2b);color:#fff;min-height:100vh;padding:24px 16px 40px}
+.wrap{max-width:760px;margin:0 auto}h1{margin:8px 0 4px;font-size:32px}.gold{color:#f3d27a}.sub{color:#f6e3e3;margin:0 0 18px}
+input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid #f3d27a;font-size:16px;margin-bottom:18px}
+h2{color:#f3d27a;font-size:18px;margin:22px 0 10px}
+.kartu{background:linear-gradient(145deg,#fff,#fff6e8);color:#3a0a12;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.judul{font-weight:bold;font-size:17px;line-height:1.4;word-break:break-word}.ket{color:#7a4a52;font-size:13px;margin:4px 0 12px}
+.tombol{display:flex;gap:10px;flex-wrap:wrap}.tombol a{text-decoration:none;font-weight:bold;border-radius:999px;padding:10px 18px;background:#7a1626;color:#fff}
+.tombol a.unduh{background:#fff;color:#7a1626;border:2px solid #7a1626}
+.kembali{display:inline-block;color:#f3d27a;text-decoration:none;font-weight:bold}
+#kosong{display:none;text-align:center;color:#f6e3e3;padding:24px}
+</style></head><body><div class="wrap">
+<a class="kembali" href="portal.html">← Kembali ke Portal</a>
+<h1>📚 <span class="gold">Perpustakaan Best</span></h1>
+<p class="sub">Koleksi berkas Bang Best, tersimpan di Google Drive. Cari judulnya, lalu Buka atau Unduh.</p>
+<input id="cari" type="search" placeholder="Cari judul koleksi…" aria-label="Cari judul koleksi">
+<div id="daftar"></div><div id="kosong">Tidak ada koleksi yang cocok.</div>
+</div>
+<script>
+var KOLEKSI=[
+ {kategori:"Surat",judul:"Surat Sekjen Prasurvei Tim Infohan dan Bisnis Indonesia ke Kasad",ket:"Dokumen Word (.docx)",buka:"https://docs.google.com/document/d/1J8AyDUeO7Nok1cjJTm830hxqfVLyGSpZ/edit?usp=drivesdk",unduh:"https://drive.google.com/uc?id=1J8AyDUeO7Nok1cjJTm830hxqfVLyGSpZ&export=download"},
+ {kategori:"LC",judul:"LC 1",ket:"Dokumen Word (.docx)",buka:"https://docs.google.com/document/d/1ru2HkVRF8TytNveJPTl_Qx_kEVr4CJhX/edit?usp=drivesdk",unduh:"https://drive.google.com/uc?id=1ru2HkVRF8TytNveJPTl_Qx_kEVr4CJhX&export=download"},
+ {kategori:"Khutbah",judul:"90 Paket Skrip Khutbah Jumat & Idul Adha Terlengkap — Tinggal Print",ket:"Arsip ZIP",buka:"https://drive.google.com/file/d/1ZNMgERgccLydimYxeOYhGGMq1LmV4aV6/view?usp=drivesdk",unduh:"https://drive.google.com/uc?id=1ZNMgERgccLydimYxeOYhGGMq1LmV4aV6&export=download"},
+ {kategori:"Folder Drive",judul:"Folder Khutbah",ket:"Folder Google Drive Bang Best",buka:"https://drive.google.com/drive/folders/16VHjiJwgXC2iFPn0QPn2Cy7cRDupfz9O",unduh:""},
+ {kategori:"Folder Drive",judul:"Folder Perpustakaan Best",ket:"Semua koleksi Perpustakaan Best di Google Drive",buka:"https://drive.google.com/drive/folders/1Az-OZtsFjWIwCcLAAYAT0_JqqaMUa-ua",unduh:""}
+];
+function tampil(q){
+ q=(q||"").toLowerCase();var html="",kat="",ada=0;
+ KOLEKSI.forEach(function(k){
+  if(q&&(k.judul+" "+k.kategori).toLowerCase().indexOf(q)<0)return;
+  ada++;if(k.kategori!==kat){kat=k.kategori;html+="<h2>"+kat+"</h2>"}
+  html+='<div class="kartu"><div class="judul">'+k.judul+'</div><div class="ket">'+k.ket+'</div><div class="tombol"><a href="'+k.buka+'" target="_blank" rel="noopener">Buka</a>'+(k.unduh?'<a class="unduh" href="'+k.unduh+'">Unduh</a>':"")+"</div></div>";
+ });
+ document.getElementById("daftar").innerHTML=html;
+ document.getElementById("kosong").style.display=ada?"none":"block";
+}
+document.getElementById("cari").addEventListener("input",function(){tampil(this.value)});
+tampil("");
+</script></body></html>
